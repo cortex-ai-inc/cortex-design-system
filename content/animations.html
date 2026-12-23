@@ -49,25 +49,25 @@
     <div class="preview-card">
       <div class="preview-card-header">fade-in</div>
       <div class="preview-card-body">
-        <div style="animation:fadeIn 200ms ease-out;width:80px;height:40px;background:linear-gradient(135deg,#ADC6FF,#4D8EFF);border-radius:4px;"></div>
-        <p class="text-label-sm" style="margin-top:8px;">200ms ease-out</p>
+        <div class="rounded-sm" style="animation: fadeIn 200ms ease-out; width: 80px; height: 40px; background: linear-gradient(135deg,var(--k-primary),var(--k-primary-container))"></div>
+        <p class="text-label-sm mt-2">200ms ease-out</p>
       </div>
     </div>
     <div class="preview-card">
       <div class="preview-card-header">slide-up</div>
       <div class="preview-card-body">
-        <div style="animation:slideUp 200ms ease-out;width:80px;height:40px;background:linear-gradient(135deg,#4ADE80,#2ECC71);border-radius:4px;"></div>
-        <p class="text-label-sm" style="margin-top:8px;">200ms ease-out, 10px translateY</p>
+        <div class="rounded-sm" style="animation: slideUp 200ms ease-out; width: 80px; height: 40px; background: linear-gradient(135deg,var(--k-secondary),#2ECC71)"></div>
+        <p class="text-label-sm mt-2">200ms ease-out, 10px translateY</p>
       </div>
     </div>
     <div class="preview-card">
       <div class="preview-card-header">pulse-ring</div>
       <div class="preview-card-body">
-        <div style="position:relative;width:16px;height:16px;">
-          <div style="position:absolute;inset:0;border-radius:50%;background:#4ADE80;animation:pulseRingAnim 2s linear infinite;"></div>
-          <div style="position:absolute;inset:0;border-radius:50%;background:#4ADE80;"></div>
+        <div class="relative" style="width: 16px; height: 16px">
+          <div class="absolute rounded-full" style="inset: 0; background: var(--k-secondary); animation: pulseRingAnim 2s linear infinite"></div>
+          <div class="absolute rounded-full" style="inset: 0; background: var(--k-secondary)"></div>
         </div>
-        <p class="text-label-sm" style="margin-top:16px;">2s linear infinite</p>
+        <p class="text-label-sm mt-4">2s linear infinite</p>
       </div>
     </div>
   </div>

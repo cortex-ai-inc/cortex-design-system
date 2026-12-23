@@ -35,7 +35,7 @@ Chat interface pattern used for AI assistant conversations, ticket comments, and
 ### Code Diff View
 - **Library**: `react-diff-view` for displaying side-by-side or unified diffs.
 - **Diff colors**: Green background for additions, red for deletions, matching k-secondary and k-error tones.
-- **Line numbers**: Rendered in a narrow column with `text-on-surface-variant/50`.
+- **Line numbers**: Rendered in a narrow column with `text-on-surface-variant/70`.
 
 ## Message Component Pattern
 
@@ -85,7 +85,7 @@ export function ChatMessage({
           <span className="text-label-sm text-on-surface-variant">
             {isAgent ? "Assistant" : userName || "User"}
           </span>
-          <span className="text-xs text-on-surface-variant/50">
+          <span className="text-xs text-on-surface-variant/70">
             {safeFormatDistanceToNow(timestamp)}
           </span>
           {isLoading && <Loader2 className="w-3 h-3 animate-spin text-k-primary" />}
@@ -197,7 +197,7 @@ export function CodeBlock({ language, children }: CodeBlockProps) {
       {/* Header */}
       <div className="flex items-center justify-between px-3 py-1.5
         border-b border-[rgba(194,198,214,0.10)]">
-        <span className="text-label-sm text-on-surface-variant/50">{language}</span>
+        <span className="text-label-sm text-on-surface-variant/70">{language}</span>
         <Button
           variant="ghost"
           size="icon-sm"

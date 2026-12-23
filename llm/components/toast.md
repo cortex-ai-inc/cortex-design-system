@@ -47,9 +47,9 @@ The wrapper styles toasts by mapping Sonner's variables onto the app's shadcn CS
 
 | Sonner var | Mapped to | Dark-theme value |
 |------------|-----------|------------------|
-| `--normal-bg` | `var(--popover)` | `222.2 84% 4.9%` (≈ `#020817`) |
+| `--normal-bg` | `var(--popover)` | `226.7 15.3% 11.6%` (= `surface-container-low`) |
 | `--normal-text` | `var(--popover-foreground)` | `210 40% 98%` (≈ `#F8FAFC`) |
-| `--normal-border` | `var(--border)` | `217.2 32.6% 17.5%` (≈ slate `#1E293B`) |
+| `--normal-border` | `var(--border)` | `223.6 9.9% 21.8%` (`#32353D`, opaque `ghost-border`) |
 | `--border-radius` | `var(--radius)` | `0.5rem` (8px) |
 
 ## Reference implementation

@@ -1,0 +1,82 @@
+<div class="page-header">
+  <h1>Button Group</h1>
+  <p>Joins related buttons, inputs and text segments into one connected control, horizontally or vertically.</p>
+</div>
+<div class="page-body">
+  <div class="section-tags">
+    <span class="tag tag-react">React</span>
+    <span class="tag tag-radix">Radix Slot</span>
+  </div>
+
+  <h2 id="overview">Overview</h2>
+  <p>
+    <code>ButtonGroup</code> does not render buttons itself. You place <code>Button</code>, <code>Input</code>,
+    <code>Select</code> or <code>ButtonGroupText</code> inside it, and the group removes the touching corners and
+    the duplicated borders so they read as a single control.
+  </p>
+
+  <h2 id="preview">Preview</h2>
+  <div class="preview-card">
+    <div class="preview-card-header">Toolbar</div>
+    <div class="preview-card-body">
+      <div class="btn-group" role="group" aria-label="Text formatting">
+        <button type="button" class="btn btn-secondary btn-icon" aria-label="Bold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/></svg></button>
+        <button type="button" class="btn btn-secondary btn-icon" aria-label="Italic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" x2="10" y1="4" y2="4"/><line x1="14" x2="5" y1="20" y2="20"/><line x1="15" x2="9" y1="4" y2="20"/></svg></button>
+        <button type="button" class="btn btn-secondary btn-icon" aria-label="Bulleted list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg></button>
+      </div>
+      <div class="btn-group" role="group" aria-label="Date range">
+        <button type="button" class="btn btn-secondary">Day</button>
+        <button type="button" class="btn btn-secondary">Week</button>
+        <button type="button" class="btn btn-secondary">Month</button>
+      </div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="preview-card">
+      <div class="preview-card-header">With text and input</div>
+      <div class="preview-card-body">
+        <div class="btn-group w-full" role="group" aria-label="Website address">
+          <span class="btn-group-text">https://</span>
+          <input class="input flex-1 min-w-0" type="text" placeholder="example.com" aria-label="Domain" />
+          <button type="button" class="btn btn-secondary">Go</button>
+        </div>
+      </div>
+    </div>
+    <div class="preview-card">
+      <div class="preview-card-header">Vertical</div>
+      <div class="preview-card-body">
+        <div class="btn-group vertical" role="group" aria-label="Alignment">
+          <button type="button" class="btn btn-secondary">Align left</button>
+          <button type="button" class="btn btn-secondary">Align center</button>
+          <button type="button" class="btn btn-secondary">Align right</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="props">Props</h2>
+  <table class="prop-table">
+    <thead><tr><th>Component</th><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><span class="prop-name">ButtonGroup</span></td><td>orientation</td><td><span class="prop-type">"horizontal" | "vertical"</span></td><td><span class="prop-default">"horizontal"</span></td><td>Layout direction. Sets <code>data-orientation</code></td></tr>
+      <tr><td><span class="prop-name">ButtonGroupText</span></td><td>asChild</td><td><span class="prop-type">boolean</span></td><td><span class="prop-default">false</span></td><td>Renders as the child element through Radix Slot</td></tr>
+      <tr><td><span class="prop-name">ButtonGroupSeparator</span></td><td>orientation</td><td><span class="prop-type">"horizontal" | "vertical"</span></td><td><span class="prop-default">"vertical"</span></td><td>Perpendicular to the group. Optional</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="usage">Usage</h2>
+  <pre><code>import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group"
+
+&lt;ButtonGroup&gt;
+  &lt;ButtonGroupText&gt;https://&lt;/ButtonGroupText&gt;
+  &lt;Input placeholder="example.com" /&gt;
+  &lt;Button variant="outline"&gt;Go&lt;/Button&gt;
+&lt;/ButtonGroup&gt;</code></pre>
+
+  <h2 id="guidelines">Usage Guidelines</h2>
+  <ul>
+    <li>Group only actions that belong together. Unrelated actions keep the usual <code>gap-2</code>.</li>
+    <li>Give the group an <code>aria-label</code>, and every icon-only button its own.</li>
+    <li>There is no built-in active variant. Mark selection on the child, or use ToggleGroup.</li>
+  </ul>
+</div>

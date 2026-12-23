@@ -13,7 +13,7 @@
     Kbd renders a single physical key as a mono 11px chip — <code>h-5</code>,
     <code>rounded-sm</code>, <code>bg-surface-container-high</code> with a ghost border and
     <code>text-on-surface-variant</code>. <code>KbdGroup</code> lines up multiple keys for
-    combinations, with an optional <code>+</code> separator at <code>text-on-surface-variant/50</code>.
+    combinations, with an optional <code>+</code> separator at <code>text-on-surface-variant/70</code>.
   </p>
   <p>
     Non-interactive like Badge: no hover, focus, or active states — Kbd displays a key, it never
@@ -40,7 +40,7 @@
 
   <div class="preview-card">
     <div class="preview-card-header">Combinations</div>
-    <div class="preview-card-body" style="gap: 1.5rem;">
+    <div class="preview-card-body gap-6">
       <span class="kbd-group">
         <kbd class="kbd">&#x2318;</kbd>
         <kbd class="kbd">K</kbd>
@@ -58,7 +58,7 @@
         <kbd class="kbd">F</kbd>
       </span>
     </div>
-    <div class="preview-card-footer"><code>KbdGroup: inline-flex items-center gap-1 · separator span: text-on-surface-variant/50</code></div>
+    <div class="preview-card-footer"><code>KbdGroup: inline-flex items-center gap-1 · separator span: text-on-surface-variant/70</code></div>
   </div>
 
   <h2 id="in-context">In context</h2>
@@ -66,22 +66,22 @@
     <div class="preview-card">
       <div class="preview-card-header">Input suffix</div>
       <div class="preview-card-body">
-        <div style="position: relative; width: 100%; max-width: 320px;">
-          <input class="input" placeholder="Search documentation..." style="padding-right: 3.25rem;" />
-          <kbd class="kbd" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%);">&#x2318;K</kbd>
+        <div class="relative w-full" style="max-width: 320px">
+          <input aria-label="Search documentation..." class="input" placeholder="Search documentation..." style="padding-right: 3.25rem" />
+          <kbd class="kbd absolute" style="right: 8px; top: 50%; transform: translateY(-50%)">&#x2318;K</kbd>
         </div>
       </div>
     </div>
     <div class="preview-card">
       <div class="preview-card-header">Menu shortcuts</div>
       <div class="preview-card-body">
-        <div class="popover-panel" style="width: 100%; max-width: 320px; padding: 0.25rem;">
-          <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.375rem 0.5rem; border-radius: 4px; background: var(--surface-container-high);">
-            <span class="text-body-sm" style="color: var(--on-surface);">Save changes</span>
+        <div class="popover-panel w-full p-1" style="max-width: 320px">
+          <div class="flex items-center justify-between rounded-sm bg-high" style="padding: 0.375rem 0.5rem">
+            <span class="text-body-sm text-default">Save changes</span>
             <span class="kbd-group"><kbd class="kbd">&#x2318;</kbd><kbd class="kbd">S</kbd></span>
           </div>
-          <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.375rem 0.5rem; border-radius: 4px;">
-            <span class="text-body-sm" style="color: var(--on-surface);">Duplicate</span>
+          <div class="flex items-center justify-between rounded-sm" style="padding: 0.375rem 0.5rem">
+            <span class="text-body-sm text-default">Duplicate</span>
             <span class="kbd-group"><kbd class="kbd">&#x2318;</kbd><kbd class="kbd">D</kbd></span>
           </div>
         </div>

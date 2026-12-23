@@ -99,7 +99,7 @@ The sidebar is a flat layout, not a composed set of slots:
 - Collapse toggle (desktop only, `hidden lg:flex`): `PanelLeftClose` when expanded,
   `PanelLeftOpen` when collapsed.
 - Mobile close button (`lg:hidden`): `X` icon.
-- Footer links/buttons use `text-on-surface-variant/50`; the Logout button hovers to
+- Footer links/buttons use `text-on-surface-variant/70`; the Logout button hovers to
   `hover:text-k-error`. Footer link set differs per app: support renders Docs (`BookOpen`)
   + Help (`HelpCircle`) external links; coder renders a Profile `NavItem` + a single Docs
   (`FileText`) external link. Both end with the Logout button.

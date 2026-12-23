@@ -15,7 +15,7 @@
 <div class="page-body">
 
   <!-- No Modals Rule -->
-  <div class="callout callout-info" style="margin-bottom: 24px;">
+  <div class="callout callout-info mb-6">
     <strong>Rule:</strong> Create/edit forms always use dedicated pages, never modals or dialogs. Detail pages toggle between view and edit modes via the <span class="font-mono">?mode=edit</span> query parameter.
   </div>
 
@@ -27,36 +27,36 @@
     <div class="preview-card-header">
       <span class="text-label-sm">Standard Form Layout</span>
     </div>
-    <div class="preview-card-body" style="max-width: 1024px;">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 p-4" style="background: #111319; border-radius: 6px;">
+    <div class="preview-card-body" style="max-width: 1024px">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 p-4 bg-dim rounded-md">
         <div>
-          <label class="text-label-sm text-muted" style="display: block; margin-bottom: 6px;">Full Name</label>
-          <input class="input w-full" type="text" placeholder="e.g. John Doe" value="Jane Smith" />
+          <label class="text-label-sm text-muted block" style="margin-bottom: 6px">Full Name</label>
+          <input aria-label="Full Name" class="input w-full" type="text" placeholder="e.g. John Doe" value="Jane Smith" />
         </div>
         <div>
-          <label class="text-label-sm text-muted" style="display: block; margin-bottom: 6px;">Email Address</label>
-          <input class="input w-full" type="email" placeholder="e.g. jane@example.com" value="jane@example.com" />
+          <label class="text-label-sm text-muted block" style="margin-bottom: 6px">Email Address</label>
+          <input aria-label="Email Address" class="input w-full" type="email" placeholder="e.g. jane@example.com" value="jane@example.com" />
         </div>
         <div>
-          <label class="text-label-sm text-muted" style="display: block; margin-bottom: 6px;">Role</label>
-          <div class="flex items-center gap-3 px-3 py-2 rounded-sm" style="background: #191B22; border: 1px solid #282A30; color: #E2E2E5; font-size: 13px;">
+          <label class="text-label-sm text-muted block" style="margin-bottom: 6px">Role</label>
+          <div class="flex items-center gap-3 px-3 py-2 rounded-sm bg-low text-default fs-body" style="border: 1px solid var(--surface-container-high)">
             <span>Admin</span>
             <div class="flex-1"></div>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" style="color: #C2C6D6;"><path d="m6 9 6 6 6-6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" style="color: var(--on-surface-variant)"><path d="m6 9 6 6 6-6"/></svg>
           </div>
         </div>
         <div>
-          <label class="text-label-sm text-muted" style="display: block; margin-bottom: 6px;">Status</label>
-          <div style="display: flex; align-items: center; gap: 8px; padding-top: 4px;">
-            <div style="width: 36px; height: 20px; background: #4ADE80; border-radius: 10px; position: relative; cursor: pointer;">
-              <div style="width: 16px; height: 16px; background: #E2E2E5; border-radius: 50%; position: absolute; top: 2px; right: 2px;"></div>
+          <label class="text-label-sm text-muted block" style="margin-bottom: 6px">Status</label>
+          <div class="flex items-center gap-2" style="padding-top: 4px">
+            <div class="relative cursor-pointer" style="width: 36px; height: 20px; background: var(--k-secondary); border-radius: 10px">
+              <div class="rounded-full absolute" style="width: 16px; height: 16px; background: var(--on-surface); top: 2px; right: 2px"></div>
             </div>
-            <span class="text-body-sm" style="color: #E2E2E5;">Active</span>
+            <span class="text-body-sm text-default">Active</span>
           </div>
         </div>
         <div class="md:col-span-2">
-          <label class="text-label-sm text-muted" style="display: block; margin-bottom: 6px;">Bio</label>
-          <textarea class="input w-full" rows="3" placeholder="Write a short bio..." style="resize: vertical;">Senior support engineer with 5 years of experience.</textarea>
+          <label class="text-label-sm text-muted block" style="margin-bottom: 6px">Bio</label>
+          <textarea aria-label="Bio" class="input w-full" rows="3" placeholder="Write a short bio..." style="resize: vertical">Senior support engineer with 5 years of experience.</textarea>
         </div>
       </div>
     </div>
@@ -75,9 +75,9 @@
         <span class="text-label-sm">Vertical (Default)</span>
       </div>
       <div class="preview-card-body">
-        <div style="max-width: 320px;">
-          <label class="text-label-sm text-muted" style="display: block; margin-bottom: 6px;">Email</label>
-          <input class="input w-full" type="email" placeholder="user@example.com" />
+        <div style="max-width: 320px">
+          <label class="text-label-sm text-muted block" style="margin-bottom: 6px">Email</label>
+          <input aria-label="Email" class="input w-full" type="email" placeholder="user@example.com" />
         </div>
       </div>
     </div>
@@ -86,9 +86,9 @@
         <span class="text-label-sm">Horizontal</span>
       </div>
       <div class="preview-card-body">
-        <div class="flex items-center gap-4" style="max-width: 400px;">
-          <label class="text-label-sm text-muted" style="flex-shrink: 0; width: 80px;">Email</label>
-          <input class="input flex-1" type="email" placeholder="user@example.com" />
+        <div class="flex items-center gap-4" style="max-width: 400px">
+          <label class="text-label-sm text-muted shrink-0" style="width: 80px">Email</label>
+          <input aria-label="Email" class="input flex-1" type="email" placeholder="user@example.com" />
         </div>
       </div>
     </div>
@@ -102,27 +102,27 @@
     <div class="preview-card-header">
       <span class="text-label-sm">FormSection</span>
     </div>
-    <div class="preview-card-body" style="max-width: 640px;">
-      <div class="rounded-md p-4" style="background: #191B22; border: 1px solid #282A30;">
+    <div class="preview-card-body" style="max-width: 640px">
+      <div class="rounded-md p-4 bg-low" style="border: 1px solid var(--surface-container-high)">
         <!-- Section header -->
         <div class="flex items-start gap-3 mb-4">
-          <div class="w-8 h-8 rounded-sm flex items-center justify-center flex-shrink-0" style="background: rgba(77,142,255,0.15);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" style="color: #ADC6FF;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <div class="w-8 h-8 rounded-sm flex items-center justify-center flex-shrink-0" style="background: rgba(77,142,255,0.15)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" style="color: var(--k-primary)"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           </div>
           <div>
-            <h4 class="text-title-sm" style="margin: 0;">Personal Information</h4>
-            <p class="text-body-sm text-muted" style="margin: 2px 0 0 0;">Basic details about the user account.</p>
+            <h4 class="text-title-sm m-0">Personal Information</h4>
+            <p class="text-body-sm text-muted" style="margin: 2px 0 0 0">Basic details about the user account.</p>
           </div>
         </div>
         <!-- Fields -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
           <div>
-            <label class="text-label-sm text-muted" style="display: block; margin-bottom: 6px;">First Name</label>
-            <input class="input w-full" type="text" placeholder="Jane" />
+            <label class="text-label-sm text-muted block" style="margin-bottom: 6px">First Name</label>
+            <input aria-label="First Name" class="input w-full" type="text" placeholder="Jane" />
           </div>
           <div>
-            <label class="text-label-sm text-muted" style="display: block; margin-bottom: 6px;">Last Name</label>
-            <input class="input w-full" type="text" placeholder="Smith" />
+            <label class="text-label-sm text-muted block" style="margin-bottom: 6px">Last Name</label>
+            <input aria-label="Last Name" class="input w-full" type="text" placeholder="Smith" />
           </div>
         </div>
       </div>
@@ -140,11 +140,11 @@
     <div class="preview-card-header">
       <span class="text-label-sm">Error State</span>
     </div>
-    <div class="preview-card-body" style="max-width: 400px;">
+    <div class="preview-card-body" style="max-width: 400px">
       <div>
-        <label class="text-label-sm text-muted" style="display: block; margin-bottom: 6px;">Email Address</label>
-        <input class="input w-full" type="email" value="invalid" style="border-color: #F87171; box-shadow: 0 0 0 1px #F87171;" />
-        <span class="text-body-sm" style="color: #F87171; margin-top: 4px; display: block;">Please enter a valid email address.</span>
+        <label class="text-label-sm text-muted block" style="margin-bottom: 6px">Email Address</label>
+        <input aria-label="Email Address" class="input w-full" type="email" value="invalid" style="border-color: var(--k-error); box-shadow: 0 0 0 1px var(--k-error)" />
+        <span class="text-body-sm text-error mt-1 block">Please enter a valid email address.</span>
       </div>
     </div>
     <div class="preview-card-footer">
@@ -157,7 +157,7 @@
   <p>Form action buttons are aligned to the right to follow the reading flow. Use <span class="font-mono">flex justify-end gap-2</span> for the button group.</p>
 
   <div class="preview-card">
-    <div class="preview-card-body" style="max-width: 600px;">
+    <div class="preview-card-body" style="max-width: 600px">
       <div class="flex justify-end gap-2">
         <button class="btn btn-ghost">Cancel</button>
         <button class="btn btn-primary">Save Changes</button>
@@ -173,16 +173,16 @@
   <p>Detail pages support both viewing and editing at the same URL. Switching between modes is done via the <span class="font-mono">?mode=edit</span> query parameter — never via a separate route.</p>
 
   <div class="preview-card">
-    <div class="preview-card-body" style="max-width: 600px;">
-      <div class="flex items-center gap-2 p-3 rounded-sm" style="background: #111319; border: 1px solid #282A30;">
-        <span class="text-code-sm" style="color: #E2E2E5;">/admin/tickets/123</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" style="color: #4ADE80;"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-        <span class="text-code-sm" style="color: #C2C6D6;">View mode</span>
+    <div class="preview-card-body" style="max-width: 600px">
+      <div class="flex items-center gap-2 p-3 rounded-sm bg-dim" style="border: 1px solid var(--surface-container-high)">
+        <span class="text-code-sm text-default">/admin/tickets/123</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" style="color: var(--k-secondary)"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        <span class="text-code-sm text-muted">View mode</span>
       </div>
-      <div class="flex items-center gap-2 p-3 rounded-sm mt-2" style="background: #111319; border: 1px solid #282A30;">
-        <span class="text-code-sm" style="color: #E2E2E5;">/admin/tickets/123?mode=edit</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" style="color: #4ADE80;"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-        <span class="text-code-sm" style="color: #E2E2E5;">Edit mode</span>
+      <div class="flex items-center gap-2 p-3 rounded-sm mt-2 bg-dim" style="border: 1px solid var(--surface-container-high)">
+        <span class="text-code-sm text-default">/admin/tickets/123?mode=edit</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" style="color: var(--k-secondary)"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        <span class="text-code-sm text-default">Edit mode</span>
       </div>
     </div>
     <div class="preview-card-footer">
@@ -199,7 +199,7 @@
         <span class="text-label-sm">Text Input</span>
       </div>
       <div class="preview-card-body">
-        <input class="input w-full" type="text" placeholder="Placeholder text" />
+        <input aria-label="Placeholder text" class="input w-full" type="text" placeholder="Placeholder text" />
       </div>
     </div>
     <div class="preview-card">
@@ -207,7 +207,7 @@
         <span class="text-label-sm">Disabled Input</span>
       </div>
       <div class="preview-card-body">
-        <input class="input w-full" type="text" placeholder="Disabled" disabled style="opacity: 0.5; cursor: not-allowed;" />
+        <input aria-label="Disabled" class="input w-full" type="text" placeholder="Disabled" disabled style="opacity: 0.5; cursor: not-allowed" />
       </div>
     </div>
   </div>
@@ -218,10 +218,10 @@
         <span class="text-label-sm">Select</span>
       </div>
       <div class="preview-card-body">
-        <div class="flex items-center gap-3 px-3 py-2 rounded-sm w-full" style="background: #191B22; border: 1px solid #282A30; color: #E2E2E5; font-size: 13px;">
+        <div class="flex items-center gap-3 px-3 py-2 rounded-sm w-full bg-low text-default fs-body" style="border: 1px solid var(--surface-container-high)">
           <span>Option selected</span>
           <div class="flex-1"></div>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" style="color: #C2C6D6;"><path d="m6 9 6 6 6-6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" style="color: var(--on-surface-variant)"><path d="m6 9 6 6 6-6"/></svg>
         </div>
       </div>
     </div>
@@ -230,7 +230,7 @@
         <span class="text-label-sm">Textarea</span>
       </div>
       <div class="preview-card-body">
-        <textarea class="input w-full" rows="3" placeholder="Multi-line text"></textarea>
+        <textarea aria-label="Multi-line text" class="input w-full" rows="3" placeholder="Multi-line text"></textarea>
       </div>
     </div>
   </div>
@@ -244,10 +244,10 @@
         <span class="text-label-sm">Checkbox</span>
       </div>
       <div class="preview-card-body flex items-center gap-3">
-        <div style="width: 16px; height: 16px; background: #4D8EFF; border-radius: 3px; display: flex; align-items: center; justify-content: center;">
+        <div class="bg-primary flex items-center justify-center" style="width: 16px; height: 16px; border-radius: 3px">
           <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><path d="M20 6 9 17l-5-5"/></svg>
         </div>
-        <span class="text-body-sm" style="color: #E2E2E5;">Remember me</span>
+        <span class="text-body-sm text-default">Remember me</span>
       </div>
     </div>
     <div class="preview-card">
@@ -255,10 +255,10 @@
         <span class="text-label-sm">Switch</span>
       </div>
       <div class="preview-card-body flex items-center gap-3">
-        <div style="width: 36px; height: 20px; background: #4ADE80; border-radius: 10px; position: relative;">
-          <div style="width: 16px; height: 16px; background: #E2E2E5; border-radius: 50%; position: absolute; top: 2px; right: 2px;"></div>
+        <div class="relative" style="width: 36px; height: 20px; background: var(--k-secondary); border-radius: 10px">
+          <div class="rounded-full absolute" style="width: 16px; height: 16px; background: var(--on-surface); top: 2px; right: 2px"></div>
         </div>
-        <span class="text-body-sm" style="color: #E2E2E5;">Enable notifications</span>
+        <span class="text-body-sm text-default">Enable notifications</span>
       </div>
     </div>
   </div>
@@ -305,15 +305,15 @@
   <div class="preview-card">
     <div class="preview-card-body">
       <div class="flex items-center gap-4">
-        <span class="text-code-sm" style="color: #E2E2E5;">Ctrl + Enter</span>
+        <span class="text-code-sm text-default">Ctrl + Enter</span>
         <span class="text-body-sm text-muted">Submit form when focused</span>
       </div>
       <div class="flex items-center gap-4 mt-2">
-        <span class="text-code-sm" style="color: #E2E2E5;">Escape</span>
+        <span class="text-code-sm text-default">Escape</span>
         <span class="text-body-sm text-muted">Cancel / close</span>
       </div>
       <div class="flex items-center gap-4 mt-2">
-        <span class="text-code-sm" style="color: #E2E2E5;">Tab / Shift+Tab</span>
+        <span class="text-code-sm text-default">Tab / Shift+Tab</span>
         <span class="text-body-sm text-muted">Navigate between fields</span>
       </div>
     </div>

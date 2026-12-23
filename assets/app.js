@@ -129,17 +129,16 @@
       .catch(function (err) {
         contentArea.className = '';
         contentArea.innerHTML =
-          '<div class="page-header"><h1>Page Not Found</h1><p>The page "' + page + '" could not be loaded.</p></div>' +
+          '<div class="page-header"><h1>Page Not Found</h1><p>The page "' + escapeHtml(page) + '" could not be loaded.</p></div>' +
           '<div class="page-body"><div class="callout callout-danger"><div class="callout-title">Error</div>' +
-          '<p>' + err.message + '</p>' +
+          '<p>' + escapeHtml(err.message) + '</p>' +
           '<p style="margin-top:0.5rem;"><a href="#overview" data-page-link="overview">Return to overview</a></p></div></div>';
         document.title = 'Error — Cortex Design System';
       })
       .then(function () {
         clearTimeout(loadingTimer);
         loadingIndicator.classList.remove('active');
-        sidebar.classList.remove('open');
-        sidebarOverlay.classList.remove('open');
+        setNavOpen(false);
       });
   }
 
@@ -147,8 +146,10 @@
   function enhance(page) {
     addBreadcrumb(page);
     addAnchorLinks(page);
+    loadSources(contentArea);
     highlightAll(contentArea);
     addCopyButtons(contentArea);
+    wrapTables(contentArea);
     addPagerFooter(page);
     buildToc(page);
   }
@@ -210,6 +211,17 @@
     });
   }
 
+  /* <pre data-src="file"> shows a repository file, so the docs never drift from it */
+  function loadSources(root) {
+    root.querySelectorAll('pre[data-src]').forEach(function (pre) {
+      var code = pre.querySelector('code');
+      fetch(pre.dataset.src)
+        .then(function (r) { return r.ok ? r.text() : Promise.reject(new Error(r.status)); })
+        .then(function (text) { code.innerHTML = highlightSource(escapeHtml(text.trim())); })
+        .catch(function () { /* keep the fallback comment */ });
+    });
+  }
+
   /* ─── Copy to clipboard ────────────────────────────────── */
   function copyText(text, btn) {
     function done() {
@@ -243,14 +255,13 @@
       .concat(Array.prototype.slice.call(root.querySelectorAll('.preview-card-footer')));
     targets.forEach(function (el) {
       if (el.closest('.code-block') || el.querySelector('.copy-btn')) return;
-      var text = el.innerText.trim();
-      if (!text) return;
+      if (!el.innerText.trim()) return;
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'copy-btn';
       btn.setAttribute('aria-label', 'Copy to clipboard');
       btn.innerHTML = ICON_COPY;
-      btn.addEventListener('click', function () { copyText(text, btn); });
+      btn.addEventListener('click', function () { copyText(el.innerText.trim(), btn); });
       if (el.tagName === 'PRE') {
         var wrap = document.createElement('div');
         wrap.className = 'code-block';
@@ -260,6 +271,25 @@
       } else {
         el.classList.add('has-copy');
         el.appendChild(btn);
+      }
+    });
+  }
+
+  /* ─── Wide tables scroll on their own, never the page ──── */
+  function wrapTables(root) {
+    root.querySelectorAll('.page-body table').forEach(function (table) {
+      var wrap = table.parentElement;
+      if (!wrap.classList.contains('table-scroll')) {
+        wrap = document.createElement('div');
+        wrap.className = 'table-scroll';
+        table.replaceWith(wrap);
+        wrap.appendChild(table);
+      }
+      /* Focusable only when it scrolls, so keyboard users can reach the overflow */
+      if (wrap.scrollWidth > wrap.clientWidth) {
+        wrap.tabIndex = 0;
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('aria-label', 'Scrollable table');
       }
     });
   }
@@ -285,7 +315,7 @@
         ? '<a class="page-footer-link next" href="#' + next.page + '" data-page-link="' + next.page + '">' +
           '<span class="page-footer-dir">Next &rarr;</span><span class="page-footer-title">' + next.title + '</span></a>'
         : '<span class="page-footer-spacer"></span>') +
-      '<div class="page-footer-meta">Cortex Design System &middot; v1.0</div>';
+      '<div class="page-footer-meta">Cortex Design System &middot; v1.1</div>';
     contentArea.appendChild(footer);
   }
 
@@ -390,15 +420,22 @@
         var excerpt = '';
         if (bodyPos !== -1) {
           var start = Math.max(0, bodyPos - 36);
-          var raw = doc.bodyRaw.substr(start, 96);
-          excerpt = (start > 0 ? '…' : '') + raw.replace(new RegExp('(' + escapeRegExp(query.trim()) + ')', 'ig'),
-            '<mark class="search-highlight">$1</mark>') + '…';
+          var raw = doc.bodyRaw.slice(start, start + 96);
+          excerpt = (start > 0 ? '…' : '') + highlightMatch(raw, query.trim()) + '…';
         }
         results.push({ doc: doc, score: score, heading: headingHit, excerpt: excerpt });
       }
     });
     results.sort(function (a, b) { return b.score - a.score; });
     return results.slice(0, 8);
+  }
+
+  /* Page text contains code samples ("<Button asChild>"): escape every piece
+     before it reaches innerHTML, and only then add our own <mark>. */
+  function highlightMatch(text, query) {
+    return text.split(new RegExp('(' + escapeRegExp(query) + ')', 'ig')).map(function (part, i) {
+      return i % 2 ? '<mark class="search-highlight">' + escapeHtml(part) + '</mark>' : escapeHtml(part);
+    }).join('');
   }
 
   function escapeRegExp(s) {
@@ -502,22 +539,114 @@
     var typing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable;
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      searchInput.focus();
-      searchInput.select();
+      focusSearch();
     } else if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
       e.preventDefault();
-      searchInput.focus();
-      searchInput.select();
+      focusSearch();
     }
   });
+
+  function focusSearch() {
+    /* Below 1024px the search lives inside the closed drawer */
+    if (getComputedStyle(navToggle).display !== 'none') setNavOpen(true);
+    searchInput.focus();
+    searchInput.select();
+  }
 
   if (searchKbd && navigator.platform && navigator.platform.indexOf('Mac') === -1) {
     searchKbd.textContent = 'Ctrl K';
   }
 
+  /* ─── Live demos (switch, checkbox, radio, tabs, calendar, toast) ── */
+  function setChecked(el, on) {
+    el.classList.toggle('checked', on);
+    el.setAttribute('aria-checked', on ? 'true' : 'false');
+    if (el.classList.contains('radio')) el.innerHTML = on ? '<span class="radio-dot"></span>' : '';
+  }
+  function setPressed(el, on) {
+    el.classList.toggle('selected', on);
+    if (on) el.setAttribute('aria-pressed', 'true');
+    else el.removeAttribute('aria-pressed');
+  }
+  function selectTab(tab) {
+    var list = tab.closest('.tabs-list');
+    list.querySelectorAll('.tab-trigger').forEach(function (t) {
+      var on = t === tab;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var panel = list.parentElement.querySelector('[data-tab-panel]');
+    var name = tab.textContent.trim();
+    if (panel) panel.textContent = name + ' settings content goes here. This panel is shown when the "' + name + '" tab is active.';
+  }
+
+  contentArea.addEventListener('click', function (e) {
+    var el = e.target.closest('.switch, .checkbox, .radio, .tab-trigger, .calendar-day, [data-toast]');
+    if (!el || el.disabled) return;
+    if (el.matches('.switch, .checkbox')) setChecked(el, !el.classList.contains('checked'));
+    else if (el.matches('.radio')) {
+      var group = el.closest('[role="radiogroup"]');
+      if (group) group.querySelectorAll('.radio').forEach(function (r) { setChecked(r, r === el); });
+      else setChecked(el, true);
+    } else if (el.matches('.tab-trigger')) selectTab(el);
+    else if (el.matches('.calendar-day')) {
+      var grid = el.closest('.calendar-grid');
+      if (grid.querySelector('.in-range')) return; /* the range sample is static */
+      grid.querySelectorAll('.calendar-day.selected').forEach(function (d) { setPressed(d, false); });
+      setPressed(el, true);
+    } else showToast(el.dataset.toast, el.dataset.toastMessage);
+  });
+
+  /* Arrow keys move inside radio groups, tab lists and calendars */
+  contentArea.addEventListener('keydown', function (e) {
+    var el = e.target.closest('.radio, .tab-trigger, .calendar-day');
+    if (!el) return;
+    var isDay = el.matches('.calendar-day');
+    var step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: isDay ? 7 : 1, ArrowUp: isDay ? -7 : -1 }[e.key];
+    var scope = el.closest('[role="radiogroup"], .tabs-list, .calendar-grid');
+    if (!step || !scope) return;
+    var items = Array.prototype.slice.call(scope.querySelectorAll('.radio, .tab-trigger, .calendar-day'))
+      .filter(function (i) { return !i.disabled; });
+    var next = items[items.indexOf(el) + step] || (isDay ? null : items[step > 0 ? 0 : items.length - 1]);
+    if (!next) return;
+    e.preventDefault();
+    next.focus();
+    if (!isDay) next.click();
+  });
+
+  var TOAST_ICONS = {
+    success: ['--k-secondary', '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'],
+    error: ['--k-error', '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>'],
+    info: ['--k-primary', '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'],
+    warning: ['--k-warning', '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>'],
+  };
+  var toaster = null;
+  function showToast(type, message) {
+    if (!toaster) {
+      toaster = document.createElement('div');
+      toaster.className = 'toaster';
+      toaster.setAttribute('role', 'status');
+      document.body.appendChild(toaster);
+    }
+    var icon = TOAST_ICONS[type];
+    var toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = (icon
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="var(' + icon[0] + ')" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icon[1] + '</svg>'
+      : '<span class="spinner spinner-sm" aria-hidden="true"></span>') + '<span>' + escapeHtml(message) + '</span>';
+    toaster.appendChild(toast);
+    if (toaster.children.length > 3) toaster.firstChild.remove();
+    setTimeout(function () { toast.remove(); }, 4000);
+  }
+
   /* ─── Navigation events ────────────────────────────────── */
+  function isModifiedClick(e) {
+    return e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
+  }
+
   navLinks.forEach(function (link) {
     link.addEventListener('click', function (e) {
+      if (isModifiedClick(e)) return; /* let the browser open a new tab */
       e.preventDefault();
       var page = link.dataset.page;
       if (page && page !== state.currentPage) navigate(page, null);
@@ -527,18 +656,26 @@
   /* In-content page links (hero CTAs, pager, error page) */
   contentArea.addEventListener('click', function (e) {
     var link = e.target.closest('[data-page-link]');
-    if (!link) return;
+    if (!link || isModifiedClick(e)) return;
     e.preventDefault();
     navigate(link.dataset.pageLink, null);
   });
 
+  function setNavOpen(open) {
+    var wasOpen = sidebar.classList.contains('open');
+    sidebar.classList.toggle('open', open);
+    sidebarOverlay.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    /* A focused link inside a sidebar that just became hidden would lose focus */
+    if (wasOpen && !open && sidebar.contains(document.activeElement)) navToggle.focus();
+  }
+
   navToggle.addEventListener('click', function () {
-    sidebar.classList.toggle('open');
-    sidebarOverlay.classList.toggle('open');
+    setNavOpen(!sidebar.classList.contains('open'));
   });
-  sidebarOverlay.addEventListener('click', function () {
-    sidebar.classList.remove('open');
-    sidebarOverlay.classList.remove('open');
+  sidebarOverlay.addEventListener('click', function () { setNavOpen(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sidebar.classList.contains('open')) setNavOpen(false);
   });
 
   /* ─── Init ─────────────────────────────────────────────── */

@@ -4,7 +4,7 @@
 
 - React 19
 - TypeScript 5.9+
-- Tailwind CSS 3.4+
+- Tailwind CSS: v4 for new projects, 3.4 for existing products
 
 ## Dependencies
 
@@ -27,9 +27,30 @@
 - recharts (charts)
 - react-resizable-panels (resizable panels)
 
-## Tailwind Configuration
+## Tailwind v4 (new projects)
 
-This is the **exact** config shipped by the Cortex products (`cortex-coder-front`, `cortex-support-front`). It has **two color layers**:
+There is no `tailwind.config.js` in v4: the theme lives in CSS. Copy `tokens/cortex.css` and `tokens/tailwind-v4.css` from this repository and import them in this order:
+
+```css
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./cortex.css";
+@import "./tailwind-v4.css";
+```
+
+- Class names are the same as in v3 (`bg-surface-container-low`, `text-body-sm`, `gradient-primary`, `ghost-border-20`, `shadow-overlay`), so component code moves between versions unchanged.
+- `tw-animate-css` replaces `tailwindcss-animate`, which shadcn/ui deprecated in March 2025.
+- Both files are generated from `tokens/cortex.tokens.json`. Never edit them by hand.
+
+### React 19 component style
+
+- Take `ref` as a normal prop: `function Input({ className, ...props }: React.ComponentProps<"input">)`. New components do not use `React.forwardRef`.
+- Give every primitive a `data-slot` attribute, as current shadcn/ui does.
+- Use `sonner` for toasts. The shadcn `toast` component is deprecated.
+
+## Tailwind v3 Configuration (existing products)
+
+Used by `cortex-coder-front`, `cortex-support-front` and `cortex-note-app`. It has **two color layers**:
 
 1. **shadcn semantic tokens** (`border`, `primary`, `card`, …) wired to the HSL CSS variables below. These power every shadcn/ui component — without them classes like `bg-primary`, `border-border`, and `text-card-foreground` silently produce nothing.
 2. **Cortex brand/surface tokens** (`surface-*`, `k-*`, `on-surface*`) used directly for the dark theme and the gradient accent.
@@ -192,49 +213,51 @@ module.exports = {
 
 ## CSS Variables
 
+These are the values of `tokens/cortex.css`. Since v1.1 the shadcn layer equals the Cortex surfaces, so an unmodified shadcn `Popover` or `Card` already renders in the right color.
+
 The system is **dark-only**, so the dark palette lives directly on `:root` (no light block, no theme toggle). Wrap these in `@layer base`. `cortex-coder-front` is the one product that keeps a light `:root` and applies these under a `.dark` class on `<html>` — for a new app, prefer the dark-on-`:root` form below.
 
 ```css
 :root {
-  --background: 222.2 84% 4.9%;
-  --foreground: 210 40% 98%;
-  --card: 222.2 84% 4.9%;
-  --card-foreground: 210 40% 98%;
-  --popover: 222.2 84% 4.9%;
-  --popover-foreground: 210 40% 98%;
+  --background: 225 19% 8.2%;
+  --foreground: 240 5.5% 89.2%;
+  --card: 226.7 15.3% 11.6%;
+  --card-foreground: 240 5.5% 89.2%;
+  --popover: 226.7 15.3% 11.6%;
+  --popover-foreground: 240 5.5% 89.2%;
   --primary: 210 40% 98%;
   --primary-foreground: 222.2 47.4% 11.2%;
-  --secondary: 217.2 32.6% 17.5%;
-  --secondary-foreground: 210 40% 98%;
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%;
-  --accent: 217.2 32.6% 17.5%;
-  --accent-foreground: 210 40% 98%;
+  --secondary: 225 9.1% 17.3%;
+  --secondary-foreground: 240 5.5% 89.2%;
+  --muted: 225 9.1% 17.3%;
+  --muted-foreground: 228 20% 80%;
+  --accent: 225 9.1% 17.3%;
+  --accent-foreground: 240 5.5% 89.2%;
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 210 40% 98%;
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
+  --border: 223.6 9.9% 21.8%;
+  --input: 223.6 9.6% 22.5%;
   /* Focus ring is BRAND BLUE (#4D8EFF), not shadcn's light slate —
      every focus ring is part of the signature. */
   --ring: 218 100% 65%;
   --radius: 0.5rem;
   /* Data-viz categorical palette (see design-tokens.md → Data Visualization) */
   --chart-1: 218 100% 65%;
-  --chart-2: 255 92% 76%;
-  --chart-3: 188 86% 53%;
-  --chart-4: 329 86% 70%;
-  --chart-5: 43 96% 56%;
+  --chart-2: 255.1 91.7% 76.3%;
+  --chart-3: 187.9 85.7% 53.3%;
+  --chart-4: 328.6 85.5% 70.2%;
+  --chart-5: 43.3 96.4% 56.3%;
   --chart-6: 142 69% 58%;
   --chart-7: 27 96% 61%;
   --chart-8: 215 20% 65%;
-  --sidebar-background: 240 5.9% 10%;
-  --sidebar-foreground: 240 4.8% 95.9%;
-  --sidebar-primary: 224.3 76.3% 48%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 240 3.7% 15.9%;
-  --sidebar-accent-foreground: 240 4.8% 95.9%;
-  --sidebar-border: 240 3.7% 15.9%;
-  --sidebar-ring: 217.2 91.2% 59.8%;
+  --sidebar-background: 225 25% 6.3%;
+  --sidebar-foreground: 228 20% 80%;
+  --sidebar-primary: 218 100% 65%;
+  --sidebar-primary-foreground: 225 25% 6.3%;
+  --sidebar-accent: 225 9.1% 17.3%;
+  --sidebar-accent-foreground: 240 5.5% 89.2%;
+  --sidebar-border: 222 11.4% 17.3%;
+  --sidebar-ring: 218 100% 65%;
 }
 ```
 
@@ -294,7 +317,17 @@ Add to your root CSS inside `@layer base` (this is the exact base layer the prod
 
 ```ts
 import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
+import { extendTailwindMerge } from "tailwind-merge"
+
+// Without this, tailwind-merge reads text-body-sm & co. as text COLORS and drops
+// them (or the real color) whenever both sit on the same element.
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      "font-size": [{ text: ["display-sm", "title-sm", "body-sm", "label-sm", "code-sm"] }],
+    },
+  },
+})
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -339,8 +372,7 @@ The type scale and the brand helpers live in `@layer utilities`. These class nam
     text-transform: uppercase;
   }
   .text-body-sm {
-    font-size: 0.8125rem;       /* 13px — default body */
-    font-weight: 400;
+    font-size: 0.8125rem;       /* 13px — default body. No font-weight: it would beat font-medium */
     line-height: 1.5;
   }
   .text-title-sm {
@@ -359,7 +391,6 @@ The type scale and the brand helpers live in `@layer utilities`. These class nam
   }
   .text-code-sm {
     font-size: 0.75rem;         /* 12px */
-    font-weight: 400;
     font-family: "JetBrains Mono", monospace;
   }
 
@@ -380,7 +411,7 @@ The hex palette is identical across every Cortex product; only the framework plu
 
 ### Astro + Tailwind v4 (`cortex-coder-home`)
 
-No `tailwind.config.js`. Tokens are declared inline with `@theme` in the global CSS, and helpers use `@utility`:
+This product predates `tokens/tailwind-v4.css` and uses shorter names. New projects follow [Tailwind v4](#tailwind-v4-new-projects) above. Here, tokens are declared inline with `@theme` in the global CSS, and helpers use `@utility`:
 
 ```css
 @theme {

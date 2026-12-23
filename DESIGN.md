@@ -6,7 +6,7 @@ or spacing that are not documented below.
 
 > Two color layers coexist: **Cortex tokens** (brand/layout — use these deliberately) and the
 > **shadcn HSL layer** (comes along automatically with shadcn components — focus rings, borders,
-> default fills). Stack: React + TypeScript + Tailwind CSS 3.4 + Radix + shadcn/ui (New York style)
+> default fills). Stack: React 19 + TypeScript + Tailwind CSS (v4 for new projects, 3.4 supported) + Radix + shadcn/ui (New York style)
 > + `class-variance-authority` + `clsx` + `tailwind-merge`. Icons: `lucide-react`.
 
 ---
@@ -81,15 +81,15 @@ Two series = `chart-1` + `chart-5` (color-blind-safe). Grid lines = `ghost-borde
 
 | Token | HSL | Notes |
 |---|---|---|
-| `background` / `foreground` | `222.2 84% 4.9%` / `210 40% 98%` | App canvas + text (Cortex layers `surface-*` on top) |
-| `card` / `popover` (+ `-foreground`) | `222.2 84% 4.9%` / `210 40% 98%` | Surfaces |
+| `background` / `foreground` | `225 19% 8.2%` / `240 5.5% 89.2%` | = `surface-dim` / `on-surface` |
+| `card` / `popover` (+ `-foreground`) | `226.7 15.3% 11.6%` / `240 5.5% 89.2%` | = `surface-container-low` / `on-surface` |
 | `primary` / `primary-foreground` | `210 40% 98%` / `222.2 47.4% 11.2%` | Cortex CTAs override with `gradient-primary` |
-| `secondary` / `muted` / `accent` | `217.2 32.6% 17.5%` | Slate fills |
-| `muted-foreground` | `215 20.2% 65.1%` | Muted text |
+| `secondary` / `muted` / `accent` | `225 9.1% 17.3%` | = `surface-container-high` |
+| `muted-foreground` | `228 20% 80%` | = `on-surface-variant` |
 | `destructive` | `0 62.8% 30.6%` | Cortex uses `k-error` tints instead |
-| `border` / `input` | `217.2 32.6% 17.5%` | Default borders |
+| `border` / `input` | `223.6 9.9% 21.8%` / `223.6 9.6% 22.5%` | Opaque equivalents of `ghost-border` / `ghost-border-20` |
 | `ring` | **`218 100% 65%`** | Focus ring — recolored to **brand blue** (`#4D8EFF`) |
-| `sidebar.*` | `background 240 5.9% 10%`, `foreground 240 4.8% 95.9%`, `primary 224.3 76.3% 48%`, `accent 240 3.7% 15.9%`, `border 240 3.7% 15.9%`, `ring 217.2 91.2% 59.8%` | Sidebar primitive subtokens |
+| `sidebar.*` | `background 225 25% 6.3%`, `foreground 228 20% 80%`, `primary 218 100% 65%`, `accent 225 9.1% 17.3%`, `border 222 11.4% 17.3%`, `ring 218 100% 65%` | Sidebar primitive subtokens |
 
 ---
 
@@ -103,7 +103,7 @@ Two series = `chart-1` + `chart-5` (color-blind-safe). Grid lines = `ghost-borde
 | `text-display-sm` | 36px / 2.25rem | 700 | 1.2 | -0.02em | Page titles; shrinks to **26px / 1.625rem at < 640px** |
 | `text-title-sm` | 16px / 1rem | 600 | — | -0.02em | Section headings, card/dialog titles |
 | `text-body-sm` | 13px / 0.8125rem | 400 | 1.5 | normal | **Default body text** |
-| `text-label-sm` | 11px / 0.6875rem | 500 | — | 0.05em | **UPPERCASE** — labels, primary button text |
+| `text-label-sm` | 11px / 0.6875rem | 500 | — | 0.05em | **UPPERCASE** — labels, table headers, badges |
 | `text-code-sm` | 12px / 0.75rem | 400 | — | normal | JetBrains Mono — code, tooltips |
 
 **Rules:** headings use Inter with `tracking-tight` (-0.02em). Body base = Inter 13px, line-height
@@ -142,7 +142,7 @@ Base: `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-s
 
 | Variant | Classes |
 |---|---|
-| `default` (primary CTA) | `gradient-primary text-surface-container-lowest text-label-sm hover:brightness-110 active:brightness-95` |
+| `default` (primary CTA) | `gradient-primary text-surface-container-lowest text-body-sm hover:brightness-110 active:brightness-95` |
 | `secondary` | `bg-transparent border ghost-border-20 text-on-surface text-body-sm hover:bg-surface-container-high/50 active:bg-surface-container-high/70` |
 | `destructive` | `bg-k-error/20 text-k-error border border-k-error/40 text-body-sm hover:bg-k-error/30 active:brightness-95` |
 | `ghost` | `text-on-surface-variant text-body-sm hover:bg-surface-container-high hover:text-on-surface active:bg-surface-container-high/70` |
@@ -150,12 +150,12 @@ Base: `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-s
 | `link` | `text-k-primary text-body-sm underline-offset-4 hover:underline` |
 
 Sizes: `default` h-9 px-4 py-2 · `sm` h-8 px-3 · `lg` h-10 px-6 · `icon` h-8 w-8.
-**Primary CTA law:** blue gradient + **dark** text (`text-surface-container-lowest`) + **UPPERCASE**
-`text-label-sm`. Never put light text on the gradient (fails contrast on the light end). Loading =
+**Primary CTA law:** blue gradient + **dark** text (`text-surface-container-lowest`) + sentence-case
+`text-body-sm`, weight 500 from the base. Never put light text on the gradient (fails contrast on the light end). Loading =
 consumer renders a Spinner and sets `disabled` (no `loading` prop).
 
 ### Input / Textarea (native, no variants)
-`flex h-9 w-full rounded-sm border ghost-border-20 bg-surface-dim px-3 py-2 text-body-sm text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50`
+`flex h-9 w-full rounded-sm border ghost-border-20 bg-surface-dim px-3 py-2 text-body-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50`
 Textarea = same, swap `h-9` → `min-h-[80px]`. Error state: border → `border-k-error/50`, message
 below in `text-k-error`. No hover change. Focus uses `focus:` (not `focus-visible:`), **no offset**.
 
@@ -196,8 +196,8 @@ checked `bg-k-primary-container`; thumb `h-4 w-4 rounded-full bg-on-surface` tra
 `z-[100] overflow-hidden rounded-sm bg-surface-container-high px-2.5 py-1 text-code-sm text-on-surface shadow-overlay animate-fade-in`. Default open delay 700ms.
 
 ### Alert (custom, `cva`, non-interactive)
-Base: `relative w-full rounded-md border-l-[3px] px-4 py-3 text-body-sm flex gap-3 [&_svg]:w-4 [&_svg]:h-4 [&_svg]:shrink-0 [&_svg]:mt-0.5`.
-Variants `bg-<token>/10 border-<token> [&>svg]:text-<token>`: `info` (k-primary-container, `Info`),
+Base: `relative w-full rounded-md border px-4 py-3 text-body-sm flex gap-3 [&_svg]:w-4 [&_svg]:h-4 [&_svg]:shrink-0 [&_svg]:mt-0.5`.
+Variants `bg-<token>/10 border-<token>/40 [&>svg]:text-<token>`: `info` (k-primary-container, `Info`),
 `success` (k-secondary, `CircleCheck`), `warning` (k-warning, `TriangleAlert`), `error` (k-error,
 `CircleAlert`). `AlertTitle` = `text-on-surface font-semibold`; `AlertDescription` =
 `text-on-surface-variant`.
@@ -249,7 +249,7 @@ elements · respect `prefers-reduced-motion`.
 
 **Do**
 - Build depth with surface tokens (`surface-dim` → `-container-low` → `-container-high`).
-- Use the gradient + dark uppercase label for the single primary action per view.
+- Use the gradient + dark sentence-case label for the single primary action per view.
 - Keep every control in a form row at `h-9`.
 - Use `rounded-sm` (buttons, inputs, badges) and `rounded-md` (cards, dialogs, menus).
 - Give icons `w-4 h-4 strokeWidth={1.5}` (lucide-react).
@@ -317,7 +317,17 @@ command) · `overlay` 150 (standalone scrims) · `modal` 200 (dialogs, sheets, d
 ### `cn()` helper
 ```ts
 import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
+import { extendTailwindMerge } from "tailwind-merge"
+
+// Without this, tailwind-merge reads text-body-sm & co. as text COLORS and drops
+// them (or the real color) whenever both sit on the same element.
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      "font-size": [{ text: ["display-sm", "title-sm", "body-sm", "label-sm", "code-sm"] }],
+    },
+  },
+})
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))

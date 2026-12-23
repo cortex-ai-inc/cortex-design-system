@@ -25,46 +25,46 @@
   <div class="grid-2">
     <div class="preview-card">
       <div class="preview-card-header">Desktop Expanded</div>
-      <div class="preview-card-body" style="display: flex; gap: 0; background: #0C0E14; border-radius: 4px; overflow: hidden; min-height: 360px;">
-        <div style="width: 200px; background: #111319; border-right: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; padding: 8px; flex-shrink: 0;">
-          <div style="height: 36px; display: flex; align-items: center; padding: 0 8px; gap: 8px; margin-bottom: 8px;">
-            <div style="width: 20px; height: 20px; background: linear-gradient(135deg, #ADC6FF, #4D8EFF); border-radius: 4px;"></div>
-            <span style="font-size: 0.8125rem; font-weight: 600; color: #E2E2E5;">Cortex</span>
+      <div class="preview-card-body flex bg-lowest rounded-sm overflow-hidden" style="gap: 0; min-height: 360px">
+        <div class="bg-dim flex flex-col p-2 shrink-0" style="width: 200px; border-right: 1px solid var(--ghost-border)">
+          <div class="flex items-center gap-2 mb-2" style="height: 36px; padding: 0 8px">
+            <div class="rounded-sm" style="width: 20px; height: 20px; background: linear-gradient(135deg, var(--k-primary), var(--k-primary-container))"></div>
+            <span class="fs-body font-semibold text-default">Cortex</span>
           </div>
-          <div style="display: flex; flex-direction: column; gap: 2px; flex: 1;">
-            <div style="height: 32px; display: flex; align-items: center; padding: 0 8px; gap: 8px; font-size: 0.8125rem; color: #E2E2E5; background: #282A30; border-radius: 4px; border-left: 3px solid #4D8EFF;">
+          <div class="flex flex-col flex-1" style="gap: 2px">
+            <div class="flex items-center gap-2 fs-body text-default bg-high rounded-sm" style="height: 32px; padding: 0 8px; border-left: 3px solid var(--k-primary-container)">
               <span>&#x1F3E0;</span>
               <span>Dashboard</span>
             </div>
-            <div style="height: 32px; display: flex; align-items: center; padding: 0 8px; gap: 8px; font-size: 0.8125rem; color: #C2C6D6; border-radius: 4px;">
+            <div class="flex items-center gap-2 fs-body text-muted rounded-sm" style="height: 32px; padding: 0 8px">
               <span>&#x1F4CB;</span>
               <span>Tickets</span>
             </div>
-            <div style="height: 32px; display: flex; align-items: center; padding: 0 8px; gap: 8px; font-size: 0.8125rem; color: #C2C6D6; border-radius: 4px;">
+            <div class="flex items-center gap-2 fs-body text-muted rounded-sm" style="height: 32px; padding: 0 8px">
               <span>&#x1F465;</span>
               <span>Team</span>
             </div>
-            <div style="height: 32px; display: flex; align-items: center; padding: 0 8px; gap: 8px; font-size: 0.8125rem; color: #C2C6D6; border-radius: 4px;">
+            <div class="flex items-center gap-2 fs-body text-muted rounded-sm" style="height: 32px; padding: 0 8px">
               <span>&#x2699;</span>
               <span>Settings</span>
             </div>
           </div>
-          <div style="border-top: 1px solid rgba(255,255,255,0.06); padding-top: 8px; display: flex; flex-direction: column; gap: 2px;">
-            <div style="height: 32px; display: flex; align-items: center; padding: 0 8px; gap: 8px; font-size: 0.8125rem; color: #C2C6D6; border-radius: 4px;">
+          <div class="border-t flex flex-col" style="padding-top: 8px; gap: 2px">
+            <div class="flex items-center gap-2 fs-body text-muted rounded-sm" style="height: 32px; padding: 0 8px">
               <span>&#x1F4D6;</span>
               <span>Documentation</span>
             </div>
-            <div style="height: 32px; display: flex; align-items: center; padding: 0 8px; gap: 8px; font-size: 0.8125rem; color: #C2C6D6; border-radius: 4px;">
+            <div class="flex items-center gap-2 fs-body text-muted rounded-sm" style="height: 32px; padding: 0 8px">
               <span>&#x2753;</span>
               <span>Help</span>
             </div>
-            <div style="height: 32px; display: flex; align-items: center; padding: 0 8px; gap: 8px; font-size: 0.8125rem; color: #F87171; border-radius: 4px;">
+            <div class="flex items-center gap-2 fs-body text-error rounded-sm" style="height: 32px; padding: 0 8px">
               <span>&#x2192;</span>
               <span>Logout</span>
             </div>
           </div>
         </div>
-        <div style="flex: 1; background: #0C0E14; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: #6B7280; padding: 16px;">Content area</div>
+        <div class="flex-1 bg-lowest flex items-center justify-center fs-code p-4" style="color: var(--on-surface-variant)">Content area</div>
       </div>
       <div class="preview-card-footer">
         <span class="text-muted font-mono text-xs">Active item: bg-surface-container-high + 3px left border k-primary-container</span>
@@ -72,65 +72,65 @@
     </div>
     <div class="preview-card">
       <div class="preview-card-header">Desktop Collapsed</div>
-      <div class="preview-card-body" style="display: flex; gap: 0; background: #0C0E14; border-radius: 4px; overflow: hidden; min-height: 360px;">
-        <div style="width: 64px; background: #111319; border-right: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; align-items: center; padding: 8px 0; flex-shrink: 0;">
-          <div style="width: 48px; height: 36px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
-            <div style="width: 20px; height: 20px; background: linear-gradient(135deg, #ADC6FF, #4D8EFF); border-radius: 4px;"></div>
+      <div class="preview-card-body flex bg-lowest rounded-sm overflow-hidden" style="gap: 0; min-height: 360px">
+        <div class="bg-dim flex flex-col items-center shrink-0" style="width: 64px; border-right: 1px solid var(--ghost-border); padding: 8px 0">
+          <div class="flex items-center justify-center mb-2" style="width: 48px; height: 36px">
+            <div class="rounded-sm" style="width: 20px; height: 20px; background: linear-gradient(135deg, var(--k-primary), var(--k-primary-container))"></div>
           </div>
-          <div style="display: flex; flex-direction: column; gap: 2px; align-items: center; flex: 1; width: 100%; padding: 0 8px;">
-            <div style="width: 48px; height: 32px; display: flex; align-items: center; justify-content: center; background: #282A30; border-radius: 4px; position: relative;">
-              <span style="font-size: 0.875rem; color: #E2E2E5;">&#x1F3E0;</span>
-              <div style="position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; background: #4D8EFF; border-radius: 0 2px 2px 0;"></div>
+          <div class="flex flex-col items-center flex-1 w-full" style="gap: 2px; padding: 0 8px">
+            <div class="flex items-center justify-center bg-high rounded-sm relative" style="width: 48px; height: 32px">
+              <span class="text-default" style="font-size: 0.875rem">&#x1F3E0;</span>
+              <div class="absolute bg-primary" style="left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 0 2px 2px 0"></div>
             </div>
-            <div style="width: 48px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 4px;">
-              <span style="font-size: 0.875rem; color: #C2C6D6;">&#x1F4CB;</span>
+            <div class="flex items-center justify-center rounded-sm" style="width: 48px; height: 32px">
+              <span class="text-muted" style="font-size: 0.875rem">&#x1F4CB;</span>
             </div>
-            <div style="width: 48px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 4px;">
-              <span style="font-size: 0.875rem; color: #C2C6D6;">&#x1F465;</span>
+            <div class="flex items-center justify-center rounded-sm" style="width: 48px; height: 32px">
+              <span class="text-muted" style="font-size: 0.875rem">&#x1F465;</span>
             </div>
-            <div style="width: 48px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 4px;">
-              <span style="font-size: 0.875rem; color: #C2C6D6;">&#x2699;</span>
+            <div class="flex items-center justify-center rounded-sm" style="width: 48px; height: 32px">
+              <span class="text-muted" style="font-size: 0.875rem">&#x2699;</span>
             </div>
           </div>
-          <div style="border-top: 1px solid rgba(255,255,255,0.06); padding-top: 8px; display: flex; flex-direction: column; gap: 2px; align-items: center; width: 100%; padding-left: 8px; padding-right: 8px;">
-            <div style="width: 48px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 4px;">
-              <span style="font-size: 0.875rem; color: #C2C6D6;">&#x1F4D6;</span>
+          <div class="border-t flex flex-col items-center w-full" style="padding-top: 8px; gap: 2px; padding-left: 8px; padding-right: 8px">
+            <div class="flex items-center justify-center rounded-sm" style="width: 48px; height: 32px">
+              <span class="text-muted" style="font-size: 0.875rem">&#x1F4D6;</span>
             </div>
-            <div style="width: 48px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 4px;">
-              <span style="font-size: 0.875rem; color: #C2C6D6;">&#x2753;</span>
+            <div class="flex items-center justify-center rounded-sm" style="width: 48px; height: 32px">
+              <span class="text-muted" style="font-size: 0.875rem">&#x2753;</span>
             </div>
           </div>
         </div>
-        <div style="flex: 1; background: #0C0E14; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: #6B7280;">Content area</div>
+        <div class="flex-1 bg-lowest flex items-center justify-center fs-code" style="color: var(--on-surface-variant)">Content area</div>
       </div>
     </div>
   </div>
 
   <h2 id="mobile">Mobile Overlay</h2>
-  <div class="preview-card" style="max-width: 360px;">
+  <div class="preview-card" style="max-width: 360px">
     <div class="preview-card-header">Mobile Sidebar</div>
-    <div class="preview-card-body" style="display: flex; gap: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); border-radius: 4px; overflow: hidden; min-height: 300px;">
-      <div style="width: 220px; background: #111319; display: flex; flex-direction: column; padding: 8px; flex-shrink: 0;">
-        <div style="display: flex; align-items: center; justify-content: space-between; padding: 4px 8px; margin-bottom: 8px;">
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <div style="width: 20px; height: 20px; background: linear-gradient(135deg, #ADC6FF, #4D8EFF); border-radius: 4px;"></div>
-            <span style="font-size: 0.8125rem; font-weight: 600; color: #E2E2E5;">Cortex</span>
+    <div class="preview-card-body flex rounded-sm overflow-hidden" style="gap: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); min-height: 300px">
+      <div class="bg-dim flex flex-col p-2 shrink-0" style="width: 220px">
+        <div class="flex items-center justify-between mb-2" style="padding: 4px 8px">
+          <div class="flex items-center gap-2">
+            <div class="rounded-sm" style="width: 20px; height: 20px; background: linear-gradient(135deg, var(--k-primary), var(--k-primary-container))"></div>
+            <span class="fs-body font-semibold text-default">Cortex</span>
           </div>
-          <span style="color: #C2C6D6; cursor: pointer; font-size: 1rem;">&#x2715;</span>
+          <span class="text-muted cursor-pointer" style="font-size: 1rem">&#x2715;</span>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 2px; flex: 1;">
-          <div style="height: 32px; display: flex; align-items: center; padding: 0 8px; gap: 8px; font-size: 0.8125rem; color: #E2E2E5; background: #282A30; border-radius: 4px; border-left: 3px solid #4D8EFF;">
+        <div class="flex flex-col flex-1" style="gap: 2px">
+          <div class="flex items-center gap-2 fs-body text-default bg-high rounded-sm" style="height: 32px; padding: 0 8px; border-left: 3px solid var(--k-primary-container)">
             <span>&#x1F3E0;</span><span>Dashboard</span>
           </div>
-          <div style="height: 32px; display: flex; align-items: center; padding: 0 8px; gap: 8px; font-size: 0.8125rem; color: #C2C6D6; border-radius: 4px;">
+          <div class="flex items-center gap-2 fs-body text-muted rounded-sm" style="height: 32px; padding: 0 8px">
             <span>&#x1F4CB;</span><span>Tickets</span>
           </div>
-          <div style="height: 32px; display: flex; align-items: center; padding: 0 8px; gap: 8px; font-size: 0.8125rem; color: #C2C6D6; border-radius: 4px;">
+          <div class="flex items-center gap-2 fs-body text-muted rounded-sm" style="height: 32px; padding: 0 8px">
             <span>&#x1F465;</span><span>Team</span>
           </div>
         </div>
       </div>
-      <div style="flex: 1;"></div>
+      <div class="flex-1"></div>
     </div>
   </div>
 
@@ -164,15 +164,15 @@
 
   <h2 id="nav-item-states">Nav Item States</h2>
   <div class="preview-card">
-    <div class="preview-card-body" style="display: flex; flex-direction: column; gap: 4px; max-width: 260px;">
-      <div style="font-size: 0.6875rem; text-transform: uppercase; color: #C2C6D6; padding: 4px 8px; letter-spacing: 0.05em;">Main</div>
-      <div style="height: 32px; display: flex; align-items: center; padding: 0 8px; gap: 8px; font-size: 0.8125rem; color: #E2E2E5; background: #282A30; border-radius: 4px; border-left: 3px solid #4D8EFF;">
+    <div class="preview-card-body flex flex-col gap-1" style="max-width: 260px">
+      <div class="fs-label uppercase text-muted" style="padding: 4px 8px; letter-spacing: 0.05em">Main</div>
+      <div class="flex items-center gap-2 fs-body text-default bg-high rounded-sm" style="height: 32px; padding: 0 8px; border-left: 3px solid var(--k-primary-container)">
         <span>&#x1F3E0;</span> Dashboard
-        <span style="margin-left: auto; font-size: 0.625rem; color: #C2C6D6;">active</span>
+        <span class="text-muted" style="margin-left: auto; font-size: var(--text-label-sm)">active</span>
       </div>
-      <div style="height: 32px; display: flex; align-items: center; padding: 0 8px; gap: 8px; font-size: 0.8125rem; color: #C2C6D6; border-radius: 4px;">
+      <div class="flex items-center gap-2 fs-body text-muted rounded-sm" style="height: 32px; padding: 0 8px">
         <span>&#x1F4CB;</span> Tickets
-        <span style="margin-left: auto; font-size: 0.625rem; color: #6B7280;">hover</span>
+        <span style="margin-left: auto; font-size: var(--text-label-sm); color: var(--on-surface-variant)">hover</span>
       </div>
     </div>
   </div>

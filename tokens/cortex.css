@@ -1,0 +1,115 @@
+/* Generated from tokens/cortex.tokens.json by scripts/build-tokens.mjs. Do not edit. */
+
+:root {
+  color-scheme: dark;
+
+  /* Color */
+  --surface-dim: #111319;
+  --surface-container-lowest: #0C0E14;
+  --surface-container-low: #191B22;
+  --surface-container-high: #282A30;
+  --surface-container-highest: rgba(40, 42, 48, 0.70);
+  --k-primary: #ADC6FF;
+  --k-primary-container: #4D8EFF;
+  --on-surface: #E2E2E5;
+  --on-surface-variant: #C2C6D6;
+  --k-secondary: #4ADE80;
+  --k-error: #F87171;
+  --k-warning: #FBBF24;
+  --k-accent-violet: #A78BFA;
+  --k-accent-teal: #22D3EE;
+  --k-primary-tint: rgba(77, 142, 255, 0.08);
+  --ghost-border-10: rgba(194, 198, 214, 0.10);
+  --ghost-border: rgba(194, 198, 214, 0.15);
+  --ghost-border-20: rgba(194, 198, 214, 0.20);
+  --scrim: rgba(0, 0, 0, 0.60);
+
+  /* Data visualization, in usage order. HSL channels: use hsl(var(--chart-N)) */
+  --chart-1: 218 100% 65%;
+  --chart-2: 255.1 91.7% 76.3%;
+  --chart-3: 187.9 85.7% 53.3%;
+  --chart-4: 328.6 85.5% 70.2%;
+  --chart-5: 43.3 96.4% 56.3%;
+  --chart-6: 142 69% 58%;
+  --chart-7: 27 96% 61%;
+  --chart-8: 215 20% 65%;
+  --chart-grid: rgba(194, 198, 214, 0.10);
+
+  /* shadcn/ui semantic layer. HSL channels: use hsl(var(--card)) */
+  --background: 225 19% 8.2%;
+  --foreground: 240 5.5% 89.2%;
+  --card: 226.7 15.3% 11.6%;
+  --card-foreground: 240 5.5% 89.2%;
+  --popover: 226.7 15.3% 11.6%;
+  --popover-foreground: 240 5.5% 89.2%;
+  --primary: 210 40% 98%;
+  --primary-foreground: 222.2 47.4% 11.2%;
+  --secondary: 225 9.1% 17.3%;
+  --secondary-foreground: 240 5.5% 89.2%;
+  --muted: 225 9.1% 17.3%;
+  --muted-foreground: 228 20% 80%;
+  --accent: 225 9.1% 17.3%;
+  --accent-foreground: 240 5.5% 89.2%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 223.6 9.9% 21.8%;
+  --input: 223.6 9.6% 22.5%;
+  --ring: 218 100% 65%;
+  --sidebar-background: 225 25% 6.3%;
+  --sidebar-foreground: 228 20% 80%;
+  --sidebar-primary: 218 100% 65%;
+  --sidebar-primary-foreground: 225 25% 6.3%;
+  --sidebar-accent: 225 9.1% 17.3%;
+  --sidebar-accent-foreground: 240 5.5% 89.2%;
+  --sidebar-border: 222 11.4% 17.3%;
+  --sidebar-ring: 218 100% 65%;
+
+  /* Gradient */
+  --gradient-primary: linear-gradient(135deg, var(--k-primary) 0%, var(--k-primary-container) 100%);
+
+  /* Focus rings */
+  --focus-ring: 0 0 0 2px var(--surface-dim), 0 0 0 4px var(--k-primary-container);
+  --focus-ring-tight: 0 0 0 2px rgba(77, 142, 255, 0.5);
+  --focus-ring-inset: inset 0 0 0 2px var(--k-primary-container);
+
+  /* Radius */
+  --radius: 0.5rem;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-overlay: 0 8px 24px 0 rgba(0, 0, 0, 0.40);
+  --shadow-ambient: 0 32px 64px 0 rgba(0, 0, 0, 0.12);
+  --shadow-glow-primary: 0 0 24px 0 rgba(77, 142, 255, 0.25);
+
+  /* Motion */
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --motion-slow: 300ms;
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-linear: linear;
+
+  /* Interaction */
+  --opacity-disabled: 0.5;
+
+  /* Z-index layers */
+  --z-base: 0;
+  --z-sidebar: 10;
+  --z-topbar: 20;
+  --z-popover: 100;
+  --z-overlay: 150;
+  --z-modal: 200;
+  --z-toast: 300;
+
+  /* Typography */
+  --font-body: Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --text-display-sm: 2.25rem;
+  --text-title-sm: 1rem;
+  --text-body-sm: 0.8125rem;
+  --text-label-sm: 0.6875rem;
+  --text-code-sm: 0.75rem;
+}

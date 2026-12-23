@@ -18,6 +18,7 @@ If you are an LLM helping with a Cortex product, start with:
 
 | File | Description |
 |---|---|
+| `/tokens/cortex.tokens.json` | Source of truth for every token value (DTCG 2025.10). Generates `cortex.css` and `tailwind-v4.css` |
 | `getting-started.md` | Installation, Tailwind config, font setup, cn() utility, shadcn config |
 | `design-tokens.md` | Complete reference: colors, typography, spacing, radius, shadows, animations, z-index, gradients |
 

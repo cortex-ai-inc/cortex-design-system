@@ -7,6 +7,8 @@ This repository documents the Cortex Design System used across all Cortex AI pro
 | Path | What you'll find |
 |---|---|
 | `CLAUDE.md` (this file) | Design principles, quick-reference tokens, component index |
+| `tokens/cortex.tokens.json` | **Single source of truth for token values** (DTCG 2025.10). Edit it, then run `make tokens` |
+| `tokens/cortex.css`, `tokens/tailwind-v4.css` | Generated: `:root` variables + shadcn HSL layer, and the Tailwind v4 `@theme` |
 | `llm/getting-started.md` | Installation, Tailwind config, setup |
 | `llm/design-tokens.md` | Complete color palette, typography, spacing, elevation, motion, interaction states |
 | `llm/components/*.md` | One file per component — variants, props, states, examples |
@@ -83,13 +85,13 @@ Two color layers coexist. Besides the Cortex tokens above, the config maps the s
 
 | Token | Notes |
 |---|---|
-| `background` / `foreground` | App canvas + text (Cortex usually layers `surface-*` on top) |
+| `background` / `foreground` | = `surface-dim` / `on-surface` |
 | `primary` / `primary-foreground` | shadcn primary (Cortex CTAs override with `gradient-primary`) |
-| `secondary`, `muted`, `accent`, `popover`, `card` (+ `-foreground`) | Surfaces & fills |
+| `secondary`, `muted`, `accent`, `popover`, `card` (+ `-foreground`) | `card`, `popover` = `surface-container-low`; `secondary`, `muted`, `accent` = `surface-container-high` |
 | `destructive` | shadcn destructive (Cortex uses `k-error` tints) |
 | `border`, `input`, `ring` | Borders + `focus-visible:ring-ring` — `--ring` is **brand blue** (`218 100% 65%` = `#4D8EFF`) |
 | `chart-1..8` | Categorical chart palette (`hsl(var(--chart-N))`) |
-| `sidebar.*` | Sidebar primitive subtokens |
+| `sidebar.*` | Sidebar primitive subtokens; background = `surface-container-lowest` |
 
 Full HSL values: `llm/design-tokens.md` → *Semantic (shadcn) Tokens*.
 
@@ -99,9 +101,9 @@ Full HSL values: `llm/design-tokens.md` → *Semantic (shadcn) Tokens*.
 |---|---|---|---|
 | `text-display-sm` | 36px (2.25rem) | 700 | Page titles; shrinks to 26px on mobile |
 | `text-title-sm` | 16px (1rem) | 600 | Section headings |
-| `text-body-sm` | 13px (0.8125rem) | 400 | **Default body text** |
+| `text-body-sm` | 13px (0.8125rem) | inherits (400) | **Default body text**, button labels. Sets no weight, so `font-medium` works |
 | `text-label-sm` | 11px (0.6875rem) | 500 | Uppercase, 0.05em letter-spacing |
-| `text-code-sm` | 12px (0.75rem) | 400 | JetBrains Mono |
+| `text-code-sm` | 12px (0.75rem) | inherits (400) | JetBrains Mono |
 
 **Fonts**: Inter (body), JetBrains Mono (code).
 
@@ -157,7 +159,17 @@ Durations: `--motion-fast` 150ms (hovers) · `--motion-base` 200ms (entrances/ex
 
 ```ts
 import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
+import { extendTailwindMerge } from "tailwind-merge"
+
+// Without this, tailwind-merge reads text-body-sm & co. as text COLORS and drops
+// them (or the real color) whenever both sit on the same element.
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      "font-size": [{ text: ["display-sm", "title-sm", "body-sm", "label-sm", "code-sm"] }],
+    },
+  },
+})
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -227,7 +239,7 @@ Components live at `@/components/ui/` (path alias `@` → `./src`). See `llm/com
 | Drawer | vaul | Mobile bottom sheets |
 | Command | cmdk | Command palette with search |
 | Sonner | sonner | Toast notifications (dark theme) |
-| Alert | No (custom) | info, success, warning, error; tinted bg /10 + 3px left border; optional dismiss/action |
+| Alert | No (custom) | info, success, warning, error; tinted bg /10 + 1px border /40; optional dismiss/action |
 | Kbd | No (custom) | mono 11px chip, surface-container-high, ghost border; KbdGroup combos |
 | Accordion | Accordion | Chevron rotation on expand |
 | Toggle/ToggleGroup | Toggle | default/outline variants |
@@ -241,7 +253,7 @@ Components live at `@/components/ui/` (path alias `@` → `./src`). See `llm/com
 1. **Rectangular by default** — Use `rounded-sm`/`rounded-md` for buttons, cards, inputs, badges. `rounded-full` is reserved for inherently circular elements only: the Switch thumb/track, Spinner/StatusDot, and avatar fallbacks. Cortex badges are `rounded-sm` (not the raw shadcn `rounded-full`).
 2. **No 1px borders between major sections** — Use tonal shifts (different surface colors).
 3. **Never exceed 6px border-radius** for rectangular elements — Despite shadcn defaults, the products cap practical radius at `rounded-md` (6px).
-4. **Primary CTA = gradient with dark text** — `gradient-primary text-surface-container-lowest`. Never put light text (`on-surface`) on the gradient — it fails contrast on the light end.
+4. **Primary CTA = gradient with dark, sentence-case text** — `gradient-primary text-surface-container-lowest text-body-sm font-medium`. Never put light text (`on-surface`) on the gradient — it fails contrast on the light end.
 5. **Icons always `w-4 h-4` with `strokeWidth={1.5}`** — Standard lucide-react sizing. Exception: icon follows the text scale of its container — `text-label-sm` chips (Badge) use `size-3` (12px).
 6. **No modals for create/edit forms** — Always use dedicated pages. Dialog only for AlertDialog confirmations.
 7. **Toggle view/edit via `?mode=edit`** query parameter on detail pages.
@@ -282,3 +294,9 @@ One line per change, greppable. Products apply these to converge with the curren
 8. `MIGRATION(vNext): pressed feedback added — append active:brightness-95 (filled) / active:bg-surface-container-high/70 (transparent) to button variants — optional, cosmetic.`
 9. `MIGRATION(vNext): caret-blink easing is ease-out — no action; step-end in older docs was a documentation error.`
 10. `MIGRATION(vNext): cortex-coder-home (Tailwind v4) — add @theme lines for --color-chart-* and accents using the surface-lowest naming convention already in place.`
+11. `MIGRATION(v1.1): cn() must teach tailwind-merge the Cortex type scale — replace plain twMerge with the extendTailwindMerge version above; without it text-body-sm and text-label-sm delete the text color (or are deleted by it) — cortex-support-front, cortex-note-app (coder-front already ships it).`
+12. `MIGRATION(v1.1): shadcn HSL layer now equals the Cortex surfaces — copy the :root block from tokens/cortex.css into globals.css — all React products.`
+13. `MIGRATION(v1.1): primary button is sentence case — replace text-label-sm with text-body-sm in the button.tsx default variant, and drop font-weight: 400 from the .text-body-sm and .text-code-sm utilities so font-medium applies — all products.`
+14. `MIGRATION(v1.1): Alert has no side stripe — replace border-l-[3px] with border and border-<token> with border-<token>/40 in alert.tsx — all products.`
+15. `MIGRATION(v1.1): placeholder contrast meets AA — replace text-on-surface-variant/50 with /70 in input.tsx, textarea.tsx, select.tsx, combobox.tsx, date-picker.tsx, command.tsx — all products.`
+16. `MIGRATION(v1.1): notification counter uses dark text — replace text-white with text-surface-container-lowest on bg-k-error — all products with NotificationBell.`

@@ -28,7 +28,7 @@ import { Alert, AlertTitle, AlertDescription, AlertActions } from "@/components/
 
 | Part | Element | Description |
 |---|---|---|
-| `Alert` | `div[role=alert]` | Root; carries the CVA `variant`, left accent border, and tinted background |
+| `Alert` | `div[role=alert]` | Root; carries the CVA `variant`, a 1px border in the variant color at 40%, and a tinted background |
 | icon slot | first `svg` child | Optional lucide icon, auto-sized/positioned by the root's `[&_svg]` selectors |
 | `AlertTitle` | `p` | Bold one-line heading — `text-on-surface font-semibold` |
 | `AlertDescription` | `p` | Body copy — `text-on-surface-variant` |
@@ -39,10 +39,10 @@ import { Alert, AlertTitle, AlertDescription, AlertActions } from "@/components/
 
 | Variant | Background | Border (left) | Icon color | Icon | Use Case |
 |---|---|---|---|---|---|
-| info | `bg-k-primary-container/10` | `border-k-primary-container` | `[&>svg]:text-k-primary-container` | `Info` | Neutral guidance, contextual tips |
-| success | `bg-k-secondary/10` | `border-k-secondary` | `[&>svg]:text-k-secondary` | `CircleCheck` | Completed/resolved persistent state |
-| warning | `bg-k-warning/10` | `border-k-warning` | `[&>svg]:text-k-warning` | `TriangleAlert` | Degraded state, attention needed |
-| error | `bg-k-error/10` | `border-k-error` | `[&>svg]:text-k-error` | `CircleAlert` | Form-level errors, failures |
+| info | `bg-k-primary-container/10` | `border-k-primary-container/40` | `[&>svg]:text-k-primary-container` | `Info` | Neutral guidance, contextual tips |
+| success | `bg-k-secondary/10` | `border-k-secondary/40` | `[&>svg]:text-k-secondary` | `CircleCheck` | Completed/resolved persistent state |
+| warning | `bg-k-warning/10` | `border-k-warning/40` | `[&>svg]:text-k-warning` | `TriangleAlert` | Degraded state, attention needed |
+| error | `bg-k-error/10` | `border-k-error/40` | `[&>svg]:text-k-error` | `CircleAlert` | Form-level errors, failures |
 
 Icons are recommended but optional; when present, always the matching lucide icon at the standard `w-4 h-4` with `strokeWidth={1.5}`.
 
@@ -66,14 +66,14 @@ Non-interactive — the alert itself has **no** hover, focus, or active states. 
 
 ```ts
 const alertVariants = cva(
-  "relative w-full rounded-md border-l-[3px] px-4 py-3 text-body-sm flex gap-3 [&_svg]:w-4 [&_svg]:h-4 [&_svg]:shrink-0 [&_svg]:mt-0.5",
+  "relative w-full rounded-md border px-4 py-3 text-body-sm flex gap-3 [&_svg]:w-4 [&_svg]:h-4 [&_svg]:shrink-0 [&_svg]:mt-0.5",
   {
     variants: {
       variant: {
-        info: "bg-k-primary-container/10 border-k-primary-container [&>svg]:text-k-primary-container",
-        success: "bg-k-secondary/10 border-k-secondary [&>svg]:text-k-secondary",
-        warning: "bg-k-warning/10 border-k-warning [&>svg]:text-k-warning",
-        error: "bg-k-error/10 border-k-error [&>svg]:text-k-error",
+        info: "bg-k-primary-container/10 border-k-primary-container/40 [&>svg]:text-k-primary-container",
+        success: "bg-k-secondary/10 border-k-secondary/40 [&>svg]:text-k-secondary",
+        warning: "bg-k-warning/10 border-k-warning/40 [&>svg]:text-k-warning",
+        error: "bg-k-error/10 border-k-error/40 [&>svg]:text-k-error",
       },
     },
     defaultVariants: { variant: "info" },
@@ -110,7 +110,7 @@ Dismissible pattern (consumer-composed):
 </Alert>
 ```
 
-> Docs-site note: the documentation site's `.callout` / `.callout-info|success|warning|danger` classes share this visual language (8% tinted background + 3px left border). The product variant name is `error`; `callout-danger` is the site's legacy class name for the same tone.
+> Docs-site note: the documentation site's `.callout` / `.callout-info|success|warning|danger` classes share this visual language (10% tinted background + 1px full border at 40%). The product variant name is `error`; `callout-danger` is the site's legacy class name for the same tone.
 
 ## Usage
 

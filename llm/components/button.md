@@ -18,16 +18,16 @@ import { Button, buttonVariants } from "@/components/ui/button"
 
 | Variant | CSS Class | Visual Description | Use Case |
 |---|---|---|---|
-| default | `gradient-primary text-surface-container-lowest text-label-sm hover:brightness-110 active:brightness-95` | Blue gradient (#ADC6FF → #4D8EFF) with **dark** (#0C0E14), **uppercase** label text; brightens on hover | Primary CTA, main actions, form submissions |
+| default | `gradient-primary text-surface-container-lowest text-body-sm hover:brightness-110 active:brightness-95` | Blue gradient (#ADC6FF → #4D8EFF) with **dark** (#0C0E14), sentence-case label text; brightens on hover | Primary CTA, main actions, form submissions |
 | secondary | `bg-transparent ghost-border-20 border text-on-surface text-body-sm hover:bg-surface-container-high/50 active:bg-surface-container-high/70` | Transparent with an emphasized ghost border; fills subtly on hover | Secondary actions, cancel buttons |
 | destructive | `bg-k-error/20 text-k-error text-body-sm border border-k-error/40 hover:bg-k-error/30 active:brightness-95` | Red-tinted background, red text and border | Delete, remove, irreversible destructive actions |
 | ghost | `text-on-surface-variant text-body-sm hover:bg-surface-container-high hover:text-on-surface active:bg-surface-container-high/70` | No background; fills on hover | Toolbar actions, less prominent controls |
 | outline | `border ghost-border bg-transparent text-on-surface text-body-sm hover:bg-surface-container-high/50 active:bg-surface-container-high/70` | Subtle ghost border, no fill | Alternative to secondary, paired with default |
 | link | `text-k-primary text-body-sm underline-offset-4 hover:underline` | Text only, blue, underline on hover | Inline actions, navigation links styled as buttons |
 
-> **CTA language (from `cortex-coder-front`):** the primary `default` button is the brand's signature CTA — blue gradient, **dark** text (`text-surface-container-lowest` / `#0C0E14`), and **uppercase** `text-label-sm` (11px, letter-spacing 0.05em). Two rules that are easy to miss when porting it:
+> **CTA language (from `cortex-coder-front`):** the primary `default` button is the brand's signature CTA — blue gradient, **dark** text (`text-surface-container-lowest` / `#0C0E14`), sentence-case `text-body-sm` at weight 500. Two rules that are easy to miss when porting it:
 > 1. Dark text, never light (`text-on-surface` fails contrast on the gradient's light end).
-> 2. `text-label-sm` → the label renders UPPERCASE. So "New recording" displays as "NEW RECORDING". The other variants use sentence-case `text-body-sm`.
+> 2. `cn()` must extend tailwind-merge with the Cortex type scale (see `getting-started.md`). With the plain `twMerge`, the size class deletes the dark text color.
 
 ## Sizes
 
@@ -38,7 +38,7 @@ import { Button, buttonVariants } from "@/components/ui/button"
 | lg | h-10 (40px) | px-6 | Prominent CTAs, hero sections |
 | icon | h-8 w-8 (32px) | — | Icon-only toolbar/trigger buttons |
 
-Text size/case comes from the **variant** (default = `text-label-sm` uppercase; others = `text-body-sm`), not the size. Icons inside any size are forced to 16px via `[&_svg]:size-4 [&_svg]:shrink-0`.
+Every variant uses `text-body-sm`; size never changes the text. Icons inside any size are forced to 16px via `[&_svg]:size-4 [&_svg]:shrink-0`.
 
 This is the canonical control-height scale for all form controls (sm 32px / default 36px / lg 40px). Input and the Select trigger share the `h-9` default, so buttons align with sibling controls in a form row with zero hacks.
 
@@ -72,7 +72,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "gradient-primary text-surface-container-lowest text-label-sm hover:brightness-110 active:brightness-95",
+        default: "gradient-primary text-surface-container-lowest text-body-sm hover:brightness-110 active:brightness-95",
         secondary: "bg-transparent ghost-border-20 border text-on-surface text-body-sm hover:bg-surface-container-high/50 active:bg-surface-container-high/70",
         destructive: "bg-k-error/20 text-k-error text-body-sm border border-k-error/40 hover:bg-k-error/30 active:brightness-95",
         ghost: "text-on-surface-variant text-body-sm hover:bg-surface-container-high hover:text-on-surface active:bg-surface-container-high/70",
@@ -91,7 +91,7 @@ const buttonVariants = cva(
 )
 ```
 
-> Note: `cortex-coder-front` (the reference) does not always route primary CTAs through this component — it frequently hand-writes the same class string (`h-9 px-4 gradient-primary rounded-sm text-label-sm text-surface-container-lowest hover:brightness-110`) directly on a `<button>`. Either way the rendered CTA is identical: gradient + dark uppercase label.
+> Note: `cortex-coder-front` (the reference) does not always route primary CTAs through this component — it frequently hand-writes the same class string (`h-9 px-4 gradient-primary rounded-sm text-body-sm font-medium text-surface-container-lowest hover:brightness-110`) directly on a `<button>`. Either way the rendered CTA is identical: gradient + dark sentence-case label.
 
 ## Usage Guidelines
 

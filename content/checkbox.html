@@ -25,48 +25,48 @@
   <div class="grid-2">
     <div class="preview-card">
       <div class="preview-card-header">Unchecked</div>
-      <div class="preview-card-body" style="display: flex; align-items: center; gap: 8px;">
-        <div style="width: 16px; height: 16px; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; background: transparent; flex-shrink: 0;"></div>
-        <label style="font-size: 0.8125rem; color: #E2E2E5; cursor: pointer;">Enable notifications</label>
+      <div class="preview-card-body flex items-center gap-2">
+        <button type="button" class="checkbox" role="checkbox" aria-checked="false" aria-labelledby="checkbox-label-1"></button>
+        <span id="checkbox-label-1" class="fs-body text-default cursor-pointer">Enable notifications</span>
       </div>
     </div>
     <div class="preview-card">
       <div class="preview-card-header">Checked</div>
-      <div class="preview-card-body" style="display: flex; align-items: center; gap: 8px;">
-        <div style="width: 16px; height: 16px; border: 1px solid transparent; border-radius: 4px; background: #4D8EFF; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.625rem; line-height: 1;">&#x2713;</div>
-        <label style="font-size: 0.8125rem; color: #E2E2E5; cursor: pointer;">Enable notifications</label>
+      <div class="preview-card-body flex items-center gap-2">
+        <button type="button" class="checkbox checked" role="checkbox" aria-checked="true" aria-labelledby="checkbox-label-2"></button>
+        <span id="checkbox-label-2" class="fs-body text-default cursor-pointer">Enable notifications</span>
       </div>
     </div>
     <div class="preview-card">
       <div class="preview-card-header">Disabled (unchecked)</div>
-      <div class="preview-card-body" style="display: flex; align-items: center; gap: 8px;">
-        <div style="width: 16px; height: 16px; border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; background: transparent; flex-shrink: 0; opacity: 0.5;"></div>
-        <label style="font-size: 0.8125rem; color: #6B7280; cursor: not-allowed;">Enable notifications</label>
+      <div class="preview-card-body flex items-center gap-2">
+        <button type="button" class="checkbox" role="checkbox" aria-checked="false" aria-labelledby="checkbox-label-3" disabled></button>
+        <span id="checkbox-label-3" class="fs-body" style="color: var(--on-surface-variant); cursor: not-allowed">Enable notifications</span>
       </div>
     </div>
     <div class="preview-card">
       <div class="preview-card-header">Disabled (checked)</div>
-      <div class="preview-card-body" style="display: flex; align-items: center; gap: 8px;">
-        <div style="width: 16px; height: 16px; border: 1px solid transparent; border-radius: 4px; background: #4D8EFF; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.625rem; line-height: 1; opacity: 0.5;">&#x2713;</div>
-        <label style="font-size: 0.8125rem; color: #6B7280; cursor: not-allowed;">Enable notifications</label>
+      <div class="preview-card-body flex items-center gap-2">
+        <button type="button" class="checkbox checked" role="checkbox" aria-checked="true" aria-labelledby="checkbox-label-4" disabled></button>
+        <span id="checkbox-label-4" class="fs-body" style="color: var(--on-surface-variant); cursor: not-allowed">Enable notifications</span>
       </div>
     </div>
   </div>
 
-  <div class="preview-card" style="max-width: 480px;">
+  <div class="preview-card" style="max-width: 480px">
     <div class="preview-card-header">Checkbox Group</div>
-    <div class="preview-card-body" style="display: flex; flex-direction: column; gap: 12px;">
-      <div style="display: flex; align-items: center; gap: 8px;">
-        <div style="width: 16px; height: 16px; border: 1px solid transparent; border-radius: 4px; background: #4D8EFF; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.625rem;">&#x2713;</div>
-        <label style="font-size: 0.8125rem; color: #E2E2E5;">Email notifications</label>
+    <div class="preview-card-body flex flex-col gap-3">
+      <div class="flex items-center gap-2">
+        <button type="button" class="checkbox checked" role="checkbox" aria-checked="true" aria-labelledby="checkbox-label-5"></button>
+        <span id="checkbox-label-5" class="fs-body text-default">Email notifications</span>
       </div>
-      <div style="display: flex; align-items: center; gap: 8px;">
-        <div style="width: 16px; height: 16px; border: 1px solid transparent; border-radius: 4px; background: #4D8EFF; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.625rem;">&#x2713;</div>
-        <label style="font-size: 0.8125rem; color: #E2E2E5;">Push notifications</label>
+      <div class="flex items-center gap-2">
+        <button type="button" class="checkbox checked" role="checkbox" aria-checked="true" aria-labelledby="checkbox-label-6"></button>
+        <span id="checkbox-label-6" class="fs-body text-default">Push notifications</span>
       </div>
-      <div style="display: flex; align-items: center; gap: 8px;">
-        <div style="width: 16px; height: 16px; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; background: transparent; flex-shrink: 0;"></div>
-        <label style="font-size: 0.8125rem; color: #E2E2E5;">SMS notifications</label>
+      <div class="flex items-center gap-2">
+        <button type="button" class="checkbox" role="checkbox" aria-checked="false" aria-labelledby="checkbox-label-7"></button>
+        <span id="checkbox-label-7" class="fs-body text-default">SMS notifications</span>
       </div>
     </div>
   </div>

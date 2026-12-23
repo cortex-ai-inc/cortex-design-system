@@ -41,7 +41,7 @@ missing rather than guessing values.
    semantic tokens and utilities so it stays visually consistent with the rest of the system.
 5. **Honor the load-bearing rules** (see the Do's & Don'ts and Key Constraints in `DESIGN.md`):
    - Primary CTA = `gradient-primary` + **dark** text (`text-surface-container-lowest`) +
-     **UPPERCASE** `text-label-sm`. Never light text on the gradient.
+     sentence-case `text-body-sm`, weight 500. Never light text on the gradient.
    - Rectangular geometry: `rounded-sm` (buttons/inputs/badges), `rounded-md` (cards/dialogs/menus).
      `rounded-full` only for inherently circular elements.
    - All form-row controls are `h-9` (36px).
@@ -65,6 +65,6 @@ layouts, or styles. If the user explicitly says not to apply the design system, 
 
 - **User:** "Create a primary action button for this page."
 - **Agent:** Reads `DESIGN.md`, then emits the Button `default` variant — `gradient-primary`
-  background, `text-surface-container-lowest` (dark) UPPERCASE `text-label-sm` label, `h-9 px-4`,
+  background, `text-surface-container-lowest` (dark) sentence-case `text-body-sm` label, `h-9 px-4`,
   `rounded-sm`, `hover:brightness-110 active:brightness-95`, and the 2px brand-blue focus ring —
   composed with `cn()`.

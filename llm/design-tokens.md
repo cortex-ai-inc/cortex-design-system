@@ -107,18 +107,18 @@ Alongside the Cortex brand tokens above, the system maps the standard **shadcn/u
 
 | Token (Tailwind) | HSL var | Resolves to | Usage |
 |---|---|---|---|
-| `background` | `--background` `222.2 84% 4.9%` | near `#0A0E16` | App canvas (often overridden by `surface-dim`) |
-| `foreground` | `--foreground` `210 40% 98%` | near `#F8FAFC` | Default text on `background` |
+| `background` | `--background` `225 19% 8.2%` | `surface-dim` `#111319` | App canvas |
+| `foreground` | `--foreground` `240 5.5% 89.2%` | `on-surface` `#E2E2E5` | Default text on `background` |
 | `primary` | `--primary` `210 40% 98%` | near-white | shadcn primary surface (Cortex overrides primary CTAs with `gradient-primary`) |
 | `primary-foreground` | `--primary-foreground` `222.2 47.4% 11.2%` | dark | Text on `primary` |
-| `secondary` | `--secondary` `217.2 32.6% 17.5%` | slate | Secondary surfaces |
-| `muted` / `muted-foreground` | `--muted` / `--muted-foreground` | slate / `215 20.2% 65.1%` | Muted fills, muted text |
-| `accent` / `accent-foreground` | `--accent` `217.2 32.6% 17.5%` | slate | Hover/active fills in menus, list items |
-| `popover` / `popover-foreground` | `--popover` | slate | Dropdown / popover surfaces |
-| `card` / `card-foreground` | `--card` | slate | shadcn card surface (Cortex often uses `surface-container-low`) |
+| `secondary` | `--secondary` `225 9.1% 17.3%` | `surface-container-high` `#282A30` | Secondary surfaces |
+| `muted` / `muted-foreground` | `--muted` / `--muted-foreground` | `surface-container-high` / `on-surface-variant` | Muted fills, muted text |
+| `accent` / `accent-foreground` | `--accent` `225 9.1% 17.3%` | `surface-container-high` `#282A30` | Hover/active fills in menus, list items |
+| `popover` / `popover-foreground` | `--popover` `226.7 15.3% 11.6%` | `surface-container-low` `#191B22` | Dropdown / popover surfaces |
+| `card` / `card-foreground` | `--card` `226.7 15.3% 11.6%` | `surface-container-low` `#191B22` | shadcn card surface |
 | `destructive` | `--destructive` `0 62.8% 30.6%` | dark red | shadcn destructive (Cortex destructive uses `k-error` tints) |
-| `border` | `--border` `217.2 32.6% 17.5%` | slate | Default component borders (`border-border`) |
-| `input` | `--input` | slate | Input borders |
+| `border` | `--border` `223.6 9.9% 21.8%` | `#32353D`, opaque `ghost-border` | Default component borders (`border-border`) |
+| `input` | `--input` `223.6 9.6% 22.5%` | `#34373F`, opaque `ghost-border-20` | Input borders |
 | `ring` | `--ring` `218 100% 65%` | **brand blue** `#4D8EFF` | Focus ring (`focus-visible:ring-ring`) — recolored from shadcn's light slate so every focus ring is part of the signature |
 | `chart-1..8` | `--chart-1` … `--chart-8` | see *Data Visualization* | Categorical chart palette (`hsl(var(--chart-N))`) |
 | `sidebar.*` | `--sidebar-*` | — | shadcn Sidebar primitive subtokens |

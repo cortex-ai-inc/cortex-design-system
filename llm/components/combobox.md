@@ -34,7 +34,7 @@ import { Check, ChevronsUpDown, X } from "lucide-react"
 Popover                                       — open state + positioning (Radix Popover)
 ├─ PopoverTrigger asChild
 │   └─ Button role="combobox" aria-expanded   — styled as a form field (Select trigger tokens)
-│       ├─ value text | placeholder           — placeholder: text-on-surface-variant/50
+│       ├─ value text | placeholder           — placeholder: text-on-surface-variant/70
 │       └─ ChevronsUpDown                     — h-4 w-4 shrink-0 opacity-50
 └─ PopoverContent                             — w-[--radix-popover-trigger-width] p-0
     └─ Command                                — cmdk root (filtering, keyboard nav)
@@ -96,7 +96,7 @@ If a product wraps the recipe as `<Combobox />`, use this prop surface:
 |---|---|---|
 | Trigger | `flex h-9 w-full items-center justify-between rounded-sm border ghost-border-20 bg-surface-dim px-3 py-2 text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50` | Identical to the Select trigger (`h-9` form-control height); overrides Button variant styling |
 | Trigger icon | `ChevronsUpDown` — `h-4 w-4 shrink-0 opacity-50` | Signals "searchable" (Select keeps the single `ChevronDown`) |
-| Placeholder | `text-on-surface-variant/50` | Applied to the value span when no selection |
+| Placeholder | `text-on-surface-variant/70` | Applied to the value span when no selection |
 | Content | `w-[--radix-popover-trigger-width] p-0` on the shared panel recipe: `bg-surface-container-low border border-on-surface-variant/10 rounded-md shadow-overlay animate-fade-in` | Panel width tracks the trigger; canonical layer `z-[100]` (stock shadcn strings say `z-50`) |
 | Item (highlighted) | `data-[selected=true]:bg-surface-container-high` | cmdk pointer/keyboard highlight — same fill as Select item focus |
 | Item check | `Check` — `ml-auto h-4 w-4 text-k-primary-container` | Trailing blue check on the selected item; render `opacity-0` when unselected to keep row width stable |
@@ -119,7 +119,7 @@ Chip removal (`X`) must call `stopPropagation` so it does not reopen/close the p
 
 ## States
 
-- **Closed/default**: Trigger shows the selected label (or placeholder in `text-on-surface-variant/50`) + `ChevronsUpDown`.
+- **Closed/default**: Trigger shows the selected label (or placeholder in `text-on-surface-variant/70`) + `ChevronsUpDown`.
 - **Open**: Panel fades in (`animate-fade-in`, 200ms ease-out) at the trigger width; `CommandInput` receives focus automatically.
 - **Focus (trigger)**: `focus:ring-2 focus:ring-k-primary-container/50`, no offset — form-field ring.
 - **Disabled (trigger)**: `disabled:opacity-50 disabled:cursor-not-allowed`.
@@ -148,7 +148,7 @@ const [value, setValue] = useState("")
       {value ? (
         options.find((o) => o.value === value)?.label
       ) : (
-        <span className="text-on-surface-variant/50">Select assignee...</span>
+        <span className="text-on-surface-variant/70">Select assignee...</span>
       )}
       <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-50" strokeWidth={1.5} />
     </Button>

@@ -70,38 +70,38 @@
   <div class="grid-3">
     <div class="preview-card">
       <div class="preview-card-header">Vertical (default)</div>
-      <div class="preview-card-body" style="display: flex; flex-direction: column; gap: 8px;">
-        <div style="display: flex; flex-direction: column; gap: 4px;">
-          <label style="font-size: 0.6875rem; text-transform: uppercase; color: #C2C6D6; letter-spacing: 0.05em;">Email <span style="color: #F87171;">*</span></label>
-          <div style="height: 36px; background: #0C0E14; border: 1px solid rgba(255,255,255,0.12); border-radius: 4px;"></div>
+      <div class="preview-card-body flex flex-col gap-2">
+        <div class="flex flex-col gap-1">
+          <label class="fs-label uppercase text-muted" style="letter-spacing: 0.05em">Email <span class="text-error">*</span></label>
+          <div class="bg-lowest bordered rounded-sm" style="height: 36px"></div>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 4px;">
-          <label style="font-size: 0.6875rem; text-transform: uppercase; color: #C2C6D6; letter-spacing: 0.05em;">Password <span style="color: #F87171;">*</span></label>
-          <div style="height: 36px; background: #0C0E14; border: 1px solid rgba(255,255,255,0.12); border-radius: 4px;"></div>
+        <div class="flex flex-col gap-1">
+          <label class="fs-label uppercase text-muted" style="letter-spacing: 0.05em">Password <span class="text-error">*</span></label>
+          <div class="bg-lowest bordered rounded-sm" style="height: 36px"></div>
         </div>
       </div>
     </div>
     <div class="preview-card">
       <div class="preview-card-header">Horizontal</div>
-      <div class="preview-card-body" style="display: flex; flex-direction: column; gap: 12px;">
-        <div style="display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center;">
-          <label style="font-size: 0.6875rem; text-transform: uppercase; color: #C2C6D6; letter-spacing: 0.05em;">Name</label>
-          <div style="height: 36px; background: #0C0E14; border: 1px solid rgba(255,255,255,0.12); border-radius: 4px;"></div>
+      <div class="preview-card-body flex flex-col gap-3">
+        <div class="grid gap-3 items-center" style="grid-template-columns: 120px 1fr">
+          <label class="fs-label uppercase text-muted" style="letter-spacing: 0.05em">Name</label>
+          <div class="bg-lowest bordered rounded-sm" style="height: 36px"></div>
         </div>
-        <div style="display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center;">
-          <label style="font-size: 0.6875rem; text-transform: uppercase; color: #C2C6D6; letter-spacing: 0.05em;">Role</label>
-          <div style="height: 36px; background: #0C0E14; border: 1px solid rgba(255,255,255,0.12); border-radius: 4px;"></div>
+        <div class="grid gap-3 items-center" style="grid-template-columns: 120px 1fr">
+          <label class="fs-label uppercase text-muted" style="letter-spacing: 0.05em">Role</label>
+          <div class="bg-lowest bordered rounded-sm" style="height: 36px"></div>
         </div>
       </div>
     </div>
     <div class="preview-card">
       <div class="preview-card-header">Responsive</div>
-      <div class="preview-card-body" style="display: flex; flex-direction: column; gap: 8px;">
-        <p class="text-muted" style="font-size: 0.8125rem;">Vertical on mobile, horizontal on md+ via <code>md:grid-cols-[180px_1fr]</code></p>
-        <div style="display: grid; grid-template-columns: 1fr; gap: 12px;">
-          <div style="display: flex; flex-direction: column; gap: 4px;">
-            <label style="font-size: 0.6875rem; text-transform: uppercase; color: #C2C6D6;">Field</label>
-            <div style="height: 36px; background: #0C0E14; border: 1px solid rgba(255,255,255,0.12); border-radius: 4px;"></div>
+      <div class="preview-card-body flex flex-col gap-2">
+        <p class="text-muted fs-body">Vertical on mobile, horizontal on md+ via <code>md:grid-cols-[180px_1fr]</code></p>
+        <div class="grid gap-3" style="grid-template-columns: 1fr">
+          <div class="flex flex-col gap-1">
+            <label class="fs-label uppercase text-muted">Field</label>
+            <div class="bg-lowest bordered rounded-sm" style="height: 36px"></div>
           </div>
         </div>
       </div>
@@ -113,24 +113,24 @@
     FormSection groups related fields into a card-like container with an icon, title, and optional description.
     Each section represents a logical group within the form (e.g., "Profile Details", "Notifications").
   </p>
-  <div class="preview-card" style="max-width: 640px;">
+  <div class="preview-card" style="max-width: 640px">
     <div class="preview-card-header">FormSection Example</div>
-    <div class="preview-card-body" style="display: flex; flex-direction: column; gap: 20px;">
-      <div style="display: flex; gap: 12px; align-items: flex-start;">
-        <div style="width: 32px; height: 32px; background: rgba(77,142,255,0.12); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #ADC6FF; font-size: 1rem;">&#x1F464;</div>
-        <div style="flex: 1; display: flex; flex-direction: column; gap: 16px;">
+    <div class="preview-card-body flex flex-col gap-5">
+      <div class="flex gap-3 items-start">
+        <div class="rounded-sm flex items-center justify-center text-primary" style="width: 32px; height: 32px; background: rgba(77,142,255,0.12); font-size: 1rem">&#x1F464;</div>
+        <div class="flex-1 flex flex-col gap-4">
           <div>
-            <div style="font-size: 0.9375rem; font-weight: 600; color: #E2E2E5;">Profile Details</div>
-            <div style="font-size: 0.8125rem; color: #C2C6D6;">Basic information about your account.</div>
+            <div class="font-semibold text-default" style="font-size: 0.9375rem">Profile Details</div>
+            <div class="fs-body text-muted">Basic information about your account.</div>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px;">
-            <div style="display: flex; flex-direction: column; gap: 4px;">
-              <label style="font-size: 0.6875rem; text-transform: uppercase; color: #C2C6D6;">Name</label>
-              <div style="height: 36px; background: #0C0E14; border: 1px solid rgba(255,255,255,0.12); border-radius: 4px;"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2" style="grid-template-columns: 1fr 1fr; gap: 16px 24px">
+            <div class="flex flex-col gap-1">
+              <label class="fs-label uppercase text-muted">Name</label>
+              <div class="bg-lowest bordered rounded-sm" style="height: 36px"></div>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 4px;">
-              <label style="font-size: 0.6875rem; text-transform: uppercase; color: #C2C6D6;">Email</label>
-              <div style="height: 36px; background: #0C0E14; border: 1px solid rgba(255,255,255,0.12); border-radius: 4px;"></div>
+            <div class="flex flex-col gap-1">
+              <label class="fs-label uppercase text-muted">Email</label>
+              <div class="bg-lowest bordered rounded-sm" style="height: 36px"></div>
             </div>
           </div>
         </div>
@@ -141,31 +141,31 @@
   <h2 id="form-patterns">Form Patterns</h2>
 
   <h3 id="standard-form">Standard Form Layout</h3>
-  <div class="preview-card" style="max-width: 720px;">
+  <div class="preview-card" style="max-width: 720px">
     <div class="preview-card-header">Complete Form Layout</div>
-    <div class="preview-card-body" style="display: flex; flex-direction: column; gap: 24px;">
-      <div style="display: flex; gap: 12px; align-items: flex-start;">
-        <div style="width: 32px; height: 32px; background: rgba(77,142,255,0.12); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #ADC6FF; font-size: 1rem;">&#x2699;</div>
-        <div style="flex: 1; display: flex; flex-direction: column; gap: 16px;">
+    <div class="preview-card-body flex flex-col gap-6">
+      <div class="flex gap-3 items-start">
+        <div class="rounded-sm flex items-center justify-center text-primary" style="width: 32px; height: 32px; background: rgba(77,142,255,0.12); font-size: 1rem">&#x2699;</div>
+        <div class="flex-1 flex flex-col gap-4">
           <div>
-            <div style="font-size: 0.9375rem; font-weight: 600; color: #E2E2E5;">Settings</div>
-            <div style="font-size: 0.8125rem; color: #C2C6D6;">Configure your workspace preferences.</div>
+            <div class="font-semibold text-default" style="font-size: 0.9375rem">Settings</div>
+            <div class="fs-body text-muted">Configure your workspace preferences.</div>
           </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px;">
-            <div style="display: flex; flex-direction: column; gap: 4px; grid-column: 1 / -1;">
-              <label style="font-size: 0.6875rem; text-transform: uppercase; color: #C2C6D6;">Workspace name</label>
-              <div style="height: 36px; background: #0C0E14; border: 1px solid rgba(255,255,255,0.12); border-radius: 4px;"></div>
+          <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 16px 24px">
+            <div class="flex flex-col gap-1" style="grid-column: 1 / -1">
+              <label class="fs-label uppercase text-muted">Workspace name</label>
+              <div class="bg-lowest bordered rounded-sm" style="height: 36px"></div>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 4px;">
-              <label style="font-size: 0.6875rem; text-transform: uppercase; color: #C2C6D6;">Language</label>
-              <div style="height: 36px; background: #0C0E14; border: 1px solid rgba(255,255,255,0.12); border-radius: 4px;"></div>
+            <div class="flex flex-col gap-1">
+              <label class="fs-label uppercase text-muted">Language</label>
+              <div class="bg-lowest bordered rounded-sm" style="height: 36px"></div>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 4px;">
-              <label style="font-size: 0.6875rem; text-transform: uppercase; color: #C2C6D6;">Timezone</label>
-              <div style="height: 36px; background: #0C0E14; border: 1px solid rgba(255,255,255,0.12); border-radius: 4px;"></div>
+            <div class="flex flex-col gap-1">
+              <label class="fs-label uppercase text-muted">Timezone</label>
+              <div class="bg-lowest bordered rounded-sm" style="height: 36px"></div>
             </div>
           </div>
-          <div style="border-top: 1px solid rgba(255,255,255,0.06); padding-top: 16px; display: flex; gap: 8px; justify-content: flex-end;">
+          <div class="border-t flex gap-2 justify-end" style="padding-top: 16px">
             <button class="btn btn-ghost">Cancel</button>
             <button class="btn btn-primary">Save changes</button>
           </div>
@@ -205,11 +205,11 @@
   <h2 id="validation">Validation Pattern</h2>
   <div class="preview-card">
     <div class="preview-card-header">Error State</div>
-    <div class="preview-card-body" style="display: flex; flex-direction: column; gap: 8px; max-width: 400px;">
-      <div style="display: flex; flex-direction: column; gap: 4px;">
-        <label style="font-size: 0.6875rem; text-transform: uppercase; color: #C2C6D6; letter-spacing: 0.05em;">Email <span style="color: #F87171;">*</span></label>
-        <div style="height: 36px; background: #0C0E14; border: 1px solid #F87171; border-radius: 4px;"></div>
-        <div style="font-size: 0.75rem; color: #F87171;">Please enter a valid email address.</div>
+    <div class="preview-card-body flex flex-col gap-2" style="max-width: 400px">
+      <div class="flex flex-col gap-1">
+        <label class="fs-label uppercase text-muted" style="letter-spacing: 0.05em">Email <span class="text-error">*</span></label>
+        <div class="bg-lowest rounded-sm" style="height: 36px; border: 1px solid var(--k-error)"></div>
+        <div class="fs-code text-error">Please enter a valid email address.</div>
       </div>
     </div>
   </div>

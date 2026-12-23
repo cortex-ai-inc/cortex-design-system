@@ -21,8 +21,8 @@ The official design system for Cortex AI — a **dark-only**, **shadcn/ui-based*
 | Layer | Technology |
 |---|---|
 | Runtime | React 19 + TypeScript 5.9 |
-| Styling | Tailwind CSS 3.4 + CVA + clsx + tailwind-merge |
-| Animations | tailwindcss-animate + tw-animate-css |
+| Styling | Tailwind CSS (v4 for new projects, 3.4 supported) + CVA + clsx + tailwind-merge |
+| Animations | tw-animate-css (v4) / tailwindcss-animate (v3) |
 | UI Primitives | Radix UI v1 (headless, accessible) |
 | Component Library | shadcn/ui (New York style) |
 | Icons | lucide-react 0.562 |
@@ -35,60 +35,29 @@ The official design system for Cortex AI — a **dark-only**, **shadcn/ui-based*
 
 ```
 cortex-design-system/
-├── index.html                 # Landing page
-├── assets/
-│   └── styles.css             # Shared design system styles
-├── pages/
-│   ├── getting-started/
-│   │   ├── overview.html      # Design principles & philosophy
-│   │   └── installation.html  # Setup & usage guide
-│   ├── tokens/
-│   │   ├── colors.html        # Color palette & tokens
-│   │   ├── typography.html    # Font scale & text utilities
-│   │   ├── spacing-and-radius.html
-│   │   ├── shadows.html       # Box shadows
-│   │   └── animations.html    # Keyframes & transitions
-│   ├── components/
-│   │   ├── button.html
-│   │   ├── badge.html
-│   │   ├── card.html
-│   │   ├── dialog.html
-│   │   ├── form.html
-│   │   ├── input.html
-│   │   ├── select.html
-│   │   ├── checkbox.html
-│   │   ├── switch.html
-│   │   ├── tabs.html
-│   │   ├── avatar.html
-│   │   ├── dropdown-menu.html
-│   │   ├── sidebar.html
-│   │   ├── topbar.html
-│   │   ├── notification.html
-│   │   ├── spinner.html
-│   │   ├── skeleton.html
-│   │   ├── tooltip.html
-│   │   ├── table.html
-│   │   ├── toast.html
-│   │   ├── progress.html
-│   │   ├── status-dot.html
-│   │   ├── pagination.html
-│   │   ├── breadcrumb.html
-│   │   ├── item.html
-│   │   ├── field.html
-│   │   ├── input-group.html
-│   │   ├── empty-state.html
-│   │   ├── accordion.html
-│   │   ├── command-palette.html
-│   │   └── modal.html
-│   └── patterns/
-│       ├── layout.html
-│       ├── navigation.html
-│       ├── forms.html
-│       ├── iconography.html
-│       ├── rich-text.html
-│       └── chat.html
-└── README.md
+├── index.html              # Documentation site (shell + navigation)
+├── content/                # One HTML fragment per page, loaded by assets/app.js
+├── assets/                 # Site styles, router, search and live demos
+├── tokens/
+│   ├── cortex.tokens.json  # Source of truth (DTCG 2025.10). Edit this one
+│   ├── cortex.css          # Generated: :root variables + shadcn HSL layer
+│   └── tailwind-v4.css     # Generated: Tailwind v4 @theme and utilities
+├── llm/                    # Markdown guides for LLMs (tokens, components, patterns)
+├── scripts/                # Token generator and documentation checks
+├── DESIGN.md               # Portable spec, mirrored in .claude/skills/cortex-design-system/
+├── PRODUCT.md              # Product context read by Impeccable
+└── CLAUDE.md               # Entry point for LLMs
 ```
+
+## Working on it
+
+| Command | What it does |
+|---|---|
+| `make up` | Serves the site at http://localhost:8000 |
+| `make tokens` | Regenerates `tokens/*.css` after editing `cortex.tokens.json` |
+| `make check` | Verifies generated tokens, page structure and spec mirrors |
+
+[Impeccable](https://impeccable.style) is versioned in `.claude/skills/impeccable`. Its hook is per developer: run `/impeccable hooks on` once in Claude Code. Update with `npx impeccable update`.
 
 ## Projects Using Cortex Design System
 

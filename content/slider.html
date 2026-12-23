@@ -48,53 +48,53 @@
   <div class="grid-2">
     <div class="preview-card">
       <div class="preview-card-header">Single value</div>
-      <div class="preview-card-body" style="padding-top: 28px; padding-bottom: 28px;">
+      <div class="preview-card-body" style="padding-top: 28px; padding-bottom: 28px">
         <div class="slider">
           <div class="slider-track">
-            <div class="slider-range" style="left: 0; width: 50%;"></div>
+            <div class="slider-range" style="left: 0; width: 50%"></div>
           </div>
-          <div class="slider-thumb" style="left: 50%;"></div>
+          <div class="slider-thumb" style="left: 50%"></div>
         </div>
       </div>
       <div class="preview-card-footer"><code>&lt;Slider defaultValue={[50]} max={100} step={1} /&gt;</code></div>
     </div>
     <div class="preview-card">
       <div class="preview-card-header">Range — two thumbs</div>
-      <div class="preview-card-body" style="padding-top: 28px; padding-bottom: 28px;">
+      <div class="preview-card-body" style="padding-top: 28px; padding-bottom: 28px">
         <div class="slider">
           <div class="slider-track">
-            <div class="slider-range" style="left: 20%; width: 40%;"></div>
+            <div class="slider-range" style="left: 20%; width: 40%"></div>
           </div>
-          <div class="slider-thumb" style="left: 20%;"></div>
-          <div class="slider-thumb" style="left: 60%;"></div>
+          <div class="slider-thumb" style="left: 20%"></div>
+          <div class="slider-thumb" style="left: 60%"></div>
         </div>
       </div>
       <div class="preview-card-footer"><code>&lt;Slider defaultValue={[20, 60]} minStepsBetweenThumbs={1} /&gt;</code></div>
     </div>
     <div class="preview-card">
       <div class="preview-card-header">With value label</div>
-      <div class="preview-card-body" style="display: flex; flex-direction: column; gap: 12px;">
-        <div class="text-body-sm" style="display: flex; justify-content: space-between;">
+      <div class="preview-card-body flex flex-col gap-3">
+        <div class="text-body-sm flex justify-between">
           <span>Volume</span>
           <span class="text-muted">50%</span>
         </div>
         <div class="slider">
           <div class="slider-track">
-            <div class="slider-range" style="left: 0; width: 50%;"></div>
+            <div class="slider-range" style="left: 0; width: 50%"></div>
           </div>
-          <div class="slider-thumb" style="left: 50%;"></div>
+          <div class="slider-thumb" style="left: 50%"></div>
         </div>
       </div>
       <div class="preview-card-footer"><code>label row: flex justify-between text-body-sm — muted value (Progress pattern)</code></div>
     </div>
     <div class="preview-card">
       <div class="preview-card-header">Disabled</div>
-      <div class="preview-card-body" style="padding-top: 28px; padding-bottom: 28px;">
+      <div class="preview-card-body" style="padding-top: 28px; padding-bottom: 28px">
         <div class="slider disabled">
           <div class="slider-track">
-            <div class="slider-range" style="left: 0; width: 35%;"></div>
+            <div class="slider-range" style="left: 0; width: 35%"></div>
           </div>
-          <div class="slider-thumb" style="left: 35%;"></div>
+          <div class="slider-thumb" style="left: 35%"></div>
         </div>
       </div>
       <div class="preview-card-footer"><code>data-[disabled]:opacity-50 on the root — thumb pointer-events-none</code></div>
@@ -105,31 +105,31 @@
   <div class="preview-card">
     <div class="preview-card-header">Thumb states</div>
     <div class="preview-card-body state-grid">
-      <div class="state-cell" style="width: 100%;">
+      <div class="state-cell w-full">
         <span class="state-label">Default</span>
         <div class="slider">
           <div class="slider-track">
-            <div class="slider-range" style="left: 0; width: 50%;"></div>
+            <div class="slider-range" style="left: 0; width: 50%"></div>
           </div>
-          <div class="slider-thumb" style="left: 50%;"></div>
+          <div class="slider-thumb" style="left: 50%"></div>
         </div>
       </div>
-      <div class="state-cell" style="width: 100%;">
+      <div class="state-cell w-full">
         <span class="state-label">Focus</span>
         <div class="slider">
           <div class="slider-track">
-            <div class="slider-range" style="left: 0; width: 50%;"></div>
+            <div class="slider-range" style="left: 0; width: 50%"></div>
           </div>
-          <div class="slider-thumb" style="left: 50%; box-shadow: var(--focus-ring-tight);"></div>
+          <div class="slider-thumb" style="left: 50%; box-shadow: var(--focus-ring-tight)"></div>
         </div>
       </div>
-      <div class="state-cell" style="width: 100%;">
+      <div class="state-cell w-full">
         <span class="state-label">Disabled</span>
         <div class="slider disabled">
           <div class="slider-track">
-            <div class="slider-range" style="left: 0; width: 50%;"></div>
+            <div class="slider-range" style="left: 0; width: 50%"></div>
           </div>
-          <div class="slider-thumb" style="left: 50%;"></div>
+          <div class="slider-thumb" style="left: 50%"></div>
         </div>
       </div>
     </div>

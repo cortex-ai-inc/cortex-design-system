@@ -56,57 +56,57 @@
   <div class="grid-3">
     <div class="preview-card">
       <div class="preview-card-header">Default</div>
-      <div class="preview-card-body" style="display: flex; flex-direction: column; gap: 8px;">
+      <div class="preview-card-body flex flex-col gap-2">
         <label class="text-label-sm text-muted">Role</label>
-        <div style="height: 36px; background: var(--surface-dim); border: 1px solid var(--ghost-border-20); border-radius: 4px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; font-size: 0.8125rem; color: var(--on-surface-variant); cursor: pointer;">
+        <div class="bg-dim bordered-20 rounded-sm flex items-center justify-between fs-body text-muted cursor-pointer" style="height: 36px; padding: 0 12px">
           <span>Select role...</span>
-          <span style="font-size: 0.625rem;">&#x25BC;</span>
+          <span style="font-size: var(--text-label-sm)">&#x25BC;</span>
         </div>
       </div>
     </div>
     <div class="preview-card">
       <div class="preview-card-header">Open</div>
-      <div class="preview-card-body" style="display: flex; flex-direction: column; gap: 8px;">
+      <div class="preview-card-body flex flex-col gap-2">
         <label class="text-label-sm text-muted">Role</label>
-        <div style="height: 36px; background: var(--surface-dim); border: 1px solid rgba(77,142,255,0.5); border-radius: 4px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; font-size: 0.8125rem; color: var(--on-surface); cursor: pointer; box-shadow: var(--focus-ring-tight);">
+        <div class="bg-dim rounded-sm flex items-center justify-between fs-body text-default cursor-pointer" style="height: 36px; border: 1px solid rgba(77,142,255,0.5); padding: 0 12px; box-shadow: var(--focus-ring-tight)">
           <span>Agent</span>
-          <span style="color: var(--on-surface-variant); font-size: 0.625rem;">&#x25B2;</span>
+          <span class="text-muted" style="font-size: var(--text-label-sm)">&#x25B2;</span>
         </div>
       </div>
     </div>
     <div class="preview-card">
       <div class="preview-card-header">Dropdown Content</div>
-      <div class="preview-card-body" style="display: flex; flex-direction: column; gap: 4px; background: var(--surface-container-low); border: 1px solid var(--ghost-border-10); border-radius: 6px; padding: 8px; max-width: 200px; box-shadow: var(--shadow-overlay);">
-        <div style="height: 32px; display: flex; align-items: center; padding: 0 8px; font-size: 0.8125rem; color: var(--on-surface); border-radius: 4px;">Admin</div>
-        <div style="height: 32px; display: flex; align-items: center; padding: 0 8px; font-size: 0.8125rem; color: var(--on-surface); border-radius: 4px; background: var(--surface-container-high);">Agent</div>
-        <div style="height: 32px; display: flex; align-items: center; padding: 0 8px; font-size: 0.8125rem; color: var(--on-surface); border-radius: 4px;">Viewer</div>
+      <div class="preview-card-body flex flex-col gap-1 bg-low rounded-md p-2" style="border: 1px solid var(--ghost-border-10); max-width: 200px; box-shadow: var(--shadow-overlay)">
+        <div class="flex items-center fs-body text-default rounded-sm" style="height: 32px; padding: 0 8px">Admin</div>
+        <div class="flex items-center fs-body text-default rounded-sm bg-high" style="height: 32px; padding: 0 8px">Agent</div>
+        <div class="flex items-center fs-body text-default rounded-sm" style="height: 32px; padding: 0 8px">Viewer</div>
       </div>
     </div>
   </div>
 
-  <div class="preview-card" style="max-width: 400px;">
+  <div class="preview-card" style="max-width: 400px">
     <div class="preview-card-header">Select States <span class="badge badge-primary">Live</span></div>
-    <div class="preview-card-body" style="display: flex; flex-direction: column; gap: 16px;">
-      <div style="display: flex; flex-direction: column; gap: 4px; width: 100%;">
+    <div class="preview-card-body flex flex-col gap-4">
+      <div class="flex flex-col gap-1 w-full">
         <label class="text-label-sm text-muted" for="demo-select-enabled">Enabled</label>
-        <select class="input" id="demo-select-enabled" style="cursor:pointer;">
+        <select class="input cursor-pointer" id="demo-select-enabled">
           <option>Admin</option>
           <option selected>Agent</option>
           <option>Viewer</option>
         </select>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 4px; width: 100%;">
+      <div class="flex flex-col gap-1 w-full">
         <label class="text-label-sm text-muted" for="demo-select-disabled">Disabled</label>
         <select class="input" id="demo-select-disabled" disabled>
           <option>Not available</option>
         </select>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 4px; width: 100%;">
+      <div class="flex flex-col gap-1 w-full">
         <label class="text-label-sm text-muted" for="demo-select-error">Error</label>
-        <select class="input" id="demo-select-error" aria-invalid="true" style="border-color: var(--k-error);">
+        <select class="input" id="demo-select-error" aria-invalid="true" style="border-color: var(--k-error)">
           <option>Select role...</option>
         </select>
-        <div class="text-code-sm" style="color: var(--k-error);">This field is required.</div>
+        <div class="text-code-sm text-error">This field is required.</div>
       </div>
     </div>
     <div class="preview-card-footer"><code>real &lt;select class="input"&gt; — h-9, ghost-border-20, focus:ring-2</code></div>

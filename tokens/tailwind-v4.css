@@ -1,0 +1,178 @@
+/* Generated from tokens/cortex.tokens.json by scripts/build-tokens.mjs. Do not edit. */
+/*
+ * Tailwind v4 theme. Class names match the v3 config one to one.
+ *
+ *   @import "tailwindcss";
+ *   @import "tw-animate-css";
+ *   @import "./cortex.css";
+ *   @import "./tailwind-v4.css";
+ */
+
+@theme {
+  --color-surface-dim: #111319;
+  --color-surface-container-lowest: #0C0E14;
+  --color-surface-container-low: #191B22;
+  --color-surface-container-high: #282A30;
+  --color-surface-container-highest: rgba(40, 42, 48, 0.70);
+  --color-k-primary: #ADC6FF;
+  --color-k-primary-container: #4D8EFF;
+  --color-on-surface: #E2E2E5;
+  --color-on-surface-variant: #C2C6D6;
+  --color-k-secondary: #4ADE80;
+  --color-k-error: #F87171;
+  --color-k-warning: #FBBF24;
+  --color-k-accent-violet: #A78BFA;
+  --color-k-accent-teal: #22D3EE;
+  --color-k-primary-tint: rgba(77, 142, 255, 0.08);
+
+  --font-inter: Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* lg and larger are clamped to 6px so stock shadcn classes stay on spec */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
+  --radius-3xl: 6px;
+  --radius-4xl: 6px;
+
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-overlay: 0 8px 24px 0 rgba(0, 0, 0, 0.40);
+  --shadow-ambient: 0 32px 64px 0 rgba(0, 0, 0, 0.12);
+  --shadow-glow-primary: 0 0 24px 0 rgba(77, 142, 255, 0.25);
+
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --animate-fade-in: fade-in 200ms ease-out;
+  --animate-slide-up: slide-up 200ms ease-out;
+  --animate-pulse-ring: pulse-ring 2s linear infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes pulse-ring {
+    from { transform: scale(1); opacity: 0.2; }
+    to { transform: scale(1.5); opacity: 0; }
+  }
+}
+
+/* shadcn/ui layer: "inline" makes the utilities read the :root variables */
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-sidebar: hsl(var(--sidebar-background));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+  --color-chart-6: hsl(var(--chart-6));
+  --color-chart-7: hsl(var(--chart-7));
+  --color-chart-8: hsl(var(--chart-8));
+}
+
+@utility text-display-sm {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.045rem;
+  @media (width < 40rem) {
+    font-size: 1.625rem;
+  }
+}
+
+@utility text-title-sm {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.02rem;
+}
+
+@utility text-body-sm {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+@utility text-label-sm {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.0344rem;
+  text-transform: uppercase;
+}
+
+@utility text-code-sm {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-family: var(--font-mono);
+}
+
+@utility gradient-primary {
+  background: var(--gradient-primary);
+}
+@utility ghost-border-10 {
+  border-color: var(--ghost-border-10);
+}
+@utility ghost-border {
+  border-color: var(--ghost-border);
+}
+@utility ghost-border-20 {
+  border-color: var(--ghost-border-20);
+}
+
+@utility z-sidebar {
+  z-index: 10;
+}
+@utility z-topbar {
+  z-index: 20;
+}
+@utility z-popover {
+  z-index: 100;
+}
+@utility z-overlay {
+  z-index: 150;
+}
+@utility z-modal {
+  z-index: 200;
+}
+@utility z-toast {
+  z-index: 300;
+}
+
+@layer base {
+  *, ::before, ::after {
+    border-color: hsl(var(--border));
+  }
+}

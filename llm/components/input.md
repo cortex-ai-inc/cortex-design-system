@@ -21,13 +21,13 @@ import { Textarea } from "@/components/ui/textarea"
 Primary source — `cortex-support-front/.../ui/input.tsx`, canonical base className (height normalized to `h-9` per the vNext canon; see the migration note at the end of this file):
 
 ```tsx
-"flex h-9 w-full rounded-sm border ghost-border-20 bg-surface-dim px-3 py-2 text-body-sm text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50"
+"flex h-9 w-full rounded-sm border ghost-border-20 bg-surface-dim px-3 py-2 text-body-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50"
 ```
 
 `Textarea` (same source) shares the identical base, swapping `h-9` for `min-h-[80px]`:
 
 ```tsx
-"flex min-h-[80px] w-full rounded-sm border ghost-border-20 bg-surface-dim px-3 py-2 text-body-sm text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50"
+"flex min-h-[80px] w-full rounded-sm border ghost-border-20 bg-surface-dim px-3 py-2 text-body-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50"
 ```
 
 The coder-front `Input` base (shadcn) for reference:
@@ -58,7 +58,7 @@ There is a single, unvaried style. No CVA, no `variant` prop.
 ### States
 
 - **Default**: `bg-surface-dim` background, `text-on-surface` value, `border ghost-border-20` (= `rgba(194,198,214,0.20)`).
-- **Placeholder**: `placeholder:text-on-surface-variant/50`.
+- **Placeholder**: `placeholder:text-on-surface-variant/70`.
 - **Focus**: `focus:outline-none` removes the native outline; `focus:ring-2 focus:ring-k-primary-container/50` adds the blue focus ring, with no offset. (Note: `focus:`, not `focus-visible:` — the ring marks the active field even on mouse focus.)
 - **Disabled**: `disabled:cursor-not-allowed disabled:opacity-50`.
 - **Error**: The input itself does not change border color. Errors surface via `FormMessage` text below the field.
@@ -77,7 +77,7 @@ There is a single, unvaried style. No CVA, no `variant` prop.
 | `bg-surface-dim` | App-surface background |
 | `px-3 py-2` | 12px horizontal, 8px vertical padding |
 | `text-body-sm text-on-surface` | 13px body text in primary text color |
-| `placeholder:text-on-surface-variant/50` | Dim placeholder |
+| `placeholder:text-on-surface-variant/70` | Dim placeholder |
 | `focus:outline-none focus:ring-2 focus:ring-k-primary-container/50` | Blue focus ring |
 | `disabled:cursor-not-allowed disabled:opacity-50` | Disabled state |
 

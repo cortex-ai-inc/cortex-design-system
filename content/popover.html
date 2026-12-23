@@ -57,16 +57,16 @@
     <div class="preview-card-header">Static open state — filter panel</div>
     <div class="preview-card-body column">
       <button class="btn btn-outline">Filters</button>
-      <div class="popover-panel" style="width: 288px; margin-top: 4px;">
-        <div class="text-label-sm" style="text-transform: uppercase; letter-spacing: 0.05em; color: var(--on-surface-variant); margin-bottom: 0.75rem;">Filter results</div>
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <div style="width: 16px; height: 16px; border: 1px solid transparent; border-radius: 4px; background: var(--k-primary-container); flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--surface-container-lowest); font-size: 0.625rem; line-height: 1;">&#x2713;</div>
-            <label class="text-body-sm" style="color: var(--on-surface); cursor: pointer;">Open tickets only</label>
+      <div class="popover-panel mt-1" style="width: 288px">
+        <div class="text-label-sm uppercase text-muted mb-3" style="letter-spacing: 0.05em">Filter results</div>
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-2">
+            <div class="rounded-sm bg-primary shrink-0 flex items-center justify-center" style="width: 16px; height: 16px; border: 1px solid transparent; color: var(--surface-container-lowest); font-size: var(--text-label-sm); line-height: 1">&#x2713;</div>
+            <label class="text-body-sm text-default cursor-pointer">Open tickets only</label>
           </div>
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <div style="width: 16px; height: 16px; border: 1px solid rgba(194,198,214,0.3); border-radius: 4px; background: transparent; flex-shrink: 0;"></div>
-            <label class="text-body-sm" style="color: var(--on-surface); cursor: pointer;">Assigned to me</label>
+          <div class="flex items-center gap-2">
+            <div class="rounded-sm bg-transparent shrink-0" style="width: 16px; height: 16px; border: 1px solid rgba(194,198,214,0.3)"></div>
+            <label class="text-body-sm text-default cursor-pointer">Assigned to me</label>
           </div>
         </div>
       </div>
@@ -84,10 +84,10 @@
   <div class="grid-3">
     <div class="preview-card">
       <div class="preview-card-header">align="start"</div>
-      <div class="preview-card-body" style="justify-content: center;">
-        <div style="position: relative; width: 96px; height: 88px;">
-          <button class="btn btn-outline btn-sm" style="width: 96px;">Trigger</button>
-          <div class="popover-panel" style="position: absolute; top: 36px; left: 0; width: 140px; padding: 0.5rem 0.75rem;">
+      <div class="preview-card-body justify-center">
+        <div class="relative" style="width: 96px; height: 88px">
+          <button class="btn btn-outline btn-sm" style="width: 96px">Trigger</button>
+          <div class="popover-panel absolute" style="top: 36px; left: 0; width: 140px; padding: 0.5rem 0.75rem">
             <span class="text-code-sm text-muted font-mono">start</span>
           </div>
         </div>
@@ -95,10 +95,10 @@
     </div>
     <div class="preview-card">
       <div class="preview-card-header">align="center"</div>
-      <div class="preview-card-body" style="justify-content: center;">
-        <div style="position: relative; width: 96px; height: 88px;">
-          <button class="btn btn-outline btn-sm" style="width: 96px;">Trigger</button>
-          <div class="popover-panel" style="position: absolute; top: 36px; left: 50%; transform: translateX(-50%); width: 140px; padding: 0.5rem 0.75rem; text-align: center;">
+      <div class="preview-card-body justify-center">
+        <div class="relative" style="width: 96px; height: 88px">
+          <button class="btn btn-outline btn-sm" style="width: 96px">Trigger</button>
+          <div class="popover-panel absolute text-center" style="top: 36px; left: 50%; transform: translateX(-50%); width: 140px; padding: 0.5rem 0.75rem">
             <span class="text-code-sm text-muted font-mono">center</span>
           </div>
         </div>
@@ -106,10 +106,10 @@
     </div>
     <div class="preview-card">
       <div class="preview-card-header">align="end"</div>
-      <div class="preview-card-body" style="justify-content: center;">
-        <div style="position: relative; width: 96px; height: 88px;">
-          <button class="btn btn-outline btn-sm" style="width: 96px;">Trigger</button>
-          <div class="popover-panel" style="position: absolute; top: 36px; right: 0; width: 140px; padding: 0.5rem 0.75rem; text-align: right;">
+      <div class="preview-card-body justify-center">
+        <div class="relative" style="width: 96px; height: 88px">
+          <button class="btn btn-outline btn-sm" style="width: 96px">Trigger</button>
+          <div class="popover-panel absolute" style="top: 36px; right: 0; width: 140px; padding: 0.5rem 0.75rem; text-align: right">
             <span class="text-code-sm text-muted font-mono">end</span>
           </div>
         </div>

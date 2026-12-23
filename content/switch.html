@@ -27,64 +27,64 @@
     <div class="preview-card-body state-grid">
       <div class="state-cell">
         <span class="state-label">Off</span>
-        <span style="display:inline-flex;align-items:center;gap:10px;">
-          <span class="switch"><span class="switch-thumb"></span></span>
-          <label class="text-body-sm">Airplane mode</label>
+        <span class="inline-flex items-center" style="gap: 10px">
+          <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="switch-label-10"><span class="switch-thumb"></span></button>
+          <span id="switch-label-10" class="text-body-sm">Airplane mode</span>
         </span>
       </div>
       <div class="state-cell">
         <span class="state-label">On</span>
-        <span style="display:inline-flex;align-items:center;gap:10px;">
-          <span class="switch checked"><span class="switch-thumb"></span></span>
-          <label class="text-body-sm">Airplane mode</label>
+        <span class="inline-flex items-center" style="gap: 10px">
+          <button type="button" class="switch checked" role="switch" aria-checked="true" aria-labelledby="switch-label-11"><span class="switch-thumb"></span></button>
+          <span id="switch-label-11" class="text-body-sm">Airplane mode</span>
         </span>
       </div>
       <div class="state-cell">
         <span class="state-label">Disabled off</span>
-        <span style="display:inline-flex;align-items:center;gap:10px;opacity:0.5;cursor:not-allowed;">
-          <span class="switch" style="cursor:not-allowed;"><span class="switch-thumb"></span></span>
-          <label class="text-body-sm text-muted">Airplane mode</label>
+        <span class="inline-flex items-center" style="gap: 10px; opacity: 0.5; cursor: not-allowed">
+          <button type="button" class="switch" style="cursor: not-allowed" role="switch" aria-checked="false" aria-labelledby="switch-label-12" disabled><span class="switch-thumb"></span></button>
+          <span id="switch-label-12" class="text-body-sm text-muted">Airplane mode</span>
         </span>
       </div>
       <div class="state-cell">
         <span class="state-label">Disabled on</span>
-        <span style="display:inline-flex;align-items:center;gap:10px;opacity:0.5;cursor:not-allowed;">
-          <span class="switch checked" style="cursor:not-allowed;"><span class="switch-thumb"></span></span>
-          <label class="text-body-sm text-muted">Airplane mode</label>
+        <span class="inline-flex items-center" style="gap: 10px; opacity: 0.5; cursor: not-allowed">
+          <button type="button" class="switch checked" style="cursor: not-allowed" role="switch" aria-checked="true" aria-labelledby="switch-label-13" disabled><span class="switch-thumb"></span></button>
+          <span id="switch-label-13" class="text-body-sm text-muted">Airplane mode</span>
         </span>
       </div>
     </div>
     <div class="preview-card-footer"><code>unchecked: bg-surface-container-high · checked: bg-k-primary-container · disabled: opacity-50</code></div>
   </div>
 
-  <div class="preview-card" style="max-width: 480px;">
+  <div class="preview-card" style="max-width: 480px">
     <div class="preview-card-header">Settings Example</div>
-    <div class="preview-card-body" style="display: flex; flex-direction: column; gap: 16px;">
-      <div style="display: flex; align-items: center; justify-content: space-between;">
+    <div class="preview-card-body flex flex-col gap-4">
+      <div class="flex items-center justify-between">
         <div>
-          <div style="font-size: 0.8125rem; color: #E2E2E5;">Email notifications</div>
-          <div style="font-size: 0.75rem; color: #C2C6D6;">Receive email updates about your account</div>
+          <div class="fs-body text-default">Email notifications</div>
+          <div class="fs-code text-muted">Receive email updates about your account</div>
         </div>
-        <div style="width: 36px; height: 20px; background: #4D8EFF; border-radius: 9999px; position: relative; flex-shrink: 0; cursor: pointer;">
-          <div style="width: 16px; height: 16px; background: white; border-radius: 9999px; position: absolute; top: 2px; left: 18px;"></div>
+        <div class="bg-primary rounded-full relative shrink-0 cursor-pointer" style="width: 36px; height: 20px">
+          <div class="rounded-full absolute" style="width: 16px; height: 16px; background: white; top: 2px; left: 18px"></div>
         </div>
       </div>
-      <div style="display: flex; align-items: center; justify-content: space-between;">
+      <div class="flex items-center justify-between">
         <div>
-          <div style="font-size: 0.8125rem; color: #E2E2E5;">Dark mode</div>
-          <div style="font-size: 0.75rem; color: #C2C6D6;">Use dark theme across all devices</div>
+          <div class="fs-body text-default">Dark mode</div>
+          <div class="fs-code text-muted">Use dark theme across all devices</div>
         </div>
-        <div style="width: 36px; height: 20px; background: #4D8EFF; border-radius: 9999px; position: relative; flex-shrink: 0; cursor: pointer;">
-          <div style="width: 16px; height: 16px; background: white; border-radius: 9999px; position: absolute; top: 2px; left: 18px;"></div>
+        <div class="bg-primary rounded-full relative shrink-0 cursor-pointer" style="width: 36px; height: 20px">
+          <div class="rounded-full absolute" style="width: 16px; height: 16px; background: white; top: 2px; left: 18px"></div>
         </div>
       </div>
-      <div style="display: flex; align-items: center; justify-content: space-between;">
+      <div class="flex items-center justify-between">
         <div>
-          <div style="font-size: 0.8125rem; color: #E2E2E5;">Sounds</div>
-          <div style="font-size: 0.75rem; color: #C2C6D6;">Play sounds for notifications</div>
+          <div class="fs-body text-default">Sounds</div>
+          <div class="fs-code text-muted">Play sounds for notifications</div>
         </div>
-        <div style="width: 36px; height: 20px; background: #282A30; border-radius: 9999px; position: relative; flex-shrink: 0; cursor: pointer;">
-          <div style="width: 16px; height: 16px; background: white; border-radius: 9999px; position: absolute; top: 2px; left: 2px;"></div>
+        <div class="bg-high rounded-full relative shrink-0 cursor-pointer" style="width: 36px; height: 20px">
+          <div class="rounded-full absolute" style="width: 16px; height: 16px; background: white; top: 2px; left: 2px"></div>
         </div>
       </div>
     </div>

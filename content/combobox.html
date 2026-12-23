@@ -62,32 +62,32 @@
   <div class="grid-2">
     <div class="preview-card">
       <div class="preview-card-header">Closed</div>
-      <div class="preview-card-body" style="display: flex; flex-direction: column; gap: 8px;">
+      <div class="preview-card-body flex flex-col gap-2">
         <label class="text-label-sm text-muted">Assignee</label>
-        <div class="input" style="align-items: center; justify-content: space-between; cursor: pointer; max-width: 280px;">
-          <span style="color: rgba(194, 198, 214, 0.5);">Select assignee...</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5; flex-shrink: 0;"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+        <div class="input items-center justify-between cursor-pointer" style="max-width: 280px">
+          <span style="color: rgba(194, 198, 214, 0.7)">Select assignee...</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5; flex-shrink: 0"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
         </div>
       </div>
       <div class="preview-card-footer"><code>h-9 trigger — Select tokens + ChevronsUpDown opacity-50</code></div>
     </div>
     <div class="preview-card">
       <div class="preview-card-header">Open</div>
-      <div class="preview-card-body" style="display: flex; flex-direction: column; gap: 4px;">
-        <div class="input force-focus" style="align-items: center; justify-content: space-between; cursor: pointer; max-width: 280px;">
-          <span style="color: rgba(194, 198, 214, 0.5);">Select assignee...</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5; flex-shrink: 0;"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+      <div class="preview-card-body flex flex-col gap-1">
+        <div class="input force-focus items-center justify-between cursor-pointer" style="max-width: 280px">
+          <span style="color: rgba(194, 198, 214, 0.7)">Select assignee...</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5; flex-shrink: 0"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
         </div>
-        <div class="popover-panel" style="padding: 0; max-width: 280px;">
-          <div style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-bottom: 1px solid var(--ghost-border);">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5; flex-shrink: 0;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <span class="text-body-sm" style="color: rgba(194, 198, 214, 0.5);">Search assignee...</span>
+        <div class="popover-panel" style="padding: 0; max-width: 280px">
+          <div class="flex items-center gap-2 border-b" style="height: 36px; padding: 0 12px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5; flex-shrink: 0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="text-body-sm" style="color: rgba(194, 198, 214, 0.7)">Search assignee...</span>
           </div>
-          <div style="padding: 4px;">
-            <div class="text-body-sm" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 4px; color: var(--on-surface);">Ana Souza</div>
-            <div class="text-body-sm" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 4px; color: var(--on-surface); background: var(--surface-container-high);">Bruno Lima</div>
-            <div class="text-body-sm" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 4px; color: var(--on-surface);">Carla Mendes</div>
-            <div class="text-body-sm" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 4px; color: var(--on-surface);">Diego Alves</div>
+          <div class="p-1">
+            <div class="text-body-sm flex items-center rounded-sm text-default" style="height: 32px; padding: 0 8px">Ana Souza</div>
+            <div class="text-body-sm flex items-center rounded-sm text-default bg-high" style="height: 32px; padding: 0 8px">Bruno Lima</div>
+            <div class="text-body-sm flex items-center rounded-sm text-default" style="height: 32px; padding: 0 8px">Carla Mendes</div>
+            <div class="text-body-sm flex items-center rounded-sm text-default" style="height: 32px; padding: 0 8px">Diego Alves</div>
           </div>
         </div>
       </div>
@@ -95,20 +95,20 @@
     </div>
   </div>
 
-  <div class="preview-card" style="max-width: 400px;">
+  <div class="preview-card" style="max-width: 400px">
     <div class="preview-card-header">Single select — chosen item</div>
-    <div class="preview-card-body" style="display: flex; flex-direction: column; gap: 4px;">
-      <div class="input" style="align-items: center; justify-content: space-between; cursor: pointer;">
+    <div class="preview-card-body flex flex-col gap-1">
+      <div class="input items-center justify-between cursor-pointer">
         <span>Bruno Lima</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5; flex-shrink: 0;"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5; flex-shrink: 0"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
       </div>
-      <div class="popover-panel" style="padding: 4px;">
-        <div class="text-body-sm" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 4px; color: var(--on-surface);">Ana Souza</div>
-        <div class="text-body-sm" style="height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; border-radius: 4px; color: var(--on-surface); background: var(--surface-container-high);">
+      <div class="popover-panel p-1">
+        <div class="text-body-sm flex items-center rounded-sm text-default" style="height: 32px; padding: 0 8px">Ana Souza</div>
+        <div class="text-body-sm flex items-center justify-between rounded-sm text-default bg-high" style="height: 32px; padding: 0 8px">
           <span>Bruno Lima</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--k-primary-container)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M20 6 9 17l-5-5"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--k-primary-container)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg>
         </div>
-        <div class="text-body-sm" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 4px; color: var(--on-surface);">Carla Mendes</div>
+        <div class="text-body-sm flex items-center rounded-sm text-default" style="height: 32px; padding: 0 8px">Carla Mendes</div>
       </div>
     </div>
     <div class="preview-card-footer"><code>selection = trailing Check text-k-primary-container — never a blue-filled row</code></div>
@@ -122,10 +122,10 @@
     Items toggle on select and the popover <strong>stays open</strong>; the chip's X removes a value
     without opening the panel (stop propagation).
   </p>
-  <div class="preview-card" style="max-width: 400px;">
+  <div class="preview-card" style="max-width: 400px">
     <div class="preview-card-header">MultiSelect trigger + open list</div>
-    <div class="preview-card-body" style="display: flex; flex-direction: column; gap: 4px;">
-      <div class="input" style="height: auto; min-height: 2.25rem; align-items: center; flex-wrap: wrap; gap: 4px; padding: 6px 12px; cursor: pointer;">
+    <div class="preview-card-body flex flex-col gap-1">
+      <div class="input items-center flex-wrap gap-1 cursor-pointer" style="height: auto; min-height: 2.25rem; padding: 6px 12px">
         <span class="badge badge-default">Design
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </span>
@@ -136,18 +136,18 @@
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </span>
         <span class="badge badge-default">+2 more</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5; flex-shrink: 0; margin-left: auto;"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5; flex-shrink: 0; margin-left: auto"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
       </div>
-      <div class="popover-panel" style="padding: 4px;">
-        <div class="text-body-sm" style="height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; border-radius: 4px; color: var(--on-surface);">
+      <div class="popover-panel p-1">
+        <div class="text-body-sm flex items-center justify-between rounded-sm text-default" style="height: 32px; padding: 0 8px">
           <span>Design</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--k-primary-container)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M20 6 9 17l-5-5"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--k-primary-container)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg>
         </div>
-        <div class="text-body-sm" style="height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; border-radius: 4px; color: var(--on-surface); background: var(--surface-container-high);">
+        <div class="text-body-sm flex items-center justify-between rounded-sm text-default bg-high" style="height: 32px; padding: 0 8px">
           <span>Frontend</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--k-primary-container)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M20 6 9 17l-5-5"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--k-primary-container)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M20 6 9 17l-5-5"/></svg>
         </div>
-        <div class="text-body-sm" style="height: 32px; display: flex; align-items: center; padding: 0 8px; border-radius: 4px; color: var(--on-surface);">Backend</div>
+        <div class="text-body-sm flex items-center rounded-sm text-default" style="height: 32px; padding: 0 8px">Backend</div>
       </div>
     </div>
     <div class="preview-card-footer"><code>min-h-9 h-auto flex-wrap — badge chips with X ([&amp;_svg]:size-3); toggling keeps the popover open</code></div>
@@ -158,12 +158,12 @@
     <div class="preview-card">
       <div class="preview-card-header">Async loading</div>
       <div class="preview-card-body">
-        <div class="popover-panel" style="padding: 0; max-width: 280px;">
-          <div style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-bottom: 1px solid var(--ghost-border);">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5; flex-shrink: 0;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <div class="popover-panel" style="padding: 0; max-width: 280px">
+          <div class="flex items-center gap-2 border-b" style="height: 36px; padding: 0 12px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5; flex-shrink: 0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <span class="text-body-sm">mar</span>
           </div>
-          <div style="padding: 24px 0; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;">
+          <div class="flex flex-col items-center gap-2 text-center" style="padding: 24px 0">
             <span class="spinner spinner-sm"></span>
             <span class="text-body-sm text-muted">Searching&hellip;</span>
           </div>
@@ -174,12 +174,12 @@
     <div class="preview-card">
       <div class="preview-card-header">Empty</div>
       <div class="preview-card-body">
-        <div class="popover-panel" style="padding: 0; max-width: 280px;">
-          <div style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-bottom: 1px solid var(--ghost-border);">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5; flex-shrink: 0;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <div class="popover-panel" style="padding: 0; max-width: 280px">
+          <div class="flex items-center gap-2 border-b" style="height: 36px; padding: 0 12px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5; flex-shrink: 0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <span class="text-body-sm">zzz</span>
           </div>
-          <div class="text-body-sm text-muted" style="padding: 24px 0; text-align: center;">No results found.</div>
+          <div class="text-body-sm text-muted text-center" style="padding: 24px 0">No results found.</div>
         </div>
       </div>
       <div class="preview-card-footer"><code>CommandEmpty &mdash; py-6 text-center</code></div>

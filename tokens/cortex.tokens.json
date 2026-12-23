@@ -1,0 +1,819 @@
+{
+  "$description": "Cortex Design System tokens. Single source of truth: edit this file, then run `make tokens`. Format: DTCG 2025.10.",
+  "color": {
+    "$type": "color",
+    "surface-dim": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0667,
+          0.0745,
+          0.098
+        ],
+        "hex": "#111319"
+      },
+      "$description": "Main app background, input fills"
+    },
+    "surface-container-lowest": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0471,
+          0.0549,
+          0.0784
+        ],
+        "hex": "#0c0e14"
+      },
+      "$description": "Sidebar background, dark text on gradient"
+    },
+    "surface-container-low": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.098,
+          0.1059,
+          0.1333
+        ],
+        "hex": "#191b22"
+      },
+      "$description": "Cards, panels, popovers"
+    },
+    "surface-container-high": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1569,
+          0.1647,
+          0.1882
+        ],
+        "hex": "#282a30"
+      },
+      "$description": "Hover states, active items, tooltips"
+    },
+    "surface-container-highest": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1569,
+          0.1647,
+          0.1882
+        ],
+        "alpha": 0.7,
+        "hex": "#282a30"
+      },
+      "$description": "Glassmorphism overlays"
+    },
+    "k-primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6784,
+          0.7765,
+          1.0
+        ],
+        "hex": "#adc6ff"
+      },
+      "$description": "Light blue accent, gradient start, links"
+    },
+    "k-primary-container": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.302,
+          0.5569,
+          1.0
+        ],
+        "hex": "#4d8eff"
+      },
+      "$description": "Gradient end, focus rings, checked and active fills"
+    },
+    "on-surface": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8863,
+          0.8863,
+          0.898
+        ],
+        "hex": "#e2e2e5"
+      },
+      "$description": "Primary text"
+    },
+    "on-surface-variant": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7608,
+          0.7765,
+          0.8392
+        ],
+        "hex": "#c2c6d6"
+      },
+      "$description": "Secondary text, labels, placeholders (at 70%)"
+    },
+    "k-secondary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2902,
+          0.8706,
+          0.502
+        ],
+        "hex": "#4ade80"
+      },
+      "$description": "Success, resolved, active"
+    },
+    "k-error": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9725,
+          0.4431,
+          0.4431
+        ],
+        "hex": "#f87171"
+      },
+      "$description": "Error, destructive, critical"
+    },
+    "k-warning": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9843,
+          0.749,
+          0.1412
+        ],
+        "hex": "#fbbf24"
+      },
+      "$description": "Warning, pending, attention"
+    },
+    "k-accent-violet": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6549,
+          0.5451,
+          0.9804
+        ],
+        "hex": "#a78bfa"
+      },
+      "$description": "AI and intelligence tags. Never on interactive elements"
+    },
+    "k-accent-teal": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1333,
+          0.8275,
+          0.9333
+        ],
+        "hex": "#22d3ee"
+      },
+      "$description": "Data and metrics highlights. Never on interactive elements"
+    },
+    "k-primary-tint": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.302,
+          0.5569,
+          1.0
+        ],
+        "alpha": 0.08,
+        "hex": "#4d8eff"
+      },
+      "$description": "Info-tinted backgrounds"
+    },
+    "ghost-border-10": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7608,
+          0.7765,
+          0.8392
+        ],
+        "alpha": 0.1,
+        "hex": "#c2c6d6"
+      },
+      "$description": "Chart grids, sub-hairlines"
+    },
+    "ghost-border": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7608,
+          0.7765,
+          0.8392
+        ],
+        "alpha": 0.15,
+        "hex": "#c2c6d6"
+      },
+      "$description": "Default dividers"
+    },
+    "ghost-border-20": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7608,
+          0.7765,
+          0.8392
+        ],
+        "alpha": 0.2,
+        "hex": "#c2c6d6"
+      },
+      "$description": "Input borders, emphasized borders"
+    },
+    "scrim": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 0.6,
+        "hex": "#000000"
+      },
+      "$description": "Behind dialogs, sheets and the mobile sidebar"
+    }
+  },
+  "chart": {
+    "$type": "color",
+    "$description": "Categorical palette, in usage order. Two series: 1 + 5.",
+    "1": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.302,
+          0.5569,
+          1.0
+        ],
+        "hex": "#4d8eff"
+      }
+    },
+    "2": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6549,
+          0.5451,
+          0.9804
+        ],
+        "hex": "#a78bfa"
+      }
+    },
+    "3": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1333,
+          0.8275,
+          0.9333
+        ],
+        "hex": "#22d3ee"
+      }
+    },
+    "4": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9569,
+          0.4471,
+          0.7137
+        ],
+        "hex": "#f472b6"
+      }
+    },
+    "5": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9843,
+          0.749,
+          0.1412
+        ],
+        "hex": "#fbbf24"
+      }
+    },
+    "6": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2902,
+          0.8706,
+          0.502
+        ],
+        "hex": "#4ade80"
+      }
+    },
+    "7": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9843,
+          0.5725,
+          0.2353
+        ],
+        "hex": "#fb923c"
+      }
+    },
+    "8": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5804,
+          0.6392,
+          0.7216
+        ],
+        "hex": "#94a3b8"
+      }
+    },
+    "grid": {
+      "$value": "{color.ghost-border-10}"
+    }
+  },
+  "shadcn": {
+    "$type": "color",
+    "$description": "Semantic layer required by shadcn/ui, emitted as HSL channels. border and input are the opaque equivalents of the ghost borders, because hsl(var(--border)) carries no alpha.",
+    "background": {
+      "$value": "{color.surface-dim}"
+    },
+    "foreground": {
+      "$value": "{color.on-surface}"
+    },
+    "card": {
+      "$value": "{color.surface-container-low}"
+    },
+    "card-foreground": {
+      "$value": "{color.on-surface}"
+    },
+    "popover": {
+      "$value": "{color.surface-container-low}"
+    },
+    "popover-foreground": {
+      "$value": "{color.on-surface}"
+    },
+    "primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9725,
+          0.9804,
+          0.9882
+        ],
+        "hex": "#f8fafc"
+      },
+      "$description": "shadcn default, kept. Cortex CTAs use gradient-primary"
+    },
+    "primary-foreground": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0588,
+          0.0902,
+          0.1647
+        ],
+        "hex": "#0f172a"
+      }
+    },
+    "secondary": {
+      "$value": "{color.surface-container-high}"
+    },
+    "secondary-foreground": {
+      "$value": "{color.on-surface}"
+    },
+    "muted": {
+      "$value": "{color.surface-container-high}"
+    },
+    "muted-foreground": {
+      "$value": "{color.on-surface-variant}"
+    },
+    "accent": {
+      "$value": "{color.surface-container-high}"
+    },
+    "accent-foreground": {
+      "$value": "{color.on-surface}"
+    },
+    "destructive": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.498,
+          0.1137,
+          0.1137
+        ],
+        "hex": "#7f1d1d"
+      },
+      "$description": "shadcn default, kept. Cortex uses k-error tints"
+    },
+    "destructive-foreground": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9725,
+          0.9804,
+          0.9882
+        ],
+        "hex": "#f8fafc"
+      }
+    },
+    "border": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1961,
+          0.2078,
+          0.2392
+        ],
+        "hex": "#32353d"
+      },
+      "$description": "ghost-border over surface-container-low"
+    },
+    "input": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2039,
+          0.2157,
+          0.2471
+        ],
+        "hex": "#34373f"
+      },
+      "$description": "ghost-border-20 over surface-dim"
+    },
+    "ring": {
+      "$value": "{color.k-primary-container}",
+      "$description": "Focus ring is always brand blue"
+    },
+    "sidebar-background": {
+      "$value": "{color.surface-container-lowest}"
+    },
+    "sidebar-foreground": {
+      "$value": "{color.on-surface-variant}"
+    },
+    "sidebar-primary": {
+      "$value": "{color.k-primary-container}"
+    },
+    "sidebar-primary-foreground": {
+      "$value": "{color.surface-container-lowest}"
+    },
+    "sidebar-accent": {
+      "$value": "{color.surface-container-high}"
+    },
+    "sidebar-accent-foreground": {
+      "$value": "{color.on-surface}"
+    },
+    "sidebar-border": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1529,
+          0.1647,
+          0.1922
+        ],
+        "hex": "#272a31"
+      },
+      "$description": "ghost-border over surface-container-lowest"
+    },
+    "sidebar-ring": {
+      "$value": "{color.k-primary-container}"
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "body": {
+      "$value": [
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "$value": [
+        "JetBrains Mono",
+        "monospace"
+      ]
+    }
+  },
+  "text": {
+    "$type": "typography",
+    "display-sm": {
+      "$value": {
+        "fontFamily": "{font.body}",
+        "fontSize": {
+          "value": 2.25,
+          "unit": "rem"
+        },
+        "fontWeight": 700,
+        "lineHeight": 1.2,
+        "letterSpacing": {
+          "value": -0.045,
+          "unit": "rem"
+        }
+      },
+      "$description": "Page titles. 1.625rem below 640px"
+    },
+    "title-sm": {
+      "$value": {
+        "fontFamily": "{font.body}",
+        "fontSize": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "fontWeight": 600,
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": -0.02,
+          "unit": "rem"
+        }
+      },
+      "$description": "Section headings"
+    },
+    "body-sm": {
+      "$value": {
+        "fontFamily": "{font.body}",
+        "fontSize": {
+          "value": 0.8125,
+          "unit": "rem"
+        },
+        "fontWeight": 400,
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "rem"
+        }
+      },
+      "$description": "Default body text, button labels"
+    },
+    "label-sm": {
+      "$value": {
+        "fontFamily": "{font.body}",
+        "fontSize": {
+          "value": 0.6875,
+          "unit": "rem"
+        },
+        "fontWeight": 500,
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": 0.0344,
+          "unit": "rem"
+        }
+      },
+      "$description": "Uppercase labels"
+    },
+    "code-sm": {
+      "$value": {
+        "fontFamily": "{font.mono}",
+        "fontSize": {
+          "value": 0.75,
+          "unit": "rem"
+        },
+        "fontWeight": 400,
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "rem"
+        }
+      },
+      "$description": "Code, IDs, shortcuts"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "base": {
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      },
+      "$description": "--radius. Never applied directly"
+    },
+    "xs": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Buttons, inputs, badges"
+    },
+    "md": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "Cards, dialogs, menus. The cap"
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "xs": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "alpha": 0.05,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 2,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Switch thumb, tiny details"
+    },
+    "overlay": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "alpha": 0.4,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 8,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 24,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Dropdowns, selects, tooltips, popovers"
+    },
+    "ambient": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "alpha": 0.12,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 32,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 64,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Dialogs, sheets"
+    },
+    "glow-primary": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0.302,
+            0.5569,
+            1.0
+          ],
+          "alpha": 0.25,
+          "hex": "#4d8eff"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 0,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 24,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Only on gradient-primary elements, max 1 per viewport"
+    }
+  },
+  "motion": {
+    "$type": "duration",
+    "fast": {
+      "$value": {
+        "value": 150,
+        "unit": "ms"
+      },
+      "$description": "Hovers"
+    },
+    "base": {
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "Entrances and exits"
+    },
+    "slow": {
+      "$value": {
+        "value": 300,
+        "unit": "ms"
+      },
+      "$description": "Sheets, drawers"
+    }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "out": {
+      "$value": [
+        0,
+        0,
+        0.2,
+        1
+      ]
+    },
+    "in-out": {
+      "$value": [
+        0.4,
+        0,
+        0.2,
+        1
+      ]
+    },
+    "linear": {
+      "$value": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "disabled": {
+      "$value": 0.5
+    }
+  },
+  "z": {
+    "$type": "number",
+    "base": {
+      "$value": 0
+    },
+    "sidebar": {
+      "$value": 10
+    },
+    "topbar": {
+      "$value": 20
+    },
+    "popover": {
+      "$value": 100
+    },
+    "overlay": {
+      "$value": 150
+    },
+    "modal": {
+      "$value": 200
+    },
+    "toast": {
+      "$value": 300
+    }
+  }
+}
