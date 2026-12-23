@@ -1,0 +1,42 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-08-14T14:20:47.331Z",
+        "reason": "Cortex Design System canonical typography specifies Inter for body/UI in DESIGN.md and CLAUDE.md."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "content/sidebar-nav.html"
+        ],
+        "createdAt": "2026-12-23T20:42:02.856Z",
+        "reason": "3px bar marks the active route; documented sidebar rule (llm/components/sidebar.md)"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "content/navigation.html"
+        ],
+        "createdAt": "2026-12-23T20:42:02.871Z",
+        "reason": "3px bar marks the active route; documented sidebar rule (llm/components/sidebar.md)"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-23T20:42:37.023Z",
+        "reason": "shadow-glow-primary is a documented token: gradient CTAs only, max 1 per viewport (DESIGN.md)"
+      }
+    ]
+  }
+}
