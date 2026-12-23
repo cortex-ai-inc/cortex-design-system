@@ -342,3 +342,4 @@ One line per change, greppable. Products apply these to converge with the curren
 22. `MIGRATION(v1.2): hard-coded colors break light — replace border-[rgba(194,198,214,0.15)] with ghost-border and any other hex or rgba with a token — all products.`
 23. `MIGRATION(v1.3): light palette retuned — copy the .light block from tokens/cortex.css; no class changes, dark values stay identical — all React products.`
 24. `MIGRATION(v1.3): muted text has its own token — add on-surface-muted to the Tailwind config, then replace text-on-surface-variant/70 and /60 with text-on-surface-muted (placeholders, timestamps, hints, sidebar group labels); in light, /70 of the softer on-surface-variant falls below 4.5:1 — all products.`
+25. `MIGRATION(v1.3): primary badge uses the fill token — replace bg-k-primary/20 with bg-k-primary-container/20 in badge.tsx; the dark tint gets slightly bluer — all products.`

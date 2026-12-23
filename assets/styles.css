@@ -649,7 +649,7 @@ img {
 }
 
 .badge-primary {
-  background: color-mix(in srgb, var(--k-primary) 20%, transparent);
+  background: color-mix(in srgb, var(--k-primary-container) 20%, transparent);
   color: var(--k-primary);
 }
 

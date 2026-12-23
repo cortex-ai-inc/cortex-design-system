@@ -200,7 +200,7 @@ Parts: `CardHeader` = `flex flex-col gap-1.5 p-5` · `CardTitle` = `text-title-s
 
 ### Badge (`cva`, non-interactive label)
 Base: `inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 text-label-sm font-medium`. Icons
-here are `size-3` (12px). `primary` is `bg-k-primary/20 text-k-primary`; the other colors are
+here are `size-3` (12px). Every color, `primary` included, is
 `bg-<token>-container/20 text-<token>`: `default`
 (surface-container-high / on-surface-variant), `primary` (k-primary), `success` (k-secondary),
 `warning` (k-warning), `destructive` (k-error), `accent-violet`, `accent-teal`. `outline` =

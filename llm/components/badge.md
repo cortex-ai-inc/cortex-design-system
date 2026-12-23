@@ -19,7 +19,7 @@ import { Badge, badgeVariants } from "@/components/ui/badge"
 | Variant | Background | Text Color | Border | Use Case |
 |---|---|---|---|---|
 | default | bg-surface-container-high | text-on-surface-variant | none | Generic tags, neutral metadata |
-| primary | bg-k-primary/20 | text-k-primary | none | Active status, primary category labels |
+| primary | bg-k-primary-container/20 | text-k-primary | none | Active status, primary category labels |
 | success | bg-k-secondary-container/20 | text-k-secondary | none | Resolved, completed, online, active |
 | warning | bg-k-warning-container/20 | text-k-warning | none | Pending, in progress, attention needed |
 | destructive | bg-k-error-container/20 | text-k-error | none | Error, failed, blocked, offline |
@@ -56,7 +56,7 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default: "bg-surface-container-high text-on-surface-variant",
-        primary: "bg-k-primary/20 text-k-primary",
+        primary: "bg-k-primary-container/20 text-k-primary",
         success: "bg-k-secondary-container/20 text-k-secondary",
         warning: "bg-k-warning-container/20 text-k-warning",
         destructive: "bg-k-error-container/20 text-k-error",
