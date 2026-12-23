@@ -37,7 +37,7 @@
             <p style="margin: 0 0 8px 0">Based on the logs, it looks like there's a database connection timeout. Here's the relevant error:</p>
             <pre><code style="font-family: 'JetBrains Mono', monospace;">ERROR [2025-06-28 14:23:15] "POST /api/tickets"
 Error: Connection timeout after 30000ms
-    at TCPConnectWrap.afterConnect [as oncomplete] (net.js:1158:16)</pre>
+    at TCPConnectWrap.afterConnect [as oncomplete] (net.js:1158:16)</code></pre>
 
             <p style="margin: 8px 0 0 0">This suggests the database pool is exhausted. I recommend checking the <span class="chat-inline-code">max_connections</span> setting and considering connection pooling.</p>
           </div>
@@ -177,8 +177,8 @@ const fetchTicket = createServerFn({
 
         <!-- Diff line: context -->
         <div class="text-muted bg-lowest flex" style="padding: 2px 16px">
-          <span class="shrink-0" style="width: 40px; color: color-mix(in srgb, var(--on-surface-variant) 70%, transparent)">42</span>
-          <span class="shrink-0" style="width: 40px; color: color-mix(in srgb, var(--on-surface-variant) 70%, transparent)">42</span>
+          <span class="shrink-0" style="width: 40px; color: var(--on-surface-muted)">42</span>
+          <span class="shrink-0" style="width: 40px; color: var(--on-surface-muted)">42</span>
           <span>const { data } = useTicketList();</span>
         </div>
 
@@ -208,8 +208,8 @@ const fetchTicket = createServerFn({
 
         <!-- Diff line: context -->
         <div class="text-muted bg-lowest flex" style="padding: 2px 16px">
-          <span class="shrink-0" style="width: 40px; color: color-mix(in srgb, var(--on-surface-variant) 70%, transparent)">44</span>
-          <span class="shrink-0" style="width: 40px; color: color-mix(in srgb, var(--on-surface-variant) 70%, transparent)">46</span>
+          <span class="shrink-0" style="width: 40px; color: var(--on-surface-muted)">44</span>
+          <span class="shrink-0" style="width: 40px; color: var(--on-surface-muted)">46</span>
           <span>return (</span>
         </div>
       </div>
@@ -252,12 +252,12 @@ const fetchTicket = createServerFn({
     <div class="prop-table-row">
       <span class="prop-name">Functions</span>
       <span class="prop-type">.token.function</span>
-      <span class="prop-default" style="color: var(--syntax-function)">#93C5FD dark, #1A56B4 light</span>
+      <span class="prop-default" style="color: var(--syntax-function)">#93C5FD dark, #0161BD light</span>
     </div>
     <div class="prop-table-row">
       <span class="prop-name">Tags / Selectors</span>
       <span class="prop-type">.token.tag / .token.selector</span>
-      <span class="prop-default" style="color: var(--syntax-attribute)">#F9A8D4 dark, #A8126A light</span>
+      <span class="prop-default" style="color: var(--syntax-attribute)">#F9A8D4 dark, #A42C71 light</span>
     </div>
     <div class="prop-table-row">
       <span class="prop-name">Plain Text</span>

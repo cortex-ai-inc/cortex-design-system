@@ -21,7 +21,7 @@ This repository documents the Cortex Design System used across all Cortex AI pro
 
 1. **Dark by default, light on request** — Two themes, same tokens, same classes. Dark is on `:root`; light is `class="light"` on `<html>`. Never write `dark:`/`light:` variants.
 2. **Tonal layering over shadows** — Surface colors create depth hierarchy, not drop shadows.
-3. **Blue gradient accent** — `k-primary → k-primary-container` is the signature gradient for primary actions (dark `#ADC6FF → #4D8EFF`, light `#0F47B3 → #1763E1`).
+3. **Blue gradient accent** — `k-primary → k-primary-container` is the signature gradient for primary actions (dark `#ADC6FF → #4D8EFF`, light `#1650C4 → #286AEE`).
 4. **Compact** — 13px default body text (`text-body-sm`). Information-dense layouts.
 5. **Semantic color** — Green = success, red = error, yellow = warning, blue = primary.
 6. **shadcn/ui New York style** — `--radius: 0.5rem`, slate base, lucide icons.
@@ -35,21 +35,22 @@ Elevation reads the same in both themes: the higher the layer, the lighter it is
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `surface-dim` | `#111319` | `#F5F6FA` | Main app background, input fills |
-| `surface-container-lowest` | `#0C0E14` | `#ECEEF4` | Sidebar background, code blocks, inset wells |
+| `surface-dim` | `#111319` | `#F7F9FC` | Main app background, input fills |
+| `surface-container-lowest` | `#0C0E14` | `#EFF3F8` | Sidebar background, code blocks, inset wells |
 | `surface-container-low` | `#191B22` | `#FFFFFF` | Cards, panels, menus, popovers |
-| `surface-container-high` | `#282A30` | `#D9DDE8` | Hover states, active items, tooltips |
-| `surface-container-highest` | `rgba(40,42,48,0.70)` | `rgba(217,221,232,0.70)` | Glassmorphism overlays |
+| `surface-container-high` | `#282A30` | `#E1E7F0` | Hover states, active items, tooltips |
+| `surface-container-highest` | `rgba(40,42,48,0.70)` | `rgba(225,231,240,0.70)` | Glassmorphism overlays |
 
 ### Brand & Text
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `k-primary` | `#ADC6FF` | `#0F47B3` | Blue as text: links, active labels, gradient start |
-| `k-primary-container` | `#4D8EFF` | `#1763E1` | Blue as fill: gradient end, focus rings, checked and active fills |
+| `k-primary` | `#ADC6FF` | `#1650C4` | Blue as text: links, active labels, gradient start |
+| `k-primary-container` | `#4D8EFF` | `#286AEE` | Blue as fill: gradient end, focus rings, checked and active fills |
 | `on-primary` | `#0C0E14` | `#FFFFFF` | Text and glyphs on the gradient and on any solid accent fill |
-| `on-surface` | `#E2E2E5` | `#171A24` | Primary text |
-| `on-surface-variant` | `#C2C6D6` | `#2D3243` | Secondary text, labels, placeholders (at `/70`) |
+| `on-surface` | `#E2E2E5` | `#141A28` | Primary text |
+| `on-surface-variant` | `#C2C6D6` | `#3E485B` | Secondary text, labels, navigation |
+| `on-surface-muted` | `rgba(194,198,214,0.70)` | `#646D80` | Tertiary text: placeholders, timestamps, hints. Not on `surface-container-high` in light (4.2:1) |
 
 ### Semantic Colors
 
@@ -57,22 +58,22 @@ Elevation reads the same in both themes: the higher the layer, the lighter it is
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `k-secondary` | `#4ADE80` | `#026B34` | Success as text and icon |
-| `k-secondary-container` | `#4ADE80` | `#00A352` | Success as fill: tints, dots, bars |
-| `k-error` | `#F87171` | `#B3041C` | Error as text and icon; solid counter behind `on-primary` |
-| `k-error-container` | `#F87171` | `#EA4E4D` | Error as fill: tints, dots, bars |
-| `k-warning` | `#FBBF24` | `#845304` | Warning as text and icon |
-| `k-warning-container` | `#FBBF24` | `#C57E07` | Warning as fill: tints, dots, bars |
+| `k-secondary` | `#4ADE80` | `#026C3C` | Success as text and icon |
+| `k-secondary-container` | `#4ADE80` | `#16A25F` | Success as fill: tints, dots, bars |
+| `k-error` | `#F87171` | `#B51D2C` | Error as text and icon; solid counter behind `on-primary` |
+| `k-error-container` | `#F87171` | `#EB5154` | Error as fill: tints, dots, bars |
+| `k-warning` | `#FBBF24` | `#8D4F00` | Warning as text and icon |
+| `k-warning-container` | `#FBBF24` | `#D77500` | Warning as fill: tints, dots, bars |
 
 ### Accent Colors (subordinate to blue)
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `k-accent-violet` | `#A78BFA` | `#722EDC` | AI/intelligence tags, as text |
-| `k-accent-violet-container` | `#A78BFA` | `#9C74FF` | Violet as fill: tints, dots |
-| `k-accent-teal` | `#22D3EE` | `#056678` | Data/metrics highlights, as text |
-| `k-accent-teal-container` | `#22D3EE` | `#029BB5` | Teal as fill: tints, dots |
-| `k-primary-tint` | `rgba(77,142,255,0.08)` | `rgba(23,99,225,0.08)` | Info-tinted backgrounds |
+| `k-accent-violet` | `#A78BFA` | `#6D42CB` | AI/intelligence tags, as text |
+| `k-accent-violet-container` | `#A78BFA` | `#9578F1` | Violet as fill: tints, dots |
+| `k-accent-teal` | `#22D3EE` | `#00677B` | Data/metrics highlights, as text |
+| `k-accent-teal-container` | `#22D3EE` | `#0A9BB7` | Teal as fill: tints, dots |
+| `k-primary-tint` | `rgba(77,142,255,0.08)` | `rgba(40,106,238,0.08)` | Info-tinted backgrounds |
 
 Accents **never** appear on buttons, links, focus rings, checked states, or active navigation — those are exclusively blue. ≤10% of any view.
 
@@ -80,23 +81,23 @@ Accents **never** appear on buttons, links, focus rings, checked states, or acti
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `control-outline` | `rgba(194,198,214,0.30)` | `#7E8393` | Checkbox and radio outline |
-| `control-track` | `#282A30` | `#7E8393` | Switch track when off |
+| `control-outline` | `rgba(194,198,214,0.30)` | `#7F889B` | Checkbox and radio outline |
+| `control-track` | `#282A30` | `#7F889B` | Switch track when off |
 | `control-thumb` | `#E2E2E5` | `#FFFFFF` | Switch and slider thumb |
-| `scrim` | `rgba(0,0,0,0.60)` | `rgba(23,26,36,0.45)` | Behind dialogs, sheets, mobile sidebar: `bg-scrim` |
+| `scrim` | `rgba(0,0,0,0.60)` | `rgba(20,26,40,0.45)` | Behind dialogs, sheets, mobile sidebar: `bg-scrim` |
 
 ### Data Visualization (charts)
 
 | Token | Dark (default) | Light | Note |
 |---|---|---|---|
-| `chart-1` | `#4D8EFF` | `#1763E1` | Brand blue: the first series is always the signature |
-| `chart-2` | `#A78BFA` | `#6107C6` | Violet |
-| `chart-3` | `#22D3EE` | `#0B97AA` | Cyan |
-| `chart-4` | `#F472B6` | `#B5146F` | Pink |
-| `chart-5` | `#FBBF24` | `#9D6304` | Amber |
-| `chart-6` | `#4ADE80` | `#07A450` | Green |
-| `chart-7` | `#FB923C` | `#B44901` | Orange: 7+ series only |
-| `chart-8` | `#94A3B8` | `#7589A3` | Slate: "other/remainder" series |
+| `chart-1` | `#4D8EFF` | `#286AEE` | Brand blue: the first series is always the signature |
+| `chart-2` | `#A78BFA` | `#6D4BBC` | Violet |
+| `chart-3` | `#22D3EE` | `#1496AC` | Cyan |
+| `chart-4` | `#F472B6` | `#B2397C` | Pink |
+| `chart-5` | `#FBBF24` | `#A76700` | Amber |
+| `chart-6` | `#4ADE80` | `#2E9D61` | Green |
+| `chart-7` | `#FB923C` | `#B64C1B` | Orange: 7+ series only |
+| `chart-8` | `#94A3B8` | `#6A7C95` | Slate: "other/remainder" series |
 
 Use in order. Two series = chart-1 + chart-5 (color-blind-safe). Grid lines = `ghost-border-10`; status charts use semantic colors instead. Never on UI controls.
 
@@ -104,9 +105,9 @@ Use in order. Two series = chart-1 + chart-5 (color-blind-safe). Grid lines = `g
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `ghost-border-10` | `rgba(194,198,214,0.10)` | `rgba(23,26,36,0.10)` | Chart grids, sub-hairlines |
-| `ghost-border` | `rgba(194,198,214,0.15)` | `rgba(23,26,36,0.15)` | Default dividers, card borders |
-| `ghost-border-20` | `rgba(194,198,214,0.20)` | `rgba(23,26,36,0.20)` | Input borders, emphasized borders |
+| `ghost-border-10` | `rgba(194,198,214,0.10)` | `rgba(35,50,81,0.10)` | Chart grids, sub-hairlines |
+| `ghost-border` | `rgba(194,198,214,0.15)` | `rgba(35,50,81,0.15)` | Default dividers, card borders |
+| `ghost-border-20` | `rgba(194,198,214,0.20)` | `rgba(35,50,81,0.20)` | Input borders, emphasized borders |
 
 `ghost-border*` are **utility classes** (`border-color`), not color tokens. Apply with `border ghost-border`.
 
@@ -148,11 +149,11 @@ Cards and panels use tonal layering — **no shadow**, in either theme. Tiers fo
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `shadow-xs` | `0 1px 2px 0 rgba(0,0,0,0.05)` | `0 1px 2px 0 rgba(23,26,36,0.08)` | Switch thumb, Card root |
-| `shadow-thumb` | `0 1px 2px 0 rgba(0,0,0,0.05)` | `0 0 0 1px #7E8393, 0 1px 2px 0 rgba(23,26,36,0.12)` | Slider thumb: in light it carries the outline that white on white needs |
-| `shadow-overlay` | `0 8px 24px 0 rgba(0,0,0,0.40)` | `0 2px 6px 0 rgba(23,26,36,0.06), 0 8px 24px 0 rgba(23,26,36,0.14)` | Dropdowns, selects, tooltips, popovers, command |
-| `shadow-ambient` | `0 32px 64px 0 rgba(0,0,0,0.12)` | `0 32px 64px 0 rgba(23,26,36,0.20)` | Modals, dialogs, sheets |
-| `shadow-glow-primary` | `0 0 24px 0 rgba(77,142,255,0.25)` | `0 0 24px 0 rgba(23,99,225,0.28)` | Blue halo, only on `gradient-primary` elements, max 1 per viewport |
+| `shadow-xs` | `0 1px 2px 0 rgba(0,0,0,0.05)` | `0 1px 2px 0 rgba(35,50,81,0.08)` | Switch thumb, Card root |
+| `shadow-thumb` | `0 1px 2px 0 rgba(0,0,0,0.05)` | `0 0 0 1px #7F889B, 0 1px 2px 0 rgba(35,50,81,0.12)` | Slider thumb: in light it carries the outline that white on white needs |
+| `shadow-overlay` | `0 8px 24px 0 rgba(0,0,0,0.40)` | `0 2px 6px 0 rgba(35,50,81,0.06), 0 8px 24px 0 rgba(35,50,81,0.14)` | Dropdowns, selects, tooltips, popovers, command |
+| `shadow-ambient` | `0 32px 64px 0 rgba(0,0,0,0.12)` | `0 8px 20px 0 rgba(35,50,81,0.06), 0 32px 64px 0 rgba(35,50,81,0.18)` | Modals, dialogs, sheets |
+| `shadow-glow-primary` | `0 0 24px 0 rgba(77,142,255,0.25)` | `0 6px 20px 0 rgba(40,106,238,0.28)` | Blue halo, only on `gradient-primary` elements, max 1 per viewport |
 
 ### Motion
 
@@ -331,7 +332,7 @@ One line per change, greppable. Products apply these to converge with the curren
 12. `MIGRATION(v1.1): shadcn HSL layer now equals the Cortex surfaces — copy the :root block from tokens/cortex.css into globals.css — all React products.`
 13. `MIGRATION(v1.1): primary button is sentence case — replace text-label-sm with text-body-sm in the button.tsx default variant, and drop font-weight: 400 from the .text-body-sm and .text-code-sm utilities so font-medium applies — all products.`
 14. `MIGRATION(v1.1): Alert has no side stripe — replace border-l-[3px] with border and border-<token> with border-<token>/40 in alert.tsx — all products.`
-15. `MIGRATION(v1.1): placeholder contrast meets AA — replace text-on-surface-variant/50 with /70 in input.tsx, textarea.tsx, select.tsx, combobox.tsx, date-picker.tsx, command.tsx — all products.`
+15. `MIGRATION(v1.1): placeholder contrast meets AA — replace text-on-surface-variant/50 with /70 (v1.3: text-on-surface-muted) in input.tsx, textarea.tsx, select.tsx, combobox.tsx, date-picker.tsx, command.tsx — all products.`
 16. `MIGRATION(v1.1): notification counter text is never plain white — replace text-white with text-on-primary on bg-k-error — all products with NotificationBell.`
 17. `MIGRATION(v1.2): light theme — replace the color and shadow blocks of globals.css with tokens/cortex.css, and in Tailwind v3 replace the hex colors of tailwind.config.js with the token() helper from llm/getting-started.md; dark stays identical — all React products.`
 18. `MIGRATION(v1.2): text on the gradient and on solid accents — replace text-surface-container-lowest with text-on-primary and fill-surface-container-lowest with fill-on-primary — all products.`
@@ -339,3 +340,5 @@ One line per change, greppable. Products apply these to converge with the curren
 20. `MIGRATION(v1.2): control tokens — checkbox and radio border-on-surface-variant/30 becomes border-control-outline; switch track becomes bg-control-track; switch and slider bg-on-surface thumbs become bg-control-thumb; slider thumb shadow-xs becomes shadow-thumb — all products.`
 21. `MIGRATION(v1.2): scrims — replace bg-black/50 and bg-black/60 with bg-scrim — dialog, sheet, drawer, mobile sidebar.`
 22. `MIGRATION(v1.2): hard-coded colors break light — replace border-[rgba(194,198,214,0.15)] with ghost-border and any other hex or rgba with a token — all products.`
+23. `MIGRATION(v1.3): light palette retuned — copy the .light block from tokens/cortex.css; no class changes, dark values stay identical — all React products.`
+24. `MIGRATION(v1.3): muted text has its own token — add on-surface-muted to the Tailwind config, then replace text-on-surface-variant/70 and /60 with text-on-surface-muted (placeholders, timestamps, hints, sidebar group labels); in light, /70 of the softer on-surface-variant falls below 4.5:1 — all products.`

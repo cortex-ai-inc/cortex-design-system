@@ -135,6 +135,7 @@ module.exports = {
         "on-primary": token("on-primary"),
         "on-surface": token("on-surface"),
         "on-surface-variant": token("on-surface-variant"),
+        "on-surface-muted": "var(--on-surface-muted)",
         "k-secondary": token("k-secondary"),
         "k-secondary-container": token("k-secondary-container"),
         "k-error": token("k-error"),
@@ -418,6 +419,7 @@ This product predates `tokens/tailwind-v4.css` and uses shorter names. New proje
   --color-error: #f87171;
   --color-on-surface: #e2e2e5;
   --color-on-surface-variant: #c2c6d6;
+  --color-on-surface-muted: rgba(194, 198, 214, 0.70);
 }
 @utility gradient-primary { background: linear-gradient(135deg, #adc6ff 0%, #4d8eff 100%); }
 ```

@@ -28,9 +28,11 @@ Light is not dark inverted. Each token keeps its **role**:
 | Hover and active fill (`surface-container-high`) | One step toward the text: lighter | One step toward the text: darker |
 | Signature gradient | Pale blue → brand blue, dark label | Deep blue → brand blue, white label |
 | Accent text vs. accent fill | Same hex | Deep ink for text, vivid color for tints and dots |
-| Neutrals | Blue-tinted charcoal | The same blue tint, near white |
+| Neutrals | Blue-tinted charcoal | Near white, on the hue of the brand blue |
+| Text levels | Three: `on-surface`, `-variant`, `-muted` | The same three, about 16:1, 9:1 and 5:1 on the page |
+| Accent fills | Bright | One lightness (OKLCH 0.63 to 0.67), so no status outweighs another |
 | Off controls (checkbox, switch) | Quiet, translucent | Opaque gray with 3:1 against white |
-| Shadows | Black, 40% on overlays | Text ink, 14% on overlays |
+| Shadows | Black, 40% on overlays | Brand navy, 14% on overlays |
 
 ## Choosing the right token
 

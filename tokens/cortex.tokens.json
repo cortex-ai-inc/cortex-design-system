@@ -121,7 +121,20 @@
         ],
         "hex": "#c2c6d6"
       },
-      "$description": "Secondary text, labels, placeholders (at 70%)"
+      "$description": "Secondary text, labels"
+    },
+    "on-surface-muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7608,
+          0.7765,
+          0.8392
+        ],
+        "alpha": 0.7,
+        "hex": "#c2c6d6"
+      },
+      "$description": "Tertiary text: placeholders, timestamps, hints"
     },
     "k-secondary": {
       "$value": {

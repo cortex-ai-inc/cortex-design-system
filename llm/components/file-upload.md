@@ -46,7 +46,7 @@ Full class recipe for `FileUploadDropzone`:
 |---|---|
 | Icon box | `size-8 border rounded-sm` container (same recipe as `ItemMedia variant="icon"`), holding `UploadCloud` at `w-5 h-5 text-on-surface-variant` |
 | Primary line | `text-body-sm text-on-surface` — "Drag files here or click to browse" |
-| Constraint hint | `text-body-sm text-on-surface-variant/70` — e.g. "PNG, PDF up to 10 MB" |
+| Constraint hint | `text-body-sm text-on-surface-muted` — e.g. "PNG, PDF up to 10 MB" |
 
 The dashed `border-2` is the one sanctioned exception to the "no heavy borders" rule — it signals a drop target. Radius stays `rounded-md` (6px), respecting the 6px cap.
 
@@ -164,7 +164,7 @@ Error row (failed upload):
       <UploadCloud className="w-5 h-5 text-on-surface-variant" strokeWidth={1.5} />
     </div>
     <p className="text-body-sm text-on-surface">Drag files here or click to browse</p>
-    <p className="text-body-sm text-on-surface-variant/70">PNG, PDF up to 10 MB</p>
+    <p className="text-body-sm text-on-surface-muted">PNG, PDF up to 10 MB</p>
   </FileUploadDropzone>
   {rejections.length > 0 && <Alert variant="destructive">…</Alert>}
   <FileUploadList>{files.map((f) => <FileUploadItem key={f.name} file={f} … />)}</FileUploadList>

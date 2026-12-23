@@ -49,7 +49,7 @@ inline-flex items-center gap-1
 Optional separator between keys inside a group:
 
 ```tsx
-<span className="text-on-surface-variant/70">+</span>
+<span className="text-on-surface-muted">+</span>
 ```
 
 ## States
@@ -70,9 +70,9 @@ None. Kbd is a passive label — no hover, focus, active, or disabled states (sa
 
 <KbdGroup>
   <Kbd>Ctrl</Kbd>
-  <span className="text-on-surface-variant/70">+</span>
+  <span className="text-on-surface-muted">+</span>
   <Kbd>Shift</Kbd>
-  <span className="text-on-surface-variant/70">+</span>
+  <span className="text-on-surface-muted">+</span>
   <Kbd>P</Kbd>
 </KbdGroup>
 
@@ -99,7 +99,7 @@ None. Kbd is a passive label — no hover, focus, active, or disabled states (sa
 ### Do
 
 - Use Kbd only for physical keyboard keys and key combinations.
-- Use `KbdGroup` for combos; keep the `+` separator at `text-on-surface-variant/70`.
+- Use `KbdGroup` for combos; keep the `+` separator at `text-on-surface-muted`.
 - Use standard glyphs for modifiers: `⌘` `⇧` `⌥` `Ctrl` `Alt`, and `↵` `↑` `↓` `←` `→` `Esc` `Tab`.
 - Keep key labels to the key cap text — one key per chip.
 

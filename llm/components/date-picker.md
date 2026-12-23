@@ -29,7 +29,7 @@ Popover                                    — open state + positioning (Radix P
 ├─ PopoverTrigger asChild
 │   └─ Button variant="outline"            — restyled to Input tokens (h-9 form field)
 │       ├─ CalendarIcon                    — mr-2 h-4 w-4 text-on-surface-variant
-│       └─ formatted value | placeholder   — date-fns format; placeholder text-on-surface-variant/70
+│       └─ formatted value | placeholder   — date-fns format; placeholder text-on-surface-muted
 └─ PopoverContent className="w-auto p-0"   — panel hugs the calendar
     ├─ (optional) presets rail             — flex flex-col gap-1 border-r ghost-border p-3 min-w-36
     └─ Calendar                            — react-day-picker; mode="single" | "range"
@@ -43,7 +43,7 @@ The popover panel follows the shared floating-panel recipe documented in `popove
 |---|---|---|
 | Button | `h-9 w-full justify-start text-left font-normal rounded-sm border ghost-border-20 bg-surface-dim px-3 text-body-sm` | `variant="outline"` restyled to the Input/Select field tokens; left-aligned like an Input, not centered like a Button |
 | Icon | `CalendarIcon` — `mr-2 h-4 w-4 text-on-surface-variant` | Leading calendar glyph, `strokeWidth={1.5}` |
-| Placeholder | `text-on-surface-variant/70` | Shown when no date is selected (e.g. "Pick a date") |
+| Placeholder | `text-on-surface-muted` | Shown when no date is selected (e.g. "Pick a date") |
 | Value | `text-on-surface`, formatted with date-fns | `format(date, "PPP")` for single (e.g. "July 4th, 2026"); `format(from, "LLL dd, y") + " – " + format(to, "LLL dd, y")` for ranges |
 | Focus | `focus:ring-2 focus:ring-k-primary-container/50` (no offset) | Form-field ring, same as Input/Select |
 | Disabled | `disabled:opacity-50 disabled:cursor-not-allowed` | Standard disabled treatment |
@@ -88,7 +88,7 @@ Selecting a preset sets the range immediately (and typically closes the popover)
 
 ## States
 
-- **Closed, empty**: trigger shows `CalendarIcon` + placeholder ("Pick a date") in `text-on-surface-variant/70`.
+- **Closed, empty**: trigger shows `CalendarIcon` + placeholder ("Pick a date") in `text-on-surface-muted`.
 - **Closed, selected**: trigger shows the date-fns-formatted value in `text-on-surface`.
 - **Open**: panel fades in (`animate-fade-in`, 200ms ease-out), `align="start"`, hugging the calendar (`w-auto p-0`).
 - **Focus (trigger)**: `focus:ring-2 focus:ring-k-primary-container/50`.
@@ -109,7 +109,7 @@ const [date, setDate] = useState<Date>()
       variant="outline"
       className={cn(
         "h-9 w-full justify-start text-left font-normal rounded-sm border ghost-border-20 bg-surface-dim px-3 text-body-sm",
-        !date && "text-on-surface-variant/70"
+        !date && "text-on-surface-muted"
       )}
     >
       <CalendarIcon className="mr-2 h-4 w-4 text-on-surface-variant" strokeWidth={1.5} />

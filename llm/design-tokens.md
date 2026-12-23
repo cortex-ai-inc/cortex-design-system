@@ -14,32 +14,33 @@ Cortex ships two themes with the same token names. **Dark is the default** and l
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `surface-dim` | `#111319` | `#F5F6FA` | Main app background, input fills |
-| `surface-container-lowest` | `#0C0E14` | `#ECEEF4` | Sidebar background, code blocks, inset wells |
+| `surface-dim` | `#111319` | `#F7F9FC` | Main app background, input fills |
+| `surface-container-lowest` | `#0C0E14` | `#EFF3F8` | Sidebar background, code blocks, inset wells |
 | `surface-container-low` | `#191B22` | `#FFFFFF` | Cards, panels, menus, popovers |
-| `surface-container-high` | `#282A30` | `#D9DDE8` | Hover states, active items, tooltips |
-| `surface-container-highest` | `rgba(40,42,48,0.70)` | `rgba(217,221,232,0.70)` | Glassmorphism overlays |
+| `surface-container-high` | `#282A30` | `#E1E7F0` | Hover states, active items, tooltips |
+| `surface-container-highest` | `rgba(40,42,48,0.70)` | `rgba(225,231,240,0.70)` | Glassmorphism overlays |
 
 ### Brand and Text
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `k-primary` | `#ADC6FF` | `#0F47B3` | Blue as text: links, active labels, gradient start |
-| `k-primary-container` | `#4D8EFF` | `#1763E1` | Blue as fill: gradient end, focus rings, checked and active fills |
+| `k-primary` | `#ADC6FF` | `#1650C4` | Blue as text: links, active labels, gradient start |
+| `k-primary-container` | `#4D8EFF` | `#286AEE` | Blue as fill: gradient end, focus rings, checked and active fills |
 | `on-primary` | `#0C0E14` | `#FFFFFF` | Text and glyphs on the gradient and on any solid accent fill |
-| `on-surface` | `#E2E2E5` | `#171A24` | Primary text |
-| `on-surface-variant` | `#C2C6D6` | `#2D3243` | Secondary text, labels, placeholders (at `/70`) |
+| `on-surface` | `#E2E2E5` | `#141A28` | Primary text |
+| `on-surface-variant` | `#C2C6D6` | `#3E485B` | Secondary text, labels, navigation |
+| `on-surface-muted` | `rgba(194,198,214,0.70)` | `#646D80` | Tertiary text: placeholders, timestamps, hints. Not on `surface-container-high` in light (4.2:1) |
 
 ### Semantic
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `k-secondary` | `#4ADE80` | `#026B34` | Success as text and icon |
-| `k-secondary-container` | `#4ADE80` | `#00A352` | Success as fill: tints, dots, bars |
-| `k-error` | `#F87171` | `#B3041C` | Error as text and icon; solid counter behind `on-primary` |
-| `k-error-container` | `#F87171` | `#EA4E4D` | Error as fill: tints, dots, bars |
-| `k-warning` | `#FBBF24` | `#845304` | Warning as text and icon |
-| `k-warning-container` | `#FBBF24` | `#C57E07` | Warning as fill: tints, dots, bars |
+| `k-secondary` | `#4ADE80` | `#026C3C` | Success as text and icon |
+| `k-secondary-container` | `#4ADE80` | `#16A25F` | Success as fill: tints, dots, bars |
+| `k-error` | `#F87171` | `#B51D2C` | Error as text and icon; solid counter behind `on-primary` |
+| `k-error-container` | `#F87171` | `#EB5154` | Error as fill: tints, dots, bars |
+| `k-warning` | `#FBBF24` | `#8D4F00` | Warning as text and icon |
+| `k-warning-container` | `#FBBF24` | `#D77500` | Warning as fill: tints, dots, bars |
 
 Pair them like this: `bg-k-error-container/20 text-k-error border-k-error-container/40`.
 
@@ -49,11 +50,11 @@ Two supporting accents exist alongside the blue signature. They are **subordinat
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `k-accent-violet` | `#A78BFA` | `#722EDC` | AI/intelligence tags, as text |
-| `k-accent-violet-container` | `#A78BFA` | `#9C74FF` | Violet as fill: tints, dots |
-| `k-accent-teal` | `#22D3EE` | `#056678` | Data/metrics highlights, as text |
-| `k-accent-teal-container` | `#22D3EE` | `#029BB5` | Teal as fill: tints, dots |
-| `k-primary-tint` | `rgba(77,142,255,0.08)` | `rgba(23,99,225,0.08)` | Info-tinted backgrounds |
+| `k-accent-violet` | `#A78BFA` | `#6D42CB` | AI/intelligence tags, as text |
+| `k-accent-violet-container` | `#A78BFA` | `#9578F1` | Violet as fill: tints, dots |
+| `k-accent-teal` | `#22D3EE` | `#00677B` | Data/metrics highlights, as text |
+| `k-accent-teal-container` | `#22D3EE` | `#0A9BB7` | Teal as fill: tints, dots |
+| `k-primary-tint` | `rgba(77,142,255,0.08)` | `rgba(40,106,238,0.08)` | Info-tinted backgrounds |
 
 **Hard rules** (blue stays the signature):
 
@@ -66,8 +67,8 @@ Two supporting accents exist alongside the blue signature. They are **subordinat
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `control-outline` | `rgba(194,198,214,0.30)` | `#7E8393` | Checkbox and radio outline |
-| `control-track` | `#282A30` | `#7E8393` | Switch track when off |
+| `control-outline` | `rgba(194,198,214,0.30)` | `#7F889B` | Checkbox and radio outline |
+| `control-track` | `#282A30` | `#7F889B` | Switch track when off |
 | `control-thumb` | `#E2E2E5` | `#FFFFFF` | Switch and slider thumb |
 
 In light, an off control has to stand on its own against white, so the outline and the track are opaque and keep 3:1 (WCAG 1.4.11).
@@ -76,9 +77,9 @@ In light, an off control has to stand on its own against white, so the outline a
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `ghost-border-10` | `rgba(194,198,214,0.10)` | `rgba(23,26,36,0.10)` | Chart grids, sub-hairlines |
-| `ghost-border` | `rgba(194,198,214,0.15)` | `rgba(23,26,36,0.15)` | Default dividers, card borders |
-| `ghost-border-20` | `rgba(194,198,214,0.20)` | `rgba(23,26,36,0.20)` | Input borders, emphasized borders |
+| `ghost-border-10` | `rgba(194,198,214,0.10)` | `rgba(35,50,81,0.10)` | Chart grids, sub-hairlines |
+| `ghost-border` | `rgba(194,198,214,0.15)` | `rgba(35,50,81,0.15)` | Default dividers, card borders |
+| `ghost-border-20` | `rgba(194,198,214,0.20)` | `rgba(35,50,81,0.20)` | Input borders, emphasized borders |
 
 ### Gradient
 
@@ -87,7 +88,7 @@ The gradient is itself a token:
 ```css
 --gradient-primary: linear-gradient(135deg, var(--k-primary) 0%, var(--k-primary-container) 100%);
 /* dark:  linear-gradient(135deg, #ADC6FF 0%, #4D8EFF 100%) */
-/* light: linear-gradient(135deg, #0F47B3 0%, #1763E1 100%) */
+/* light: linear-gradient(135deg, #1650C4 0%, #286AEE 100%) */
 ```
 
 Used for: primary button backgrounds, active tab indicators, decorative accents. In both themes it starts at the end that contrasts most with the page.
@@ -98,8 +99,8 @@ Used for: primary button backgrounds, active tab indicators, decorative accents.
 |---|---|---|---|---|
 | Dark | `on-primary` `#0C0E14` | 11.3:1 | 6.1:1 | ✅ AA both ends — **use this** |
 | Dark | `on-surface` `#E2E2E5` | 1.3:1 | 2.5:1 | ❌ FAIL — never |
-| Light | `on-primary` `#FFFFFF` | 8.2:1 | 5.4:1 | ✅ AA both ends — **use this** |
-| Light | `on-surface` `#171A24` | 2.1:1 | 3.2:1 | ❌ FAIL — never |
+| Light | `on-primary` `#FFFFFF` | 7.1:1 | 4.8:1 | ✅ AA both ends — **use this** |
+| Light | `on-surface` `#141A28` | 2.5:1 | 3.6:1 | ❌ FAIL — never |
 
 ### Data Visualization
 
@@ -107,14 +108,14 @@ Categorical palette for charts (recharts). Both themes keep the hue order, so a 
 
 | Token | Dark (default) | Light | Note |
 |---|---|---|---|
-| `chart-1` | `#4D8EFF` | `#1763E1` | Brand blue: the first series is always the signature |
-| `chart-2` | `#A78BFA` | `#6107C6` | Violet |
-| `chart-3` | `#22D3EE` | `#0B97AA` | Cyan |
-| `chart-4` | `#F472B6` | `#B5146F` | Pink |
-| `chart-5` | `#FBBF24` | `#9D6304` | Amber |
-| `chart-6` | `#4ADE80` | `#07A450` | Green |
-| `chart-7` | `#FB923C` | `#B44901` | Orange: 7+ series only |
-| `chart-8` | `#94A3B8` | `#7589A3` | Slate: "other/remainder" series |
+| `chart-1` | `#4D8EFF` | `#286AEE` | Brand blue: the first series is always the signature |
+| `chart-2` | `#A78BFA` | `#6D4BBC` | Violet |
+| `chart-3` | `#22D3EE` | `#1496AC` | Cyan |
+| `chart-4` | `#F472B6` | `#B2397C` | Pink |
+| `chart-5` | `#FBBF24` | `#A76700` | Amber |
+| `chart-6` | `#4ADE80` | `#2E9D61` | Green |
+| `chart-7` | `#FB923C` | `#B64C1B` | Orange: 7+ series only |
+| `chart-8` | `#94A3B8` | `#6A7C95` | Slate: "other/remainder" series |
 
 In light, neighboring slots also keep a color-blind distance of 8 or more (OKLab x100, protan and deutan). In dark, `chart-1` and `chart-2` are close for people with protanopia: separate them with a direct label or a gap.
 
@@ -133,20 +134,20 @@ Alongside the Cortex brand tokens above, the system maps the standard **shadcn/u
 
 | Token | Dark (default) | Light | Resolves to | Usage |
 |---|---|---|---|---|
-| `background` | `225 19% 8.2%` | `228 33% 97%` | `surface-dim` | App canvas |
-| `foreground` | `240 5.5% 89.2%` | `226.2 22% 11.6%` | `on-surface` | Default text on `background` |
+| `background` | `225 19% 8.2%` | `216 45.5% 97.8%` | `surface-dim` | App canvas |
+| `foreground` | `240 5.5% 89.2%` | `222 33.3% 11.8%` | `on-surface` | Default text on `background` |
 | `primary` | `210 40% 98%` | `222.2 47.4% 11.2%` | near-white in dark, near-black in light | shadcn primary surface (Cortex overrides primary CTAs with `gradient-primary`) |
 | `primary-foreground` | `222.2 47.4% 11.2%` | `210 40% 98%` | opposite of `primary` | Text on `primary` |
-| `secondary` | `225 9.1% 17.3%` | `224 25% 88%` | `surface-container-high` | Secondary surfaces |
-| `muted` | `225 9.1% 17.3%` | `224 25% 88%` | `surface-container-high` | Muted fills |
-| `muted-foreground` | `228 20% 80%` | `226 20% 22%` | `on-surface-variant` | Muted text |
-| `accent` | `225 9.1% 17.3%` | `224 25% 88%` | `surface-container-high` | Hover/active fills in menus, list items |
+| `secondary` | `225 9.1% 17.3%` | `216 33.3% 91.2%` | `surface-container-high` | Secondary surfaces |
+| `muted` | `225 9.1% 17.3%` | `216 33.3% 91.2%` | `surface-container-high` | Muted fills |
+| `muted-foreground` | `228 20% 80%` | `219 19% 30%` | `on-surface-variant` | Muted text |
+| `accent` | `225 9.1% 17.3%` | `216 33.3% 91.2%` | `surface-container-high` | Hover/active fills in menus, list items |
 | `popover` | `226.7 15.3% 11.6%` | `0 0% 100%` | `surface-container-low` | Dropdown / popover surfaces |
 | `card` | `226.7 15.3% 11.6%` | `0 0% 100%` | `surface-container-low` | shadcn card surface |
-| `destructive` | `0 62.8% 30.6%` | `351.8 95.6% 35.9%` | dark red; `k-error` in light | shadcn destructive (Cortex destructive uses the `k-error` pair) |
-| `border` | `223.6 9.9% 21.8%` | `210 2.9% 86.7%` | opaque `ghost-border` | Default component borders (`border-border`) |
-| `input` | `223.6 9.6% 22.5%` | `230 6% 80%` | opaque `ghost-border-20` | Input borders |
-| `ring` | `218 100% 65%` | `217.4 81.5% 48.6%` | **brand blue**, `k-primary-container` | Focus ring (`focus-visible:ring-ring`) |
+| `destructive` | `0 62.8% 30.6%` | `354.1 72.4% 41.2%` | dark red; `k-error` in light | shadcn destructive (Cortex destructive uses the `k-error` pair) |
+| `border` | `223.6 9.9% 21.8%` | `222.9 11.9% 88.4%` | opaque `ghost-border` | Default component borders (`border-border`) |
+| `input` | `223.6 9.6% 22.5%` | `222 15% 83%` | opaque `ghost-border-20` | Input borders |
+| `ring` | `218 100% 65%` | `220 85.3% 54.5%` | **brand blue**, `k-primary-container` | Focus ring (`focus-visible:ring-ring`) |
 | `chart-1..8` | see *Data Visualization* | | | Categorical chart palette (`hsl(var(--chart-N))`) |
 | `sidebar-*` | see `cortex.css` | | | shadcn Sidebar primitive subtokens |
 
@@ -213,15 +214,15 @@ Computed from `--radius` CSS variable (default 0.5rem / 8px). The config **clamp
 
 ## Elevation
 
-Tonal layering is the primary depth language — cards and panels get **no shadow** in either theme. Shadows exist only for elements that float above the page. Light uses the same offsets with less opacity, tinted with the text ink instead of pure black.
+Tonal layering is the primary depth language — cards and panels get **no shadow** in either theme. Shadows exist only for elements that float above the page. Light tints every shadow with a brand navy (`#233251`) instead of pure black, and drops the glow below the button so it reads as light falling on paper.
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `shadow-xs` | `0 1px 2px 0 rgba(0,0,0,0.05)` | `0 1px 2px 0 rgba(23,26,36,0.08)` | Switch thumb, Card root |
-| `shadow-thumb` | `0 1px 2px 0 rgba(0,0,0,0.05)` | `0 0 0 1px #7E8393, 0 1px 2px 0 rgba(23,26,36,0.12)` | Slider thumb: in light it carries the outline that white on white needs |
-| `shadow-overlay` | `0 8px 24px 0 rgba(0,0,0,0.40)` | `0 2px 6px 0 rgba(23,26,36,0.06), 0 8px 24px 0 rgba(23,26,36,0.14)` | Dropdowns, selects, tooltips, popovers, command |
-| `shadow-ambient` | `0 32px 64px 0 rgba(0,0,0,0.12)` | `0 32px 64px 0 rgba(23,26,36,0.20)` | Modals, dialogs, sheets |
-| `shadow-glow-primary` | `0 0 24px 0 rgba(77,142,255,0.25)` | `0 0 24px 0 rgba(23,99,225,0.28)` | Blue halo, only on `gradient-primary` elements, max 1 per viewport |
+| `shadow-xs` | `0 1px 2px 0 rgba(0,0,0,0.05)` | `0 1px 2px 0 rgba(35,50,81,0.08)` | Switch thumb, Card root |
+| `shadow-thumb` | `0 1px 2px 0 rgba(0,0,0,0.05)` | `0 0 0 1px #7F889B, 0 1px 2px 0 rgba(35,50,81,0.12)` | Slider thumb: in light it carries the outline that white on white needs |
+| `shadow-overlay` | `0 8px 24px 0 rgba(0,0,0,0.40)` | `0 2px 6px 0 rgba(35,50,81,0.06), 0 8px 24px 0 rgba(35,50,81,0.14)` | Dropdowns, selects, tooltips, popovers, command |
+| `shadow-ambient` | `0 32px 64px 0 rgba(0,0,0,0.12)` | `0 8px 20px 0 rgba(35,50,81,0.06), 0 32px 64px 0 rgba(35,50,81,0.18)` | Modals, dialogs, sheets |
+| `shadow-glow-primary` | `0 0 24px 0 rgba(77,142,255,0.25)` | `0 6px 20px 0 rgba(40,106,238,0.28)` | Blue halo, only on `gradient-primary` elements, max 1 per viewport |
 
 **Glow** (accent, not elevation): `shadow-glow-primary` is the system's single luminous flourish. Rules: **only** on `gradient-primary` elements; at most one per viewport; allowed on hero/marketing CTAs, empty-state primary actions, onboarding finish steps; never on in-app toolbar/form buttons, inputs, or cards.
 
@@ -263,7 +264,7 @@ One convention for every component:
 | Checked / active / selected | `bg-k-primary-container` with glyph `text-on-primary` |
 | Disabled | `--opacity-disabled: 0.5` — buttons add `pointer-events-none`, inputs add `cursor-not-allowed` |
 | Semantic tint ladder | on the `-container` token: rest `/20` → hover `/30` → border `/40` (destructive button, tinted chips) |
-| Overlay scrim | `bg-scrim` (dark `rgba(0, 0, 0, 0.60)`, light `rgba(23, 26, 36, 0.45)`) + `backdrop-blur-sm` behind dialogs/sheets |
+| Overlay scrim | `bg-scrim` (dark `rgba(0, 0, 0, 0.60)`, light `rgba(20, 26, 40, 0.45)`) + `backdrop-blur-sm` behind dialogs/sheets |
 
 **Hover never moves or scales elements** (no translateY lifts) — depth stays tonal.
 

@@ -61,6 +61,7 @@
   --color-on-primary: var(--on-primary);
   --color-on-surface: var(--on-surface);
   --color-on-surface-variant: var(--on-surface-variant);
+  --color-on-surface-muted: var(--on-surface-muted);
   --color-k-secondary: var(--k-secondary);
   --color-k-error: var(--k-error);
   --color-k-warning: var(--k-warning);

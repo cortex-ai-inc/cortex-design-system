@@ -17,7 +17,7 @@ or spacing that are not documented below.
   `:root`; light is `class="light"` on `<html>`. Never write `dark:`/`light:` variants.
 - **Tonal layering over shadows** — depth comes from surface colors, not drop shadows.
 - **Blue gradient accent** — `k-primary → k-primary-container` is the signature gradient for primary
-  actions (dark `#ADC6FF → #4D8EFF`, light `#0F47B3 → #1763E1`).
+  actions (dark `#ADC6FF → #4D8EFF`, light `#1650C4 → #286AEE`).
 - **Compact & information-dense** — 13px default body text, tight spacing.
 - **Rectangular by default** — practical border-radius capped at 6px.
 - **Semantic color** — green = success, red = error, yellow = warning, blue = primary/interactive.
@@ -34,42 +34,43 @@ direction: it always moves one step toward the text color.
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `surface-dim` | `#111319` | `#F5F6FA` | Main app background, input fills |
-| `surface-container-lowest` | `#0C0E14` | `#ECEEF4` | Sidebar background, code blocks, inset wells |
+| `surface-dim` | `#111319` | `#F7F9FC` | Main app background, input fills |
+| `surface-container-lowest` | `#0C0E14` | `#EFF3F8` | Sidebar background, code blocks, inset wells |
 | `surface-container-low` | `#191B22` | `#FFFFFF` | Cards, panels, menus, popovers |
-| `surface-container-high` | `#282A30` | `#D9DDE8` | Hover states, active items, tooltips |
-| `surface-container-highest` | `rgba(40,42,48,0.70)` | `rgba(217,221,232,0.70)` | Glassmorphism overlays |
+| `surface-container-high` | `#282A30` | `#E1E7F0` | Hover states, active items, tooltips |
+| `surface-container-highest` | `rgba(40,42,48,0.70)` | `rgba(225,231,240,0.70)` | Glassmorphism overlays |
 
 ### Brand & Text
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `k-primary` | `#ADC6FF` | `#0F47B3` | Blue as text: links, active labels, gradient start |
-| `k-primary-container` | `#4D8EFF` | `#1763E1` | Blue as fill: gradient end, focus rings, checked and active fills |
+| `k-primary` | `#ADC6FF` | `#1650C4` | Blue as text: links, active labels, gradient start |
+| `k-primary-container` | `#4D8EFF` | `#286AEE` | Blue as fill: gradient end, focus rings, checked and active fills |
 | `on-primary` | `#0C0E14` | `#FFFFFF` | Text and glyphs on the gradient and on any solid accent fill |
-| `on-surface` | `#E2E2E5` | `#171A24` | Primary text |
-| `on-surface-variant` | `#C2C6D6` | `#2D3243` | Secondary text, labels, placeholders (at `/70`) |
+| `on-surface` | `#E2E2E5` | `#141A28` | Primary text |
+| `on-surface-variant` | `#C2C6D6` | `#3E485B` | Secondary text, labels, navigation |
+| `on-surface-muted` | `rgba(194,198,214,0.70)` | `#646D80` | Tertiary text: placeholders, timestamps, hints. Not on `surface-container-high` in light (4.2:1) |
 
 ### Semantic (`k-x` is text, `k-x-container` is fill)
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `k-secondary` | `#4ADE80` | `#026B34` | Success as text and icon |
-| `k-secondary-container` | `#4ADE80` | `#00A352` | Success as fill: tints, dots, bars |
-| `k-error` | `#F87171` | `#B3041C` | Error as text and icon; solid counter behind `on-primary` |
-| `k-error-container` | `#F87171` | `#EA4E4D` | Error as fill: tints, dots, bars |
-| `k-warning` | `#FBBF24` | `#845304` | Warning as text and icon |
-| `k-warning-container` | `#FBBF24` | `#C57E07` | Warning as fill: tints, dots, bars |
+| `k-secondary` | `#4ADE80` | `#026C3C` | Success as text and icon |
+| `k-secondary-container` | `#4ADE80` | `#16A25F` | Success as fill: tints, dots, bars |
+| `k-error` | `#F87171` | `#B51D2C` | Error as text and icon; solid counter behind `on-primary` |
+| `k-error-container` | `#F87171` | `#EB5154` | Error as fill: tints, dots, bars |
+| `k-warning` | `#FBBF24` | `#8D4F00` | Warning as text and icon |
+| `k-warning-container` | `#FBBF24` | `#D77500` | Warning as fill: tints, dots, bars |
 
 ### Accents (subordinate to blue — **labels only**, ≤10% of any view)
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `k-accent-violet` | `#A78BFA` | `#722EDC` | AI/intelligence tags, as text |
-| `k-accent-violet-container` | `#A78BFA` | `#9C74FF` | Violet as fill: tints, dots |
-| `k-accent-teal` | `#22D3EE` | `#056678` | Data/metrics highlights, as text |
-| `k-accent-teal-container` | `#22D3EE` | `#029BB5` | Teal as fill: tints, dots |
-| `k-primary-tint` | `rgba(77,142,255,0.08)` | `rgba(23,99,225,0.08)` | Info-tinted backgrounds |
+| `k-accent-violet` | `#A78BFA` | `#6D42CB` | AI/intelligence tags, as text |
+| `k-accent-violet-container` | `#A78BFA` | `#9578F1` | Violet as fill: tints, dots |
+| `k-accent-teal` | `#22D3EE` | `#00677B` | Data/metrics highlights, as text |
+| `k-accent-teal-container` | `#22D3EE` | `#0A9BB7` | Teal as fill: tints, dots |
+| `k-primary-tint` | `rgba(77,142,255,0.08)` | `rgba(40,106,238,0.08)` | Info-tinted backgrounds |
 
 > Accents **never** appear on buttons, links, focus rings, checked states, or active navigation —
 > those are exclusively blue.
@@ -78,31 +79,31 @@ direction: it always moves one step toward the text color.
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `control-outline` | `rgba(194,198,214,0.30)` | `#7E8393` | Checkbox and radio outline |
-| `control-track` | `#282A30` | `#7E8393` | Switch track when off |
+| `control-outline` | `rgba(194,198,214,0.30)` | `#7F889B` | Checkbox and radio outline |
+| `control-track` | `#282A30` | `#7F889B` | Switch track when off |
 | `control-thumb` | `#E2E2E5` | `#FFFFFF` | Switch and slider thumb |
-| `scrim` | `rgba(0,0,0,0.60)` | `rgba(23,26,36,0.45)` | Behind dialogs, sheets and the mobile sidebar: `bg-scrim` |
+| `scrim` | `rgba(0,0,0,0.60)` | `rgba(20,26,40,0.45)` | Behind dialogs, sheets and the mobile sidebar: `bg-scrim` |
 
 ### Ghost Borders (utility `border-color` classes, not color tokens — apply with `border ghost-border`)
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `ghost-border-10` | `rgba(194,198,214,0.10)` | `rgba(23,26,36,0.10)` | Chart grids, sub-hairlines |
-| `ghost-border` | `rgba(194,198,214,0.15)` | `rgba(23,26,36,0.15)` | Default dividers, card borders |
-| `ghost-border-20` | `rgba(194,198,214,0.20)` | `rgba(23,26,36,0.20)` | Input borders, emphasized borders |
+| `ghost-border-10` | `rgba(194,198,214,0.10)` | `rgba(35,50,81,0.10)` | Chart grids, sub-hairlines |
+| `ghost-border` | `rgba(194,198,214,0.15)` | `rgba(35,50,81,0.15)` | Default dividers, card borders |
+| `ghost-border-20` | `rgba(194,198,214,0.20)` | `rgba(35,50,81,0.20)` | Input borders, emphasized borders |
 
 ### Data Visualization (charts only — never on UI controls)
 
 | Token | Dark (default) | Light | Note |
 |---|---|---|---|
-| `chart-1` | `#4D8EFF` | `#1763E1` | Brand blue: the first series is always the signature |
-| `chart-2` | `#A78BFA` | `#6107C6` | Violet |
-| `chart-3` | `#22D3EE` | `#0B97AA` | Cyan |
-| `chart-4` | `#F472B6` | `#B5146F` | Pink |
-| `chart-5` | `#FBBF24` | `#9D6304` | Amber |
-| `chart-6` | `#4ADE80` | `#07A450` | Green |
-| `chart-7` | `#FB923C` | `#B44901` | Orange: 7+ series only |
-| `chart-8` | `#94A3B8` | `#7589A3` | Slate: "other/remainder" series |
+| `chart-1` | `#4D8EFF` | `#286AEE` | Brand blue: the first series is always the signature |
+| `chart-2` | `#A78BFA` | `#6D4BBC` | Violet |
+| `chart-3` | `#22D3EE` | `#1496AC` | Cyan |
+| `chart-4` | `#F472B6` | `#B2397C` | Pink |
+| `chart-5` | `#FBBF24` | `#A76700` | Amber |
+| `chart-6` | `#4ADE80` | `#2E9D61` | Green |
+| `chart-7` | `#FB923C` | `#B64C1B` | Orange: 7+ series only |
+| `chart-8` | `#94A3B8` | `#6A7C95` | Slate: "other/remainder" series |
 
 Use in order. Two series = `chart-1` + `chart-5` (color-blind-safe). Grid lines = `ghost-border-10`.
 
@@ -110,18 +111,18 @@ Use in order. Two series = `chart-1` + `chart-5` (color-blind-safe). Grid lines 
 
 | Token | Dark (default) | Light | Notes |
 |---|---|---|---|
-| `background` | `225 19% 8.2%` | `228 33% 97%` | = `surface-dim` |
-| `foreground` | `240 5.5% 89.2%` | `226.2 22% 11.6%` | = `on-surface` |
+| `background` | `225 19% 8.2%` | `216 45.5% 97.8%` | = `surface-dim` |
+| `foreground` | `240 5.5% 89.2%` | `222 33.3% 11.8%` | = `on-surface` |
 | `card` | `226.7 15.3% 11.6%` | `0 0% 100%` | = `surface-container-low`; `popover` is the same |
 | `primary` | `210 40% 98%` | `222.2 47.4% 11.2%` | Cortex CTAs override with `gradient-primary` |
 | `primary-foreground` | `222.2 47.4% 11.2%` | `210 40% 98%` | Text on `primary` |
-| `secondary` | `225 9.1% 17.3%` | `224 25% 88%` | = `surface-container-high`; `muted` and `accent` are the same |
-| `muted-foreground` | `228 20% 80%` | `226 20% 22%` | = `on-surface-variant` |
-| `destructive` | `0 62.8% 30.6%` | `351.8 95.6% 35.9%` | Cortex uses the `k-error` pair instead |
-| `border` | `223.6 9.9% 21.8%` | `210 2.9% 86.7%` | Opaque equivalent of `ghost-border` |
-| `input` | `223.6 9.6% 22.5%` | `230 6% 80%` | Opaque equivalent of `ghost-border-20` |
-| `ring` | `218 100% 65%` | `217.4 81.5% 48.6%` | Focus ring: the **brand blue** of the theme |
-| `sidebar-background` | `225 25% 6.3%` | `225 27% 94%` | = `surface-container-lowest` |
+| `secondary` | `225 9.1% 17.3%` | `216 33.3% 91.2%` | = `surface-container-high`; `muted` and `accent` are the same |
+| `muted-foreground` | `228 20% 80%` | `219 19% 30%` | = `on-surface-variant` |
+| `destructive` | `0 62.8% 30.6%` | `354.1 72.4% 41.2%` | Cortex uses the `k-error` pair instead |
+| `border` | `223.6 9.9% 21.8%` | `222.9 11.9% 88.4%` | Opaque equivalent of `ghost-border` |
+| `input` | `223.6 9.6% 22.5%` | `222 15% 83%` | Opaque equivalent of `ghost-border-20` |
+| `ring` | `218 100% 65%` | `220 85.3% 54.5%` | Focus ring: the **brand blue** of the theme |
+| `sidebar-background` | `225 25% 6.3%` | `213.3 39.1% 95.5%` | = `surface-container-lowest` |
 
 Every value: `tokens/cortex.css`.
 
@@ -189,7 +190,7 @@ Sizes: `default` h-9 px-4 py-2 · `sm` h-8 px-3 · `lg` h-10 px-6 · `icon` h-8 
 consumer renders a Spinner and sets `disabled` (no `loading` prop).
 
 ### Input / Textarea (native, no variants)
-`flex h-9 w-full rounded-sm border ghost-border-20 bg-surface-dim px-3 py-2 text-body-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50`
+`flex h-9 w-full rounded-sm border ghost-border-20 bg-surface-dim px-3 py-2 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50`
 Textarea = same, swap `h-9` → `min-h-[80px]`. Error state: border → `border-k-error-container/50`, message
 below in `text-k-error`. No hover change. Focus uses `focus:` (not `focus-visible:`), **no offset**.
 
@@ -251,11 +252,11 @@ Cards and panels rely on **tonal layering** — no heavy shadow, in either theme
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `shadow-xs` | `0 1px 2px 0 rgba(0,0,0,0.05)` | `0 1px 2px 0 rgba(23,26,36,0.08)` | Switch thumb, Card root |
-| `shadow-thumb` | `0 1px 2px 0 rgba(0,0,0,0.05)` | `0 0 0 1px #7E8393, 0 1px 2px 0 rgba(23,26,36,0.12)` | Slider thumb: in light it carries the outline that white on white needs |
-| `shadow-overlay` | `0 8px 24px 0 rgba(0,0,0,0.40)` | `0 2px 6px 0 rgba(23,26,36,0.06), 0 8px 24px 0 rgba(23,26,36,0.14)` | Dropdowns, selects, tooltips, popovers, command |
-| `shadow-ambient` | `0 32px 64px 0 rgba(0,0,0,0.12)` | `0 32px 64px 0 rgba(23,26,36,0.20)` | Modals, dialogs, sheets |
-| `shadow-glow-primary` | `0 0 24px 0 rgba(77,142,255,0.25)` | `0 0 24px 0 rgba(23,99,225,0.28)` | Blue halo, only on `gradient-primary` elements, max 1 per viewport |
+| `shadow-xs` | `0 1px 2px 0 rgba(0,0,0,0.05)` | `0 1px 2px 0 rgba(35,50,81,0.08)` | Switch thumb, Card root |
+| `shadow-thumb` | `0 1px 2px 0 rgba(0,0,0,0.05)` | `0 0 0 1px #7F889B, 0 1px 2px 0 rgba(35,50,81,0.12)` | Slider thumb: in light it carries the outline that white on white needs |
+| `shadow-overlay` | `0 8px 24px 0 rgba(0,0,0,0.40)` | `0 2px 6px 0 rgba(35,50,81,0.06), 0 8px 24px 0 rgba(35,50,81,0.14)` | Dropdowns, selects, tooltips, popovers, command |
+| `shadow-ambient` | `0 32px 64px 0 rgba(0,0,0,0.12)` | `0 8px 20px 0 rgba(35,50,81,0.06), 0 32px 64px 0 rgba(35,50,81,0.18)` | Modals, dialogs, sheets |
+| `shadow-glow-primary` | `0 0 24px 0 rgba(77,142,255,0.25)` | `0 6px 20px 0 rgba(40,106,238,0.28)` | Blue halo, only on `gradient-primary` elements, max 1 per viewport |
 
 Scrim behind dialogs/sheets: `bg-scrim` + `backdrop-blur-sm`.
 

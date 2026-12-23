@@ -17,6 +17,7 @@
   --on-primary: #0C0E14;
   --on-surface: #E2E2E5;
   --on-surface-variant: #C2C6D6;
+  --on-surface-muted: rgba(194, 198, 214, 0.70);
   --k-secondary: #4ADE80;
   --k-error: #F87171;
   --k-warning: #FBBF24;
@@ -98,74 +99,75 @@
   color-scheme: light;
 
   /* Color */
-  --surface-dim: #F5F6FA;
-  --surface-container-lowest: #ECEEF4;
+  --surface-dim: #F7F9FC;
+  --surface-container-lowest: #EFF3F8;
   --surface-container-low: #FFFFFF;
-  --surface-container-high: #D9DDE8;
-  --surface-container-highest: rgba(217, 221, 232, 0.70);
-  --k-primary: #0F47B3;
-  --k-primary-container: #1763E1;
+  --surface-container-high: #E1E7F0;
+  --surface-container-highest: rgba(225, 231, 240, 0.70);
+  --k-primary: #1650C4;
+  --k-primary-container: #286AEE;
   --on-primary: #FFFFFF;
-  --on-surface: #171A24;
-  --on-surface-variant: #2D3243;
-  --k-secondary: #026B34;
-  --k-error: #B3041C;
-  --k-warning: #845304;
-  --k-secondary-container: #00A352;
-  --k-error-container: #EA4E4D;
-  --k-warning-container: #C57E07;
-  --k-accent-violet: #722EDC;
-  --k-accent-teal: #056678;
-  --k-accent-violet-container: #9C74FF;
-  --k-accent-teal-container: #029BB5;
-  --k-primary-tint: rgba(23, 99, 225, 0.08);
-  --control-outline: #7E8393;
-  --control-track: #7E8393;
+  --on-surface: #141A28;
+  --on-surface-variant: #3E485B;
+  --on-surface-muted: #646D80;
+  --k-secondary: #026C3C;
+  --k-error: #B51D2C;
+  --k-warning: #8D4F00;
+  --k-secondary-container: #16A25F;
+  --k-error-container: #EB5154;
+  --k-warning-container: #D77500;
+  --k-accent-violet: #6D42CB;
+  --k-accent-teal: #00677B;
+  --k-accent-violet-container: #9578F1;
+  --k-accent-teal-container: #0A9BB7;
+  --k-primary-tint: rgba(40, 106, 238, 0.08);
+  --control-outline: #7F889B;
+  --control-track: #7F889B;
   --control-thumb: #FFFFFF;
-  --ghost-border-10: rgba(23, 26, 36, 0.10);
-  --ghost-border: rgba(23, 26, 36, 0.15);
-  --ghost-border-20: rgba(23, 26, 36, 0.20);
-  --scrim: rgba(23, 26, 36, 0.45);
+  --ghost-border-10: rgba(35, 50, 81, 0.10);
+  --ghost-border: rgba(35, 50, 81, 0.15);
+  --ghost-border-20: rgba(35, 50, 81, 0.20);
+  --scrim: rgba(20, 26, 40, 0.45);
 
   /* Data visualization, in usage order. HSL channels: use hsl(var(--chart-N)) */
-  --chart-1: 217.4 81.5% 48.6%;
-  --chart-2: 268.3 93.2% 40.2%;
-  --chart-3: 187.2 87.8% 35.5%;
-  --chart-4: 326.1 80.1% 39.4%;
-  --chart-5: 37.3 95% 31.6%;
-  --chart-6: 147.9 91.8% 33.5%;
-  --chart-7: 24.1 98.9% 35.5%;
-  --chart-8: 214 20% 55%;
-  --chart-grid: rgba(23, 26, 36, 0.10);
+  --chart-1: 220 85.3% 54.5%;
+  --chart-2: 258.1 45.7% 51.6%;
+  --chart-3: 188.7 79.2% 37.6%;
+  --chart-4: 326.8 51.5% 46.1%;
+  --chart-5: 37 100% 32.7%;
+  --chart-6: 147.6 54.7% 39.8%;
+  --chart-7: 19 74% 41%;
+  --chart-8: 215 17% 50%;
+  --chart-grid: rgba(35, 50, 81, 0.10);
 
   /* shadcn/ui semantic layer. HSL channels: use hsl(var(--card)) */
-  --background: 228 33% 97%;
-  --foreground: 226.2 22% 11.6%;
+  --background: 216 45.5% 97.8%;
+  --foreground: 222 33.3% 11.8%;
   --card: 0 0% 100%;
-  --card-foreground: 226.2 22% 11.6%;
+  --card-foreground: 222 33.3% 11.8%;
   --popover: 0 0% 100%;
-  --popover-foreground: 226.2 22% 11.6%;
+  --popover-foreground: 222 33.3% 11.8%;
   --primary: 222.2 47.4% 11.2%;
   --primary-foreground: 210 40% 98%;
-  --secondary: 224 25% 88%;
-  --secondary-foreground: 226.2 22% 11.6%;
-  --muted: 224 25% 88%;
-  --muted-foreground: 226 20% 22%;
-  --accent: 224 25% 88%;
-  --accent-foreground: 226.2 22% 11.6%;
-  --destructive: 351.8 95.6% 35.9%;
+  --secondary: 216 33.3% 91.2%;
+  --secondary-foreground: 222 33.3% 11.8%;
+  --muted: 216 33.3% 91.2%;
+  --muted-foreground: 219 19% 30%;
+  --accent: 216 33.3% 91.2%;
+  --accent-foreground: 222 33.3% 11.8%;
+  --destructive: 354.1 72.4% 41.2%;
   --destructive-foreground: 0 0% 100%;
-  --border: 210 2.9% 86.7%;
-  --input: 230 6% 80%;
-  --ring: 217.4 81.5% 48.6%;
-  --sidebar-background: 225 27% 94%;
-  --sidebar-foreground: 226 20% 22%;
-  --sidebar-primary: 217.4 81.5% 48.6%;
+  --border: 222.9 11.9% 88.4%;
+  --input: 222 15% 83%;
+  --ring: 220 85.3% 54.5%;
+  --sidebar-background: 213.3 39.1% 95.5%;
+  --sidebar-foreground: 219 19% 30%;
+  --sidebar-primary: 220 85.3% 54.5%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 224 25% 88%;
-  --sidebar-accent-foreground: 226.2 22% 11.6%;
-  --sidebar-border: 226.7 9.7% 81.8%;
-  --sidebar-ring: 217.4 81.5% 48.6%;
+  --sidebar-accent: 216 33.3% 91.2%;
+  --sidebar-accent-foreground: 222 33.3% 11.8%;
+  --sidebar-border: 216 19% 84.5%;
+  --sidebar-ring: 220 85.3% 54.5%;
 
   /* Gradient */
   --gradient-primary: linear-gradient(135deg, var(--k-primary) 0%, var(--k-primary-container) 100%);
@@ -176,11 +178,11 @@
   --focus-ring-inset: inset 0 0 0 2px var(--k-primary-container);
 
   /* Elevation */
-  --shadow-xs: 0 1px 2px 0 rgba(23, 26, 36, 0.08);
-  --shadow-thumb: 0 0 0 1px #7E8393, 0 1px 2px 0 rgba(23, 26, 36, 0.12);
-  --shadow-overlay: 0 2px 6px 0 rgba(23, 26, 36, 0.06), 0 8px 24px 0 rgba(23, 26, 36, 0.14);
-  --shadow-ambient: 0 32px 64px 0 rgba(23, 26, 36, 0.20);
-  --shadow-glow-primary: 0 0 24px 0 rgba(23, 99, 225, 0.28);
+  --shadow-xs: 0 1px 2px 0 rgba(35, 50, 81, 0.08);
+  --shadow-thumb: 0 0 0 1px #7F889B, 0 1px 2px 0 rgba(35, 50, 81, 0.12);
+  --shadow-overlay: 0 2px 6px 0 rgba(35, 50, 81, 0.06), 0 8px 24px 0 rgba(35, 50, 81, 0.14);
+  --shadow-ambient: 0 8px 20px 0 rgba(35, 50, 81, 0.06), 0 32px 64px 0 rgba(35, 50, 81, 0.18);
+  --shadow-glow-primary: 0 6px 20px 0 rgba(40, 106, 238, 0.28);
 }
 
 /* The same in both themes */

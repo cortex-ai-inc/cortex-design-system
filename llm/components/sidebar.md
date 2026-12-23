@@ -86,7 +86,7 @@ The sidebar is a flat layout, not a composed set of slots:
   <nav> flex-1 px-3 py-2 space-y-6
     Dashboard NavItem           — special, above the groups
     For each group:
-      Group label               — text-label-sm text-on-surface-variant/60 (hidden when collapsed)
+      Group label               — text-label-sm text-on-surface-muted (hidden when collapsed)
       Group items               — space-y-0.5, each a NavItem
   Bottom actions                — border-t; external links + Logout button
                                   (support: Docs + Help links; coder: Profile NavItem + Docs link)
@@ -99,7 +99,7 @@ The sidebar is a flat layout, not a composed set of slots:
 - Collapse toggle (desktop only, `hidden lg:flex`): `PanelLeftClose` when expanded,
   `PanelLeftOpen` when collapsed.
 - Mobile close button (`lg:hidden`): `X` icon.
-- Footer links/buttons use `text-on-surface-variant/70`; the Logout button hovers to
+- Footer links/buttons use `text-on-surface-muted`; the Logout button hovers to
   `hover:text-k-error`. Footer link set differs per app: support renders Docs (`BookOpen`)
   + Help (`HelpCircle`) external links; coder renders a Profile `NavItem` + a single Docs
   (`FileText`) external link. Both end with the Logout button.

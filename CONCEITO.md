@@ -47,7 +47,7 @@ Isso é tanto estético quanto funcional: elimina a complexidade de gerenciar so
 
 ### O Gradiente Azul
 
-`#ADC6FF → #4D8EFF` (no claro, `#0F47B3 → #1763E1`) é a assinatura visual da marca. Aparece em botões primários, indicadores ativos, destaques de navegação e acentos decorativos. É o único gradiente do sistema — repetido à exaustão até se tornar reconhecível como "a cor do Cortex".
+`#ADC6FF → #4D8EFF` (no claro, `#1650C4 → #286AEE`) é a assinatura visual da marca. Aparece em botões primários, indicadores ativos, destaques de navegação e acentos decorativos. É o único gradiente do sistema — repetido à exaustão até se tornar reconhecível como "a cor do Cortex".
 
 ### Profundidade e Luz
 

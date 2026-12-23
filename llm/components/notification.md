@@ -103,7 +103,7 @@ Layout is `flex items-start gap-3`:
 - A `min-w-0 flex-1` text column:
   - Title — `text-body-sm text-on-surface line-clamp-2`
   - Message — `text-body-sm text-on-surface-variant mt-0.5 line-clamp-2`
-  - Timestamp — `text-code-sm text-on-surface-variant/60 mt-1`, via `safeFormatDistanceToNow(created_at, { addSuffix: true })`
+  - Timestamp — `text-code-sm text-on-surface-muted mt-1`, via `safeFormatDistanceToNow(created_at, { addSuffix: true })`
 
 ## Footer
 

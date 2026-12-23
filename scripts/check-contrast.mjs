@@ -26,7 +26,7 @@ const pair = (fg, layers, min, only) => pairs.push({ fg, layers, min, only });
 
 for (const text of ['on-surface', 'on-surface-variant', ...ACCENTS.map(([ink]) => ink)])
   for (const surface of PLAIN) pair(text, [surface], TEXT);
-for (const surface of ['surface-dim', 'surface-container-low']) pair('on-surface-variant/0.7', [surface], TEXT); // placeholder
+for (const surface of CANVAS) pair('on-surface-muted', [surface], TEXT); // placeholder, timestamp
 for (const [ink, fill] of ACCENTS)
   for (const surface of ['surface-dim', 'surface-container-low']) {
     pair(ink, [`${fill}/0.2`, surface], TEXT); // badge, destructive button

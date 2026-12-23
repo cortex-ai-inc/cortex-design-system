@@ -315,7 +315,7 @@
         ? '<a class="page-footer-link next" href="#' + next.page + '" data-page-link="' + next.page + '">' +
           '<span class="page-footer-dir">Next &rarr;</span><span class="page-footer-title">' + next.title + '</span></a>'
         : '<span class="page-footer-spacer"></span>') +
-      '<div class="page-footer-meta">Cortex Design System &middot; v1.2</div>';
+      '<div class="page-footer-meta">Cortex Design System &middot; v1.3</div>';
     contentArea.appendChild(footer);
   }
 

@@ -27,8 +27,8 @@ Chat interface pattern used for AI assistant conversations, ticket comments, and
 | Keywords | `text-k-primary` | follows the token | follows the token | normal |
 | Strings | `text-k-secondary` | follows the token | follows the token | normal |
 | Numbers | `text-k-warning` | follows the token | follows the token | normal |
-| Functions | `var(--syntax-function)` | `#93C5FD` | `#1A56B4` | light blue |
-| Tags | `var(--syntax-attribute)` | `#F9A8D4` | `#A8126A` | pink |
+| Functions | `var(--syntax-function)` | `#93C5FD` | `#0161BD` | light blue |
+| Tags | `var(--syntax-attribute)` | `#F9A8D4` | `#A42C71` | pink |
 | Punctuation | `text-on-surface-variant/80` | follows the token | follows the token | normal |
 | Operators | `text-on-surface-variant` | follows the token | follows the token | normal |
 
@@ -36,13 +36,13 @@ Two colors exist only for code, so they are not design tokens. Declare them next
 
 ```css
 :root  { --syntax-function: #93C5FD; --syntax-attribute: #F9A8D4; }
-.light { --syntax-function: #1A56B4; --syntax-attribute: #A8126A; }
+.light { --syntax-function: #0161BD; --syntax-attribute: #A42C71; }
 ```
 
 ### Code Diff View
 - **Library**: `react-diff-view` for displaying side-by-side or unified diffs.
 - **Diff colors**: Green background for additions, red for deletions, matching k-secondary and k-error tones.
-- **Line numbers**: Rendered in a narrow column with `text-on-surface-variant/70`.
+- **Line numbers**: Rendered in a narrow column with `text-on-surface-muted`.
 
 ## Message Component Pattern
 
@@ -92,7 +92,7 @@ export function ChatMessage({
           <span className="text-label-sm text-on-surface-variant">
             {isAgent ? "Assistant" : userName || "User"}
           </span>
-          <span className="text-xs text-on-surface-variant/70">
+          <span className="text-xs text-on-surface-muted">
             {safeFormatDistanceToNow(timestamp)}
           </span>
           {isLoading && <Loader2 className="w-3 h-3 animate-spin text-k-primary" />}
@@ -204,7 +204,7 @@ export function CodeBlock({ language, children }: CodeBlockProps) {
       {/* Header */}
       <div className="flex items-center justify-between px-3 py-1.5
         border-b ghost-border-10">
-        <span className="text-label-sm text-on-surface-variant/70">{language}</span>
+        <span className="text-label-sm text-on-surface-muted">{language}</span>
         <Button
           variant="ghost"
           size="icon-sm"
