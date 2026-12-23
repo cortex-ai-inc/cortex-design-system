@@ -28,7 +28,7 @@
       <span class="text-label-sm">Standard Form Layout</span>
     </div>
     <div class="preview-card-body" style="max-width: 1024px">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 p-4 bg-dim rounded-md">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 w-full p-4 bg-dim rounded-md">
         <div>
           <label class="text-label-sm text-muted block" style="margin-bottom: 6px">Full Name</label>
           <input aria-label="Full Name" class="input w-full" type="text" placeholder="e.g. John Doe" value="Jane Smith" />
@@ -56,7 +56,7 @@
         </div>
         <div class="md:col-span-2">
           <label class="text-label-sm text-muted block" style="margin-bottom: 6px">Bio</label>
-          <textarea aria-label="Bio" class="input w-full" rows="3" placeholder="Write a short bio..." style="resize: vertical">Senior support engineer with 5 years of experience.</textarea>
+          <textarea aria-label="Bio" class="input w-full" rows="3" placeholder="Write a short bio..." style="height: auto; min-height: 80px; padding: 8px 12px; resize: vertical">Senior support engineer with 5 years of experience.</textarea>
         </div>
       </div>
     </div>
@@ -75,7 +75,7 @@
         <span class="text-label-sm">Vertical (Default)</span>
       </div>
       <div class="preview-card-body">
-        <div style="max-width: 320px">
+        <div class="w-full" style="max-width: 320px">
           <label class="text-label-sm text-muted block" style="margin-bottom: 6px">Email</label>
           <input aria-label="Email" class="input w-full" type="email" placeholder="user@example.com" />
         </div>
@@ -86,7 +86,7 @@
         <span class="text-label-sm">Horizontal</span>
       </div>
       <div class="preview-card-body">
-        <div class="flex items-center gap-4" style="max-width: 400px">
+        <div class="flex items-center gap-4 w-full" style="max-width: 400px">
           <label class="text-label-sm text-muted shrink-0" style="width: 80px">Email</label>
           <input aria-label="Email" class="input flex-1" type="email" placeholder="user@example.com" />
         </div>
@@ -103,7 +103,7 @@
       <span class="text-label-sm">FormSection</span>
     </div>
     <div class="preview-card-body" style="max-width: 640px">
-      <div class="rounded-md p-4 bg-low" style="border: 1px solid var(--surface-container-high)">
+      <div class="w-full rounded-md p-4 bg-low" style="border: 1px solid var(--surface-container-high)">
         <!-- Section header -->
         <div class="flex items-start gap-3 mb-4">
           <div class="w-8 h-8 rounded-sm flex items-center justify-center flex-shrink-0" style="background: color-mix(in srgb, var(--k-primary-container) 15%, transparent)">
@@ -141,7 +141,7 @@
       <span class="text-label-sm">Error State</span>
     </div>
     <div class="preview-card-body" style="max-width: 400px">
-      <div>
+      <div class="w-full">
         <label class="text-label-sm text-muted block" style="margin-bottom: 6px">Email Address</label>
         <input aria-label="Email Address" class="input w-full" type="email" value="invalid" style="border-color: var(--k-error); box-shadow: 0 0 0 1px var(--k-error)" />
         <span class="text-body-sm text-error mt-1 block">Please enter a valid email address.</span>
@@ -158,7 +158,7 @@
 
   <div class="preview-card">
     <div class="preview-card-body" style="max-width: 600px">
-      <div class="flex justify-end gap-2">
+      <div class="flex justify-end gap-2 w-full">
         <button class="btn btn-ghost">Cancel</button>
         <button class="btn btn-primary">Save Changes</button>
       </div>
@@ -174,12 +174,12 @@
 
   <div class="preview-card">
     <div class="preview-card-body" style="max-width: 600px">
-      <div class="flex items-center gap-2 p-3 rounded-sm bg-dim" style="border: 1px solid var(--surface-container-high)">
+      <div class="flex items-center gap-2 p-3 rounded-sm w-full bg-dim" style="border: 1px solid var(--surface-container-high)">
         <span class="text-code-sm text-default">/admin/tickets/123</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" style="color: var(--k-secondary)"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
         <span class="text-code-sm text-muted">View mode</span>
       </div>
-      <div class="flex items-center gap-2 p-3 rounded-sm mt-2 bg-dim" style="border: 1px solid var(--surface-container-high)">
+      <div class="flex items-center gap-2 p-3 rounded-sm w-full bg-dim" style="border: 1px solid var(--surface-container-high)">
         <span class="text-code-sm text-default">/admin/tickets/123?mode=edit</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" style="color: var(--k-secondary)"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
         <span class="text-code-sm text-default">Edit mode</span>
@@ -230,7 +230,7 @@
         <span class="text-label-sm">Textarea</span>
       </div>
       <div class="preview-card-body">
-        <textarea aria-label="Multi-line text" class="input w-full" rows="3" placeholder="Multi-line text"></textarea>
+        <textarea aria-label="Multi-line text" class="input w-full" rows="3" style="height: auto; min-height: 80px; padding: 8px 12px; resize: vertical" placeholder="Multi-line text"></textarea>
       </div>
     </div>
   </div>

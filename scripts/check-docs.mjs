@@ -34,6 +34,24 @@ for (const page of pages) {
   for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) report(file, `duplicate id "${id}"`);
 }
 
+/* A class with no rule in the CSS renders as nothing, and nobody notices */
+const HOOKS = new Set([ /* names kept for reference or structure, unstyled on purpose */
+  'hero-copy', 'hero-visual', 'page-footer-spacer', 'prev', 'prose-chat', 'ProseMirror', 'rich-text-content',
+]);
+const css = ['tokens/cortex.css', 'assets/styles.css'].map(read).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+const defined = new Set();
+for (const [, selector] of css.matchAll(/([^{};]+)\{/g)) {
+  if (selector.trim().startsWith('@')) continue;
+  for (const [, name] of selector.matchAll(/\.((?:\\.|[\w-])+)/g)) defined.add(name.replace(/\\/g, ''));
+}
+for (const file of ['index.html', 'assets/app.js', ...pages.map((p) => `content/${p}.html`)]) {
+  const markup = read(file).replace(/<pre[\s\S]*?<\/pre>/g, '');
+  const used = new Set([...markup.matchAll(/\sclass="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)));
+  for (const name of used) {
+    if (name && !/['+]/.test(name) && !defined.has(name) && !HOOKS.has(name)) report(file, `class with no CSS rule: "${name}"`);
+  }
+}
+
 /* Two themes: a fixed color or a one-theme class breaks one of them */
 const FIXED = /#[0-9a-f]{6}\b|rgba?\(\s*\d/i;
 const ONE_THEME = /\b(?:text|fill)-surface-container-lowest\b|\bbg-black\b|\b(?:bg|border|ring)-k-(?:secondary|error|warning|accent-violet|accent-teal)\//;

@@ -88,7 +88,7 @@
         <span class="text-label-sm">Active Item</span>
       </div>
       <div class="preview-card-body">
-        <div class="flex items-center gap-3 px-3 py-2 rounded-sm bg-high text-default" style="border-left: 3px solid var(--k-primary-container)">
+        <div class="flex items-center gap-3 w-full px-3 py-2 rounded-sm bg-high text-default" style="border-left: 3px solid var(--k-primary-container)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
           <span class="text-body-sm">Dashboard</span>
         </div>
@@ -99,7 +99,7 @@
         <span class="text-label-sm">Inactive Item</span>
       </div>
       <div class="preview-card-body">
-        <div class="flex items-center gap-3 px-3 py-2 rounded-sm text-muted">
+        <div class="flex items-center gap-3 w-full px-3 py-2 rounded-sm text-muted">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M15 5v2"/><path d="M15 11v2"/><path d="M15 17v2"/><path d="M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2Z"/></svg>
           <span class="text-body-sm">Tickets</span>
         </div>
@@ -147,7 +147,7 @@
       <span class="text-label-sm">Topbar</span>
     </div>
     <div class="preview-card-body">
-      <div class="flex items-center justify-between px-4 py-2 rounded-sm bg-lowest" style="border: 1px solid var(--surface-container-high); height: 48px">
+      <div class="flex items-center justify-between w-full px-4 py-2 rounded-sm bg-lowest" style="border: 1px solid var(--surface-container-high); height: 48px">
         <div class="flex items-center gap-3">
           <!-- Hamburger -->
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" style="color: var(--on-surface-variant); cursor: pointer">
@@ -155,10 +155,12 @@
           </svg>
           <!-- Breadcrumbs -->
           <div class="flex items-center gap-2 text-body-sm">
-            <span class="text-muted">Dashboard</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" style="color: var(--on-surface-variant)"><path d="m9 18 6-6-6-6"/></svg>
-            <span class="text-muted">Tickets</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" style="color: var(--on-surface-variant)"><path d="m9 18 6-6-6-6"/></svg>
+            <div class="hidden sm:flex items-center gap-2">
+              <span class="text-muted">Dashboard</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" style="color: var(--on-surface-variant)"><path d="m9 18 6-6-6-6"/></svg>
+              <span class="text-muted">Tickets</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" style="color: var(--on-surface-variant)"><path d="m9 18 6-6-6-6"/></svg>
+            </div>
             <span class="text-default">Ticket #1234</span>
           </div>
         </div>

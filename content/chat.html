@@ -23,11 +23,11 @@
       <span class="text-label-sm">Chat Message — Agent</span>
     </div>
     <div class="preview-card-body">
-      <div class="flex items-start gap-3" style="max-width: 700px">
+      <div class="flex items-start gap-3 w-full" style="max-width: 700px">
         <!-- Avatar -->
         <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-primary fs-code font-semibold" style="background: color-mix(in srgb, var(--k-primary-container) 20%, transparent)">AI</div>
         <!-- Message -->
-        <div class="flex-1">
+        <div class="flex-1 min-w-0">
           <div class="flex items-center gap-2 mb-1">
             <span class="text-body-sm text-primary font-semibold">Cortex Assistant</span>
             <span class="text-code-sm text-muted">2 min ago</span>
@@ -54,7 +54,7 @@ Error: Connection timeout after 30000ms
       <span class="text-label-sm">Chat Message — User</span>
     </div>
     <div class="preview-card-body">
-      <div class="flex items-start gap-3" style="max-width: 700px">
+      <div class="flex items-start gap-3 w-full" style="max-width: 700px">
         <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-success fs-code font-semibold" style="background: color-mix(in srgb, var(--k-secondary-container) 20%, transparent)">JD</div>
         <div class="flex-1">
           <div class="flex items-center gap-2 mb-1">
@@ -81,7 +81,7 @@ Error: Connection timeout after 30000ms
       <span class="text-label-sm">Markdown Rendering</span>
     </div>
     <div class="preview-card-body">
-      <div class="prose-chat text-default fs-body" style="max-width: 640px; line-height: 1.6">
+      <div class="prose-chat w-full text-default fs-body" style="max-width: 640px; line-height: 1.6">
 
         <h3 class="font-semibold text-default" style="font-size: 15px; margin: 0 0 8px 0">Deployment Checklist</h3>
 
@@ -138,7 +138,7 @@ Error: Connection timeout after 30000ms
       <span class="text-label-sm">Syntax Highlighted Code Block</span>
     </div>
     <div class="preview-card-body">
-      <div class="bg-dim rounded-md overflow-hidden" style="border: 1px solid var(--surface-container-high)">
+      <div class="bg-dim rounded-md overflow-hidden w-full" style="border: 1px solid var(--surface-container-high)">
         <!-- Language label -->
         <div class="fs-label text-muted font-mono" style="padding: 8px 12px; border-bottom: 1px solid var(--surface-container-low)">typescript</div>
         <!-- Code -->
@@ -171,7 +171,7 @@ const fetchTicket = createServerFn({
       <span class="text-label-sm">Diff View</span>
     </div>
     <div class="preview-card-body">
-      <div class="bg-dim rounded-md overflow-hidden fs-code font-mono" style="border: 1px solid var(--surface-container-high); line-height: 1.6">
+      <div class="bg-dim rounded-md overflow-hidden w-full fs-code font-mono" style="border: 1px solid var(--surface-container-high); line-height: 1.6">
         <!-- Diff header -->
         <div class="text-muted" style="padding: 8px 16px; border-bottom: 1px solid var(--surface-container-low)">@@ -42,7 +42,7 @@ export function TicketList() {</div>
 
@@ -320,7 +320,7 @@ const fetchTicket = createServerFn({
     <div class="prop-table-row">
       <span class="prop-name">.chat-inline-code</span>
       <span class="prop-type">Inline code within chat</span>
-      <span class="prop-default">12px JetBrains Mono, bg surface-container-low, k-primary</span>
+      <span class="prop-default">12px JetBrains Mono, bg surface-container-high/50, k-primary</span>
     </div>
   </div>
 
@@ -330,11 +330,11 @@ const fetchTicket = createServerFn({
     </div>
     <div class="preview-card-body">
       <p class="text-body-sm text-default">
-        You need to update the <span class="chat-inline-code bg-low font-mono fs-code text-primary" style="display: inline-block; padding: 1px 6px; border-radius: 3px">DATABASE_URL</span> environment variable and restart the service using <span class="chat-inline-code bg-low font-mono fs-code text-primary" style="display: inline-block; padding: 1px 6px; border-radius: 3px">docker compose restart</span>.
+        You need to update the <span class="chat-inline-code">DATABASE_URL</span> environment variable and restart the service using <span class="chat-inline-code">docker compose restart</span>.
       </p>
     </div>
     <div class="preview-card-footer">
-      <span class="text-code-sm">.chat-inline-code — 12px JetBrains Mono, surface-container-low background, k-primary text, 3px border-radius</span>
+      <span class="text-code-sm">.chat-inline-code — 12px JetBrains Mono, surface-container-high/50 background, k-primary text, 4px border-radius</span>
     </div>
   </div>
 
