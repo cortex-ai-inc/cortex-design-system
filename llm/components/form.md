@@ -41,9 +41,9 @@ import {
 | Component | className (verbatim) | Notes |
 |---|---|---|
 | `FormItem` | `grid gap-2` | Stacks label, control, description, message. |
-| `FormLabel` | `data-[error=true]:text-destructive` | Inherits all `Label` base styles; `data-error` set from field error. `text-destructive` maps to the `k-error` (`#F87171`) token. |
+| `FormLabel` | `data-[error=true]:text-destructive` | Inherits all `Label` base styles; `data-error` set from field error. `text-destructive` maps to the `k-error` token. |
 | `FormDescription` | `text-muted-foreground text-sm` | `text-muted-foreground` maps to `on-surface-variant`. |
-| `FormMessage` | `text-destructive text-sm` | Error color = `k-error` (`#F87171`). |
+| `FormMessage` | `text-destructive text-sm` | Error color = `k-error`. |
 
 ## Accessibility wiring
 

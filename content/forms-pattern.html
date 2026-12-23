@@ -48,8 +48,8 @@
         <div>
           <label class="text-label-sm text-muted block" style="margin-bottom: 6px">Status</label>
           <div class="flex items-center gap-2" style="padding-top: 4px">
-            <div class="relative cursor-pointer" style="width: 36px; height: 20px; background: var(--k-secondary); border-radius: 10px">
-              <div class="rounded-full absolute" style="width: 16px; height: 16px; background: var(--on-surface); top: 2px; right: 2px"></div>
+            <div class="relative cursor-pointer" style="width: 36px; height: 20px; background: var(--k-primary-container); border-radius: 10px">
+              <div class="rounded-full absolute" style="width: 16px; height: 16px; background: var(--control-thumb); top: 2px; right: 2px"></div>
             </div>
             <span class="text-body-sm text-default">Active</span>
           </div>
@@ -106,7 +106,7 @@
       <div class="rounded-md p-4 bg-low" style="border: 1px solid var(--surface-container-high)">
         <!-- Section header -->
         <div class="flex items-start gap-3 mb-4">
-          <div class="w-8 h-8 rounded-sm flex items-center justify-center flex-shrink-0" style="background: rgba(77,142,255,0.15)">
+          <div class="w-8 h-8 rounded-sm flex items-center justify-center flex-shrink-0" style="background: color-mix(in srgb, var(--k-primary-container) 15%, transparent)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" style="color: var(--k-primary)"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           </div>
           <div>
@@ -148,7 +148,7 @@
       </div>
     </div>
     <div class="preview-card-footer">
-      <span class="text-code-sm">Input border: #F87171 + error message below in k-error color</span>
+      <span class="text-code-sm">Input border: k-error-container/50 + error message below in k-error color</span>
     </div>
   </div>
 
@@ -245,7 +245,7 @@
       </div>
       <div class="preview-card-body flex items-center gap-3">
         <div class="bg-primary flex items-center justify-center" style="width: 16px; height: 16px; border-radius: 3px">
-          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><path d="M20 6 9 17l-5-5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--on-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><path d="M20 6 9 17l-5-5"/></svg>
         </div>
         <span class="text-body-sm text-default">Remember me</span>
       </div>
@@ -255,8 +255,8 @@
         <span class="text-label-sm">Switch</span>
       </div>
       <div class="preview-card-body flex items-center gap-3">
-        <div class="relative" style="width: 36px; height: 20px; background: var(--k-secondary); border-radius: 10px">
-          <div class="rounded-full absolute" style="width: 16px; height: 16px; background: var(--on-surface); top: 2px; right: 2px"></div>
+        <div class="relative" style="width: 36px; height: 20px; background: var(--k-primary-container); border-radius: 10px">
+          <div class="rounded-full absolute" style="width: 16px; height: 16px; background: var(--control-thumb); top: 2px; right: 2px"></div>
         </div>
         <span class="text-body-sm text-default">Enable notifications</span>
       </div>

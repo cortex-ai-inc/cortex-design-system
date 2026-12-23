@@ -1,0 +1,128 @@
+<div class="page-header">
+  <h1>Theming</h1>
+  <p>Two themes, one set of tokens, one set of classes. Dark is the default; light is a class on the html element.</p>
+</div>
+<div class="page-body">
+  <h2 id="preview">The same markup in both themes</h2>
+  <p>These two panels share every class. Only the wrapper changes: <code>class="dark"</code> or <code>class="light"</code>.</p>
+  <div class="theme-islands">
+      <div class="dark theme-island">
+        <div class="theme-island-side">
+          <span class="theme-island-nav active">Tickets</span>
+          <span class="theme-island-nav">Reports</span>
+          <span class="theme-island-nav">Settings</span>
+        </div>
+        <div class="theme-island-main">
+          <div class="text-title-sm">Dark</div>
+          <div class="bg-low bordered rounded-md p-4 flex flex-col gap-3 mt-3">
+            <div class="flex gap-2 flex-wrap">
+              <span class="badge badge-primary">Active</span>
+              <span class="badge badge-success">Resolved</span>
+              <span class="badge badge-warning">Pending</span>
+              <span class="badge badge-destructive">Failed</span>
+            </div>
+            <input class="input" type="text" aria-label="Subject, dark theme" placeholder="Subject" />
+            <div class="flex items-center gap-2">
+              <button type="button" class="switch checked" role="switch" aria-checked="true" aria-label="Notify the team, dark theme"><span class="switch-thumb"></span></button>
+              <span class="text-muted">Notify the team</span>
+            </div>
+            <div class="flex gap-2 flex-wrap">
+              <button type="button" class="btn btn-primary">Save changes</button>
+              <button type="button" class="btn btn-secondary">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="light theme-island">
+        <div class="theme-island-side">
+          <span class="theme-island-nav active">Tickets</span>
+          <span class="theme-island-nav">Reports</span>
+          <span class="theme-island-nav">Settings</span>
+        </div>
+        <div class="theme-island-main">
+          <div class="text-title-sm">Light</div>
+          <div class="bg-low bordered rounded-md p-4 flex flex-col gap-3 mt-3">
+            <div class="flex gap-2 flex-wrap">
+              <span class="badge badge-primary">Active</span>
+              <span class="badge badge-success">Resolved</span>
+              <span class="badge badge-warning">Pending</span>
+              <span class="badge badge-destructive">Failed</span>
+            </div>
+            <input class="input" type="text" aria-label="Subject, light theme" placeholder="Subject" />
+            <div class="flex items-center gap-2">
+              <button type="button" class="switch checked" role="switch" aria-checked="true" aria-label="Notify the team, light theme"><span class="switch-thumb"></span></button>
+              <span class="text-muted">Notify the team</span>
+            </div>
+            <div class="flex gap-2 flex-wrap">
+              <button type="button" class="btn btn-primary">Save changes</button>
+              <button type="button" class="btn btn-secondary">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+
+  <h2 id="model">How light was composed</h2>
+  <p>Light is not dark inverted. Each token keeps its role and gets a value composed for a light page.</p>
+  <table class="token-table">
+    <thead>
+      <tr><th>Role</th><th>Dark</th><th>Light</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Elevation</td><td>Higher layers are lighter</td><td>Higher layers are lighter</td></tr>
+      <tr><td>Hover and active fill</td><td>One step toward the text: lighter</td><td>One step toward the text: darker</td></tr>
+      <tr><td>Signature gradient</td><td>Pale to brand blue, dark label</td><td>Deep to brand blue, white label</td></tr>
+      <tr><td>Accent text and accent fill</td><td>Same value</td><td>Deep ink for text, vivid color for fills</td></tr>
+      <tr><td>Off controls</td><td>Quiet and translucent</td><td>Opaque gray, 3:1 against white</td></tr>
+      <tr><td>Shadows</td><td>Black, 40% on overlays</td><td>Text ink, 14% on overlays</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="choosing">Choosing the right token</h2>
+  <table class="token-table">
+    <thead>
+      <tr><th>You are painting</th><th>Use</th><th>Never</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Semantic text or icon</td><td><code>text-k-error</code></td><td><code>text-k-error-container</code></td></tr>
+      <tr><td>A tint, a dot, a bar</td><td><code>bg-k-error-container/20</code></td><td><code>bg-k-error/20</code></td></tr>
+      <tr><td>Text on the gradient or a solid accent</td><td><code>text-on-primary</code></td><td><code>text-white</code></td></tr>
+      <tr><td>Checkbox or radio outline</td><td><code>border-control-outline</code></td><td><code>border-on-surface-variant/30</code></td></tr>
+      <tr><td>Switch track and thumb</td><td><code>bg-control-track</code> <code>bg-control-thumb</code></td><td><code>bg-on-surface</code></td></tr>
+      <tr><td>Scrim behind a dialog</td><td><code>bg-scrim</code></td><td><code>bg-black/60</code></td></tr>
+      <tr><td>A divider</td><td><code>ghost-border</code></td><td><code>border-white/10</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="switching">Switching themes</h2>
+  <p>In React, <code>next-themes</code> writes the class, avoids the flash before first paint, and is what <code>sonner</code> already reads:</p>
+  <pre><code>import { ThemeProvider } from 'next-themes'
+
+&lt;html lang="en" suppressHydrationWarning&gt;
+  &lt;body&gt;
+    &lt;ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange&gt;
+      {children}
+    &lt;/ThemeProvider&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <p>Without a framework, set the class in <code>&lt;head&gt;</code>, before the stylesheets:</p>
+  <pre><code>&lt;script&gt;
+  (function () {
+    var theme = 'dark';
+    try { if (localStorage.getItem('theme') === 'light') theme = 'light'; } catch (e) {}
+    document.documentElement.className = theme;
+  })();
+&lt;/script&gt;</code></pre>
+
+  <h2 id="usage">Usage Guidelines</h2>
+  <div class="do-dont">
+    <div class="do-dont-item do">
+      <div class="do-dont-label">&#10003; Do</div>
+      <p>Pick tokens by role and check every screen in both themes. Give a themed island its own surface and text: <code>light bg-surface-dim text-on-surface</code>.</p>
+    </div>
+    <div class="do-dont-item dont">
+      <div class="do-dont-label">&#10007; Don't</div>
+      <p>Write <code>dark:</code> or <code>light:</code> variants in Cortex components. If one color needs it, the token is wrong. Don't add shadows to cards in light either: white on a tinted canvas is already the layer.</p>
+    </div>
+  </div>
+</div>

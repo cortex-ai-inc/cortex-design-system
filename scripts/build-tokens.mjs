@@ -1,31 +1,20 @@
 #!/usr/bin/env node
 /**
- * Generates tokens/cortex.css and tokens/tailwind-v4.css from
- * tokens/cortex.tokens.json (DTCG 2025.10). No dependencies.
+ * Generates tokens/cortex.css and tokens/tailwind-v4.css from the DTCG 2025.10 files
+ * tokens/cortex.tokens.json (dark, the default) and tokens/cortex.light.tokens.json
+ * (light overrides). No dependencies.
  *
  *   node scripts/build-tokens.mjs           write the files
  *   node scripts/build-tokens.mjs --check   fail if they are out of date
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
+import { TOKENS_DIR as DIR, themes, resolve as resolveIn, entries as entriesOf } from './lib-tokens.mjs';
 
-const DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'tokens');
-const tokens = JSON.parse(readFileSync(join(DIR, 'cortex.tokens.json'), 'utf8'));
-
-/* ─── Reading ─────────────────────────────────────────────── */
-function resolve(value, trail = []) {
-  const ref = typeof value === 'string' && value.match(/^\{(.+)\}$/);
-  if (!ref) return value;
-  if (trail.includes(ref[1])) throw new Error(`Circular reference: ${[...trail, ref[1]].join(' > ')}`);
-  const target = ref[1].split('.').reduce((node, key) => node?.[key], tokens);
-  if (!target || !('$value' in target)) throw new Error(`Unknown token: ${value}`);
-  return resolve(target.$value, [...trail, ref[1]]);
-}
-const entries = (group) =>
-  Object.entries(tokens[group])
-    .filter(([name]) => !name.startsWith('$'))
-    .map(([name, token]) => [name, resolve(token.$value)]);
+/* Everything that is the same in both themes is read from the base file */
+const tokens = themes.dark;
+const resolve = (value) => resolveIn(tokens, value);
+const entries = (group) => entriesOf(tokens, group);
 
 /* ─── Formatting ──────────────────────────────────────────── */
 const channels = (c) => c.components.map((v) => Math.round(v * 255));
@@ -34,7 +23,9 @@ const cssColor = (c) =>
   c.alpha === undefined ? toHex(channels(c)) : `rgba(${channels(c).join(', ')}, ${c.alpha.toFixed(2)})`;
 const cssDim = ({ value, unit }) => (value === 0 ? '0' : `${value}${unit}`);
 const cssShadow = (s) =>
-  [s.offsetX, s.offsetY, s.blur, s.spread].map(cssDim).join(' ') + ' ' + cssColor(s.color);
+  Array.isArray(s)
+    ? s.map(cssShadow).join(', ')
+    : [s.offsetX, s.offsetY, s.blur, s.spread].map(cssDim).join(' ') + ' ' + cssColor(s.color);
 const cssFont = (list) => list.map((f) => (/\s/.test(f) ? `'${f}'` : f)).join(', ');
 const cssEase = (p) => (p.join() === '0,0,1,1' ? 'linear' : `cubic-bezier(${p.join(', ')})`);
 
@@ -64,26 +55,50 @@ function hslToRgb(h, s, l) {
 /* ─── tokens/cortex.css ───────────────────────────────────── */
 const line = (name, value) => `  --${name}: ${value};`;
 const block = (title, lines) => [`  /* ${title} */`, ...lines, ''].join('\n');
-const HEADER = '/* Generated from tokens/cortex.tokens.json by scripts/build-tokens.mjs. Do not edit. */\n';
+const HEADER = '/* Generated from the DTCG files in tokens/ by scripts/build-tokens.mjs. Do not edit. */\n';
+
+/**
+ * Everything that depends on the theme. The gradient and the focus rings are repeated in each
+ * block on purpose: a custom property resolves var() where it is declared, so a nested
+ * `.light` or `.dark` island needs its own copy.
+ */
+const themeBlock = (scheme) => {
+  const theme = (group) => entriesOf(themes[scheme], group);
+  return [
+    `  color-scheme: ${scheme};\n`,
+    block('Color', theme('color').map(([n, v]) => line(n, cssColor(v)))),
+    block('Data visualization, in usage order. HSL channels: use hsl(var(--chart-N))',
+      theme('chart').map(([n, v]) => line(`chart-${n}`, n === 'grid' ? cssColor(v) : hslChannels(v)))),
+    block('shadcn/ui semantic layer. HSL channels: use hsl(var(--card))',
+      theme('shadcn').map(([n, v]) => line(n, hslChannels(v)))),
+    block('Gradient', [line('gradient-primary', 'linear-gradient(135deg, var(--k-primary) 0%, var(--k-primary-container) 100%)')]),
+    block('Focus rings', [
+      line('focus-ring', '0 0 0 2px var(--surface-dim), 0 0 0 4px var(--k-primary-container)'),
+      line('focus-ring-tight', '0 0 0 2px color-mix(in srgb, var(--k-primary-container) 50%, transparent)'),
+      line('focus-ring-inset', 'inset 0 0 0 2px var(--k-primary-container)'),
+    ]),
+    block('Elevation', theme('shadow').map(([n, v]) => line(`shadow-${n}`, cssShadow(v)))),
+  ].join('\n').trimEnd();
+};
 
 const css = `${HEADER}
-:root {
-  color-scheme: dark;
+/* Dark is the default theme. ".dark" restores it inside a light page. */
+:root,
+.dark,
+[data-theme="dark"] {
+${themeBlock('dark')}
+}
 
+/* Light theme: put class="light" (or data-theme="light") on <html>. */
+.light,
+[data-theme="light"] {
+${themeBlock('light')}
+}
+
+/* The same in both themes */
+:root {
 ${[
-  block('Color', entries('color').map(([n, v]) => line(n, cssColor(v)))),
-  block('Data visualization, in usage order. HSL channels: use hsl(var(--chart-N))',
-    entries('chart').map(([n, v]) => line(`chart-${n}`, n === 'grid' ? cssColor(v) : hslChannels(v)))),
-  block('shadcn/ui semantic layer. HSL channels: use hsl(var(--card))',
-    entries('shadcn').map(([n, v]) => line(n, hslChannels(v)))),
-  block('Gradient', [line('gradient-primary', 'linear-gradient(135deg, var(--k-primary) 0%, var(--k-primary-container) 100%)')]),
-  block('Focus rings', [
-    line('focus-ring', '0 0 0 2px var(--surface-dim), 0 0 0 4px var(--k-primary-container)'),
-    line('focus-ring-tight', '0 0 0 2px rgba(77, 142, 255, 0.5)'),
-    line('focus-ring-inset', 'inset 0 0 0 2px var(--k-primary-container)'),
-  ]),
   block('Radius', entries('radius').map(([n, v]) => line(n === 'base' ? 'radius' : `radius-${n}`, cssDim(v)))),
-  block('Elevation', entries('shadow').map(([n, v]) => line(`shadow-${n}`, cssShadow(v)))),
   block('Motion', [
     ...entries('motion').map(([n, v]) => line(`motion-${n}`, cssDim(v))),
     ...entries('ease').map(([n, v]) => line(`ease-${n}`, cssEase(v))),
@@ -122,18 +137,17 @@ const v4 = `${HEADER}/*
  *   @import "./tailwind-v4.css";
  */
 
+/* Stock shadcn components carry "dark:" classes: dark is anything that is not inside .light */
+@custom-variant dark (&:not(:where(.light, .light *, [data-theme="light"], [data-theme="light"] *)));
+
 @theme {
 ${[
-  ...entries('color').filter(([n]) => !GHOST.test(n) && n !== 'scrim').map(([n, v]) => line(`color-${n}`, cssColor(v))),
-  '',
   line('font-inter', cssFont(resolve(tokens.font.body.$value))),
   line('font-mono', cssFont(resolve(tokens.font.mono.$value))),
   '',
   '  /* lg and larger are clamped to 6px so stock shadcn classes stay on spec */',
   ...entries('radius').filter(([n]) => n !== 'base').map(([n, v]) => line(`radius-${n}`, cssDim(v))),
   ...['lg', 'xl', '2xl', '3xl', '4xl'].map((n) => line(`radius-${n}`, cssDim(resolve(tokens.radius.md.$value)))),
-  '',
-  ...entries('shadow').map(([n, v]) => line(`shadow-${n}`, cssShadow(v))),
   '',
   ...entries('ease').filter(([n]) => n !== 'linear').map(([n, v]) => line(`ease-${n}`, cssEase(v))),
   '',
@@ -156,9 +170,16 @@ ${[
   }
 }
 
-/* shadcn/ui layer: "inline" makes the utilities read the :root variables */
+/*
+ * Theme-dependent values. "inline" makes every utility read the variables in cortex.css where it
+ * is used, so the same classes follow the .light and .dark blocks. Write no "dark:" variants.
+ */
 @theme inline {
 ${[
+  ...entries('color').filter(([n]) => !GHOST.test(n)).map(([n]) => line(`color-${n}`, `var(--${n})`)),
+  '',
+  ...entries('shadow').map(([n]) => line(`shadow-${n}`, `var(--shadow-${n})`)),
+  '',
   ...entries('shadcn').map(([n]) => line(`color-${n === 'sidebar-background' ? 'sidebar' : n}`, `hsl(var(--${n}))`)),
   ...entries('chart').filter(([n]) => n !== 'grid').map(([n]) => line(`color-chart-${n}`, `hsl(var(--chart-${n}))`)),
 ].join('\n')}

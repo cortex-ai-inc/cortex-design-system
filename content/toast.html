@@ -37,31 +37,31 @@
               <tr>
                 <td><span class="prop-name">success</span></td>
                 <td>CheckCircle</td>
-                <td>Green (#4ADE80)</td>
+                <td>Green (k-secondary)</td>
                 <td>Operation completed successfully</td>
               </tr>
               <tr>
                 <td><span class="prop-name">error</span></td>
                 <td>XCircle</td>
-                <td>Red (#F87171)</td>
+                <td>Red (k-error)</td>
                 <td>Error or failure occurred</td>
               </tr>
               <tr>
                 <td><span class="prop-name">info</span></td>
                 <td>Info</td>
-                <td>Blue (#ADC6FF)</td>
+                <td>Blue (k-primary)</td>
                 <td>Informational message</td>
               </tr>
               <tr>
                 <td><span class="prop-name">warning</span></td>
                 <td>AlertTriangle</td>
-                <td>Yellow (#FBBF24)</td>
+                <td>Yellow (k-warning)</td>
                 <td>Warning or caution</td>
               </tr>
               <tr>
                 <td><span class="prop-name">loading</span></td>
                 <td>Loader</td>
-                <td>Blue (#4D8EFF)</td>
+                <td>Blue (k-primary-container)</td>
                 <td>Loading / in progress</td>
               </tr>
             </tbody>
@@ -72,7 +72,7 @@
   </div>
 
   <div class="callout callout-info mt-6">
-    <p>Toasts use the Sonner library with a dark theme. Import the <span class="font-mono text-code-sm">Toaster</span> component once at the root layout level and call <span class="font-mono text-code-sm">toast.success('message')</span> from anywhere in your app. The toaster renders in a fixed position at the bottom-right of the viewport by default.</p>
+    <p>Toasts use the Sonner library and follow the active theme. Import the <span class="font-mono text-code-sm">Toaster</span> component once at the root layout level and call <span class="font-mono text-code-sm">toast.success('message')</span> from anywhere in your app. The toaster renders in a fixed position at the bottom-right of the viewport by default.</p>
   </div>
 
   <h2 id="toast-api">API</h2>
@@ -126,7 +126,7 @@
 // In root layout:
 &lt;Toaster
   position="bottom-right"
-  theme="dark"
+  theme={theme} // from useTheme()
   richColors
   closeButton
 /&gt;

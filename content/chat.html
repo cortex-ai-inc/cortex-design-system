@@ -25,7 +25,7 @@
     <div class="preview-card-body">
       <div class="flex items-start gap-3" style="max-width: 700px">
         <!-- Avatar -->
-        <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-primary fs-code font-semibold" style="background: rgba(77,142,255,0.2)">AI</div>
+        <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-primary fs-code font-semibold" style="background: color-mix(in srgb, var(--k-primary-container) 20%, transparent)">AI</div>
         <!-- Message -->
         <div class="flex-1">
           <div class="flex items-center gap-2 mb-1">
@@ -55,7 +55,7 @@ Error: Connection timeout after 30000ms
     </div>
     <div class="preview-card-body">
       <div class="flex items-start gap-3" style="max-width: 700px">
-        <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-success fs-code font-semibold" style="background: rgba(74,222,128,0.2)">JD</div>
+        <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-success fs-code font-semibold" style="background: color-mix(in srgb, var(--k-secondary-container) 20%, transparent)">JD</div>
         <div class="flex-1">
           <div class="flex items-center gap-2 mb-1">
             <span class="text-body-sm text-success font-semibold">Jane Doe</span>
@@ -68,7 +68,7 @@ Error: Connection timeout after 30000ms
       </div>
     </div>
     <div class="preview-card-footer">
-      <span class="text-code-sm">User messages use k-secondary (#4ADE80) for sender name accent</span>
+      <span class="text-code-sm">User messages use k-secondary for sender name accent</span>
     </div>
   </div>
 
@@ -131,7 +131,7 @@ Error: Connection timeout after 30000ms
 
   <!-- Code Syntax Highlighting -->
   <h2 id="syntax-highlighting">Code Syntax Highlighting</h2>
-  <p>Code blocks are highlighted using <span class="font-mono">refractor</span> (a React wrapper for Prism.js). The design system defines a custom dark theme for syntax tokens.</p>
+  <p>Code blocks are highlighted using <span class="font-mono">refractor</span> (a React wrapper for Prism.js). The design system defines the syntax colors for both themes.</p>
 
   <div class="preview-card">
     <div class="preview-card-header">
@@ -158,13 +158,13 @@ const fetchTicket = createServerFn({
       </div>
     </div>
     <div class="preview-card-footer">
-      <span class="text-code-sm">refractor (Prism-based) with custom dark theme — 12px JetBrains Mono, 1.7 line height</span>
+      <span class="text-code-sm">refractor (Prism-based) with Cortex syntax colors — 12px JetBrains Mono, 1.7 line height</span>
     </div>
   </div>
 
   <!-- Diff View -->
   <h2 id="diff-view">Diff View</h2>
-  <p>Code diffs are rendered using <span class="font-mono">react-diff-view</span> with a custom dark theme. Additions are green and deletions are red, matching the system's semantic colors.</p>
+  <p>Code diffs are rendered using <span class="font-mono">react-diff-view</span> with Cortex colors. Additions are green and deletions are red, matching the system's semantic colors.</p>
 
   <div class="preview-card">
     <div class="preview-card-header">
@@ -177,30 +177,30 @@ const fetchTicket = createServerFn({
 
         <!-- Diff line: context -->
         <div class="text-muted bg-lowest flex" style="padding: 2px 16px">
-          <span class="shrink-0" style="width: 40px; color: rgba(194, 198, 214, 0.7)">42</span>
-          <span class="shrink-0" style="width: 40px; color: rgba(194, 198, 214, 0.7)">42</span>
+          <span class="shrink-0" style="width: 40px; color: color-mix(in srgb, var(--on-surface-variant) 70%, transparent)">42</span>
+          <span class="shrink-0" style="width: 40px; color: color-mix(in srgb, var(--on-surface-variant) 70%, transparent)">42</span>
           <span>const { data } = useTicketList();</span>
         </div>
 
         <!-- Diff line: deletion -->
-        <div class="text-error flex" style="padding: 2px 16px; background: rgba(248,113,113,0.1)">
+        <div class="text-error flex" style="padding: 2px 16px; background: color-mix(in srgb, var(--k-error-container) 10%, transparent)">
           <span class="shrink-0" style="width: 40px; color: var(--k-error)">43</span>
           <span class="shrink-0" style="width: 40px"></span>
           <span>- const filteredTickets = tickets.filter(t =&gt; t.status === 'open');</span>
         </div>
 
         <!-- Diff line: addition -->
-        <div class="text-success flex" style="padding: 2px 16px; background: rgba(74,222,128,0.1)">
+        <div class="text-success flex" style="padding: 2px 16px; background: color-mix(in srgb, var(--k-secondary-container) 10%, transparent)">
           <span class="shrink-0" style="width: 40px"></span>
           <span class="shrink-0" style="width: 40px; color: var(--k-secondary)">43</span>
           <span>+ const filteredTickets = useMemo(() =&gt; {</span>
         </div>
-        <div class="text-success flex" style="padding: 2px 16px; background: rgba(74,222,128,0.1)">
+        <div class="text-success flex" style="padding: 2px 16px; background: color-mix(in srgb, var(--k-secondary-container) 10%, transparent)">
           <span class="shrink-0" style="width: 40px"></span>
           <span class="shrink-0" style="width: 40px; color: var(--k-secondary)">44</span>
           <span>+   return tickets.filter(t =&gt; t.status === 'open');</span>
         </div>
-        <div class="text-success flex" style="padding: 2px 16px; background: rgba(74,222,128,0.1)">
+        <div class="text-success flex" style="padding: 2px 16px; background: color-mix(in srgb, var(--k-secondary-container) 10%, transparent)">
           <span class="shrink-0" style="width: 40px"></span>
           <span class="shrink-0" style="width: 40px; color: var(--k-secondary)">45</span>
           <span>+ }, [tickets]);</span>
@@ -208,14 +208,14 @@ const fetchTicket = createServerFn({
 
         <!-- Diff line: context -->
         <div class="text-muted bg-lowest flex" style="padding: 2px 16px">
-          <span class="shrink-0" style="width: 40px; color: rgba(194, 198, 214, 0.7)">44</span>
-          <span class="shrink-0" style="width: 40px; color: rgba(194, 198, 214, 0.7)">46</span>
+          <span class="shrink-0" style="width: 40px; color: color-mix(in srgb, var(--on-surface-variant) 70%, transparent)">44</span>
+          <span class="shrink-0" style="width: 40px; color: color-mix(in srgb, var(--on-surface-variant) 70%, transparent)">46</span>
           <span>return (</span>
         </div>
       </div>
     </div>
     <div class="preview-card-footer">
-      <span class="text-code-sm">react-diff-view — deletions: #F87171 bg: rgba(248,113,113,0.1) / additions: #4ADE80 bg: rgba(74,222,128,0.1)</span>
+      <span class="text-code-sm">react-diff-view — deletions: text-k-error bg-k-error-container/10 / additions: text-k-secondary bg-k-secondary-container/10</span>
     </div>
   </div>
 
@@ -232,37 +232,37 @@ const fetchTicket = createServerFn({
     <div class="prop-table-row">
       <span class="prop-name">Comments</span>
       <span class="prop-type">.token.comment</span>
-      <span class="prop-default" style="color: rgba(194, 198, 214, 0.7)">rgba(194,198,214,0.5) <em>italic</em></span>
+      <span class="prop-default" style="color: color-mix(in srgb, var(--on-surface-variant) 80%, transparent)">on-surface-variant/80 <em>italic</em></span>
     </div>
     <div class="prop-table-row">
       <span class="prop-name">Keywords</span>
       <span class="prop-type">.token.keyword</span>
-      <span class="prop-default text-primary">#ADC6FF (k-primary)</span>
+      <span class="prop-default text-primary">k-primary</span>
     </div>
     <div class="prop-table-row">
       <span class="prop-name">Strings</span>
       <span class="prop-type">.token.string</span>
-      <span class="prop-default text-success">#4ADE80 (k-secondary)</span>
+      <span class="prop-default text-success">k-secondary</span>
     </div>
     <div class="prop-table-row">
       <span class="prop-name">Numbers</span>
       <span class="prop-type">.token.number</span>
-      <span class="prop-default text-warning">#FBBF24 (k-warning)</span>
+      <span class="prop-default text-warning">k-warning</span>
     </div>
     <div class="prop-table-row">
       <span class="prop-name">Functions</span>
       <span class="prop-type">.token.function</span>
-      <span class="prop-default" style="color: #93C5FD">#93C5FD (light blue)</span>
+      <span class="prop-default" style="color: var(--syntax-function)">#93C5FD dark, #1A56B4 light</span>
     </div>
     <div class="prop-table-row">
       <span class="prop-name">Tags / Selectors</span>
       <span class="prop-type">.token.tag / .token.selector</span>
-      <span class="prop-default" style="color: #F9A8D4">#F9A8D4 (pink)</span>
+      <span class="prop-default" style="color: var(--syntax-attribute)">#F9A8D4 dark, #A8126A light</span>
     </div>
     <div class="prop-table-row">
       <span class="prop-name">Plain Text</span>
       <span class="prop-type">.token.plain</span>
-      <span class="prop-default text-default">#E2E2E5 (on-surface)</span>
+      <span class="prop-default text-default">on-surface</span>
     </div>
   </div>
 
@@ -272,7 +272,7 @@ const fetchTicket = createServerFn({
     </div>
     <div class="preview-card-body flex flex-wrap gap-3">
       <div class="flex items-center gap-2">
-        <div style="width: 16px; height: 16px; border-radius: 3px; background: rgba(194,198,214,0.5)"></div>
+        <div style="width: 16px; height: 16px; border-radius: 3px; background: color-mix(in srgb, var(--on-surface-variant) 50%, transparent)"></div>
         <span class="text-code-sm text-muted">Comment</span>
       </div>
       <div class="flex items-center gap-2">
@@ -288,11 +288,11 @@ const fetchTicket = createServerFn({
         <span class="text-code-sm text-muted">Number</span>
       </div>
       <div class="flex items-center gap-2">
-        <div style="width: 16px; height: 16px; border-radius: 3px; background: #93C5FD"></div>
+        <div style="width: 16px; height: 16px; border-radius: 3px; background: var(--syntax-function)"></div>
         <span class="text-code-sm text-muted">Function</span>
       </div>
       <div class="flex items-center gap-2">
-        <div style="width: 16px; height: 16px; border-radius: 3px; background: #F9A8D4"></div>
+        <div style="width: 16px; height: 16px; border-radius: 3px; background: var(--syntax-attribute)"></div>
         <span class="text-code-sm text-muted">Tag/Selector</span>
       </div>
       <div class="flex items-center gap-2">
@@ -315,12 +315,12 @@ const fetchTicket = createServerFn({
     <div class="prop-table-row">
       <span class="prop-name">.prose-chat</span>
       <span class="prop-type">Chat message wrapper</span>
-      <span class="prop-default">13px, 1.6 line-height, #E2E2E5</span>
+      <span class="prop-default">13px, 1.6 line-height, on-surface</span>
     </div>
     <div class="prop-table-row">
       <span class="prop-name">.chat-inline-code</span>
       <span class="prop-type">Inline code within chat</span>
-      <span class="prop-default">12px JetBrains Mono, bg #191B22, #ADC6FF</span>
+      <span class="prop-default">12px JetBrains Mono, bg surface-container-low, k-primary</span>
     </div>
   </div>
 
@@ -334,7 +334,7 @@ const fetchTicket = createServerFn({
       </p>
     </div>
     <div class="preview-card-footer">
-      <span class="text-code-sm">.chat-inline-code — 12px JetBrains Mono, #191B22 background, #ADC6FF text, 3px border-radius</span>
+      <span class="text-code-sm">.chat-inline-code — 12px JetBrains Mono, surface-container-low background, k-primary text, 3px border-radius</span>
     </div>
   </div>
 

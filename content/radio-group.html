@@ -14,12 +14,12 @@
     RadioGroup uses Radix RadioGroup for accessible single-choice selection with arrow-key
     navigation. Items are 16x16 circles (<code>rounded-full</code> — sanctioned here because the
     control is inherently circular). The checked state mirrors Checkbox exactly: the circle fills
-    with <code>bg-k-primary-container</code> (#4D8EFF) and shows a <strong>dark</strong> 8px dot
-    (<code>fill-surface-container-lowest</code>) — a deliberate divergence from stock shadcn's
+    with <code>bg-k-primary-container</code> and shows an 8px dot
+    (<code>fill-on-primary</code>) — a deliberate divergence from stock shadcn's
     outline-plus-blue-dot.
   </p>
   <p>
-    The unchecked state is a <code>border-on-surface-variant/30</code> outline with no fill.
+    The unchecked state is a <code>border-control-outline</code> outline with no fill.
     Always pair each item with a <code>Label</code> (<code>text-body-sm</code>, <code>gap-2</code>).
     The Root lays out as <code>grid gap-2</code>. Single 16px size — no size prop.
   </p>
@@ -169,7 +169,7 @@
       <ul>
         <li>Use for more than 5 options — use Select instead</li>
         <li>Use for independent toggles — use Checkbox instead</li>
-        <li>Revert to shadcn's outline + blue dot — checked is filled blue with a dark dot</li>
+        <li>Revert to shadcn's outline + blue dot — checked is filled blue with an on-primary dot</li>
       </ul>
     </div>
   </div>

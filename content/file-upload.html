@@ -28,7 +28,7 @@
         </div>
         <div>
           <div class="text-body-sm text-default">Drag files here or click to browse</div>
-          <div class="text-body-sm" id="file-upload-hint" style="color: rgba(194, 198, 214, 0.7); margin-top: 2px">PNG, PDF up to 10 MB</div>
+          <div class="text-body-sm" id="file-upload-hint" style="color: color-mix(in srgb, var(--on-surface-variant) 70%, transparent); margin-top: 2px">PNG, PDF up to 10 MB</div>
         </div>
       </div>
     </div>
@@ -41,7 +41,7 @@
     <div class="preview-card-header">Dragover &amp; disabled</div>
     <div class="preview-card-body column">
       <div class="dropzone dragover w-full" role="button" tabindex="0">
-        <div class="dropzone-icon" style="color: var(--k-primary-container); border-color: rgba(77, 142, 255, 0.4)">
+        <div class="dropzone-icon" style="color: var(--k-primary-container); border-color: color-mix(in srgb, var(--k-primary-container) 40%, transparent)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m8 17 4-4 4 4"/></svg>
         </div>
         <div class="text-body-sm text-default">Drop files to upload</div>
@@ -100,7 +100,7 @@
         </button>
       </div>
 
-      <div class="flex items-center gap-3 w-full rounded-sm" style="border: 1px solid rgba(248, 113, 113, 0.4); padding: 8px 12px">
+      <div class="flex items-center gap-3 w-full rounded-sm" style="border: 1px solid color-mix(in srgb, var(--k-error-container) 40%, transparent); padding: 8px 12px">
         <div class="flex items-center justify-center bordered text-muted shrink-0" style="width: 2rem; height: 2rem; border-radius: calc(var(--radius) - 4px)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
         </div>
@@ -117,7 +117,7 @@
       </div>
     </div>
     <div class="preview-card-footer">
-      <code>Item variant="outline" size="sm" · uploading: Progress h-1.5 + percent · error: border-k-error/40, title text-k-error, RotateCw retry</code>
+      <code>Item variant="outline" size="sm" · uploading: Progress h-1.5 + percent · error: border-k-error-container/40, title text-k-error, RotateCw retry</code>
     </div>
   </div>
 

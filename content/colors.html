@@ -4,13 +4,13 @@
 </div>
 <div class="page-body">
   <h2 id="surfaces">Surface Colors</h2>
-  <p>Tonal layering defines hierarchy. Higher layers sit closer to the user, lower layers recede.</p>
+  <p>Tonal layering defines hierarchy. Higher layers sit closer to the user, lower layers recede. Each swatch lists two values: <strong>dark</strong> first, <strong>light</strong> below. The box shows the theme you are in.</p>
   <div class="grid-3">
     <div class="color-swatch">
       <div class="color-swatch-box bg-dim"></div>
       <div class="color-swatch-info">
         <div class="color-swatch-name">surface-dim</div>
-        <div class="color-swatch-value">#111319</div>
+        <div class="color-swatch-value">#111319<br>#F5F6FA</div>
         <div class="color-swatch-usage">App background — the base layer of every page</div>
       </div>
     </div>
@@ -18,7 +18,7 @@
       <div class="color-swatch-box bg-lowest"></div>
       <div class="color-swatch-info">
         <div class="color-swatch-name">surface-container-lowest</div>
-        <div class="color-swatch-value">#0C0E14</div>
+        <div class="color-swatch-value">#0C0E14<br>#ECEEF4</div>
         <div class="color-swatch-usage">Sidebar background — below the main content surface</div>
       </div>
     </div>
@@ -26,7 +26,7 @@
       <div class="color-swatch-box bg-low"></div>
       <div class="color-swatch-info">
         <div class="color-swatch-name">surface-container-low</div>
-        <div class="color-swatch-value">#191B22</div>
+        <div class="color-swatch-value">#191B22<br>#FFFFFF</div>
         <div class="color-swatch-usage">Cards, panels, and elevated surfaces</div>
       </div>
     </div>
@@ -34,27 +34,27 @@
       <div class="color-swatch-box bg-high"></div>
       <div class="color-swatch-info">
         <div class="color-swatch-name">surface-container-high</div>
-        <div class="color-swatch-value">#282A30</div>
+        <div class="color-swatch-value">#282A30<br>#D9DDE8</div>
         <div class="color-swatch-usage">Hover states, active elements, pressed states</div>
       </div>
     </div>
     <div class="color-swatch">
-      <div class="color-swatch-box" style="background: rgba(40,42,48,0.70)"></div>
+      <div class="color-swatch-box" style="background: var(--surface-container-highest)"></div>
       <div class="color-swatch-info">
         <div class="color-swatch-name">surface-container-highest</div>
-        <div class="color-swatch-value">rgba(40,42,48,0.70)</div>
+        <div class="color-swatch-value">rgba(40,42,48,0.70)<br>rgba(217,221,232,0.70)</div>
         <div class="color-swatch-usage">Glassmorphism effects, overlay surfaces</div>
       </div>
     </div>
   </div>
 
   <h2 id="brand">Brand &amp; Primary</h2>
-  <div class="grid-2">
+  <div class="grid-3">
     <div class="color-swatch">
       <div class="color-swatch-box" style="background: var(--k-primary)"></div>
       <div class="color-swatch-info">
         <div class="color-swatch-name">k-primary</div>
-        <div class="color-swatch-value">#ADC6FF</div>
+        <div class="color-swatch-value">#ADC6FF<br>#0F47B3</div>
         <div class="color-swatch-usage">Primary actions, links, active states, brand accent</div>
       </div>
     </div>
@@ -62,8 +62,16 @@
       <div class="color-swatch-box bg-primary"></div>
       <div class="color-swatch-info">
         <div class="color-swatch-name">k-primary-container</div>
-        <div class="color-swatch-value">#4D8EFF</div>
+        <div class="color-swatch-value">#4D8EFF<br>#1763E1</div>
         <div class="color-swatch-usage">Primary container, gradient partner, emphasized states</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="color-swatch-box" style="background: var(--on-primary)"></div>
+      <div class="color-swatch-info">
+        <div class="color-swatch-name">on-primary</div>
+        <div class="color-swatch-value">#0C0E14<br>#FFFFFF</div>
+        <div class="color-swatch-usage">Text and glyphs on the gradient and on solid accent fills</div>
       </div>
     </div>
   </div>
@@ -74,7 +82,7 @@
       <div class="color-swatch-box" style="background: var(--on-surface)"></div>
       <div class="color-swatch-info">
         <div class="color-swatch-name">on-surface</div>
-        <div class="color-swatch-value">#E2E2E5</div>
+        <div class="color-swatch-value">#E2E2E5<br>#171A24</div>
         <div class="color-swatch-usage">Primary body text, headings</div>
       </div>
     </div>
@@ -82,38 +90,72 @@
       <div class="color-swatch-box" style="background: var(--on-surface-variant)"></div>
       <div class="color-swatch-info">
         <div class="color-swatch-name">on-surface-variant</div>
-        <div class="color-swatch-value">#C2C6D6</div>
+        <div class="color-swatch-value">#C2C6D6<br>#2D3243</div>
         <div class="color-swatch-usage">Secondary text, labels, placeholders, muted content</div>
       </div>
     </div>
   </div>
 
   <h2 id="semantic">Semantic Colors</h2>
+  <p>Text and fill are different tokens. Use <code>k-error</code> for what people <strong>read</strong> and <code>k-error-container</code> for what you <strong>paint</strong>: tints, dots, bars. In dark both hold the same value; in light the text needs a deep red and the tint a vivid one.</p>
   <div class="grid-3">
     <div class="color-swatch">
       <div class="color-swatch-box" style="background: var(--k-secondary)"></div>
       <div class="color-swatch-info">
         <div class="color-swatch-name">k-secondary</div>
-        <div class="color-swatch-value">#4ADE80</div>
-        <div class="color-swatch-usage">Success states, resolved status, positive indicators</div>
+        <div class="color-swatch-value">#4ADE80<br>#026B34</div>
+        <div class="color-swatch-usage">Success text and icons</div>
       </div>
     </div>
     <div class="color-swatch">
       <div class="color-swatch-box" style="background: var(--k-error)"></div>
       <div class="color-swatch-info">
         <div class="color-swatch-name">k-error</div>
-        <div class="color-swatch-value">#F87171</div>
-        <div class="color-swatch-usage">Error states, destructive actions, critical alerts</div>
+        <div class="color-swatch-value">#F87171<br>#B3041C</div>
+        <div class="color-swatch-usage">Error text and icons</div>
       </div>
     </div>
     <div class="color-swatch">
       <div class="color-swatch-box" style="background: var(--k-warning)"></div>
       <div class="color-swatch-info">
         <div class="color-swatch-name">k-warning</div>
-        <div class="color-swatch-value">#FBBF24</div>
-        <div class="color-swatch-usage">Warning states, pending status, attention indicators</div>
+        <div class="color-swatch-value">#FBBF24<br>#845304</div>
+        <div class="color-swatch-usage">Warning text and icons</div>
       </div>
     </div>
+    <div class="color-swatch">
+      <div class="color-swatch-box" style="background: var(--k-secondary-container)"></div>
+      <div class="color-swatch-info">
+        <div class="color-swatch-name">k-secondary-container</div>
+        <div class="color-swatch-value">#4ADE80<br>#00A352</div>
+        <div class="color-swatch-usage">Success tints, dots, bars</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="color-swatch-box" style="background: var(--k-error-container)"></div>
+      <div class="color-swatch-info">
+        <div class="color-swatch-name">k-error-container</div>
+        <div class="color-swatch-value">#F87171<br>#EA4E4D</div>
+        <div class="color-swatch-usage">Error tints, dots, bars</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="color-swatch-box" style="background: var(--k-warning-container)"></div>
+      <div class="color-swatch-info">
+        <div class="color-swatch-name">k-warning-container</div>
+        <div class="color-swatch-value">#FBBF24<br>#C57E07</div>
+        <div class="color-swatch-usage">Warning tints, dots, bars</div>
+      </div>
+    </div>
+  </div>
+  <div class="preview-card">
+    <div class="preview-card-header">Text on its own fill</div>
+    <div class="preview-card-body">
+      <span class="badge badge-success">Resolved</span>
+      <span class="badge badge-warning">Pending</span>
+      <span class="badge badge-destructive">Failed</span>
+    </div>
+    <div class="preview-card-footer"><code>bg-k-error-container/20 text-k-error</code></div>
   </div>
 
   <h2 id="accents">Accent Colors</h2>
@@ -123,7 +165,7 @@
       <div class="color-swatch-box" style="background: var(--k-accent-violet)"></div>
       <div class="color-swatch-info">
         <div class="color-swatch-name">k-accent-violet</div>
-        <div class="color-swatch-value">#A78BFA</div>
+        <div class="color-swatch-value">#A78BFA<br>#722EDC</div>
         <div class="color-swatch-usage">AI/intelligence accent — "AI" badges, feature tags, chart-2</div>
       </div>
     </div>
@@ -131,15 +173,31 @@
       <div class="color-swatch-box" style="background: var(--k-accent-teal)"></div>
       <div class="color-swatch-info">
         <div class="color-swatch-name">k-accent-teal</div>
-        <div class="color-swatch-value">#22D3EE</div>
+        <div class="color-swatch-value">#22D3EE<br>#056678</div>
         <div class="color-swatch-usage">Data/metrics accent — KPI highlights, sparklines, chart-3</div>
       </div>
     </div>
     <div class="color-swatch">
-      <div class="color-swatch-box" style="background: rgba(77,142,255,0.08)"></div>
+      <div class="color-swatch-box" style="background: var(--k-accent-violet-container)"></div>
+      <div class="color-swatch-info">
+        <div class="color-swatch-name">k-accent-violet-container</div>
+        <div class="color-swatch-value">#A78BFA<br>#9C74FF</div>
+        <div class="color-swatch-usage">Violet tints and dots</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="color-swatch-box" style="background: var(--k-accent-teal-container)"></div>
+      <div class="color-swatch-info">
+        <div class="color-swatch-name">k-accent-teal-container</div>
+        <div class="color-swatch-value">#22D3EE<br>#029BB5</div>
+        <div class="color-swatch-usage">Teal tints and dots</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="color-swatch-box" style="background: var(--k-primary-tint)"></div>
       <div class="color-swatch-info">
         <div class="color-swatch-name">k-primary-tint</div>
-        <div class="color-swatch-value">rgba(77,142,255,0.08)</div>
+        <div class="color-swatch-value">rgba(77,142,255,0.08)<br>rgba(23,99,225,0.08)</div>
         <div class="color-swatch-usage">Info-tinted backgrounds — callouts, blockquotes, selected rows</div>
       </div>
     </div>
@@ -147,11 +205,40 @@
   <div class="preview-card">
     <div class="preview-card-header">Accent badges (tint ladder /20)</div>
     <div class="preview-card-body">
-      <span class="badge" style="background: rgba(167,139,250,0.2); color: var(--k-accent-violet)">AI-generated</span>
-      <span class="badge" style="background: rgba(34,211,238,0.2); color: var(--k-accent-teal)">+12.4% MRR</span>
+      <span class="badge" style="background: color-mix(in srgb, var(--k-accent-violet-container) 20%, transparent); color: var(--k-accent-violet)">AI-generated</span>
+      <span class="badge" style="background: color-mix(in srgb, var(--k-accent-teal-container) 20%, transparent); color: var(--k-accent-teal)">+12.4% MRR</span>
       <span class="badge badge-primary">Primary stays blue</span>
     </div>
-    <div class="preview-card-footer"><code>bg-k-accent-violet/20 text-k-accent-violet · bg-k-accent-teal/20 text-k-accent-teal</code></div>
+    <div class="preview-card-footer"><code>bg-k-accent-violet-container/20 text-k-accent-violet · bg-k-accent-teal-container/20 text-k-accent-teal</code></div>
+  </div>
+
+  <h2 id="controls">Controls</h2>
+  <p>An off control has to be visible on its own. In light the outline and the track are opaque and keep 3:1 against white.</p>
+  <div class="grid-3">
+    <div class="color-swatch">
+      <div class="color-swatch-box" style="background: var(--control-outline)"></div>
+      <div class="color-swatch-info">
+        <div class="color-swatch-name">control-outline</div>
+        <div class="color-swatch-value">rgba(194,198,214,0.30)<br>#7E8393</div>
+        <div class="color-swatch-usage">Checkbox and radio outline</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="color-swatch-box" style="background: var(--control-track)"></div>
+      <div class="color-swatch-info">
+        <div class="color-swatch-name">control-track</div>
+        <div class="color-swatch-value">#282A30<br>#7E8393</div>
+        <div class="color-swatch-usage">Switch track when off</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="color-swatch-box" style="background: var(--control-thumb)"></div>
+      <div class="color-swatch-info">
+        <div class="color-swatch-name">control-thumb</div>
+        <div class="color-swatch-value">#E2E2E5<br>#FFFFFF</div>
+        <div class="color-swatch-usage">Switch and slider thumb</div>
+      </div>
+    </div>
   </div>
 
   <h2 id="charts">Data Visualization</h2>
@@ -161,37 +248,37 @@
     <div class="preview-card-body column gap-4">
       <div class="flex gap-2 flex-wrap">
         <div style="width: 44px"><div class="rounded-sm bg-primary" style="height: 44px"></div><div class="text-code-sm text-muted mt-1 text-center">1</div></div>
-        <div style="width: 44px"><div class="rounded-sm" style="height: 44px; background: var(--k-accent-violet)"></div><div class="text-code-sm text-muted mt-1 text-center">2</div></div>
-        <div style="width: 44px"><div class="rounded-sm" style="height: 44px; background: var(--k-accent-teal)"></div><div class="text-code-sm text-muted mt-1 text-center">3</div></div>
-        <div style="width: 44px"><div class="rounded-sm" style="height: 44px; background: #F472B6"></div><div class="text-code-sm text-muted mt-1 text-center">4</div></div>
-        <div style="width: 44px"><div class="rounded-sm" style="height: 44px; background: var(--k-warning)"></div><div class="text-code-sm text-muted mt-1 text-center">5</div></div>
-        <div style="width: 44px"><div class="rounded-sm" style="height: 44px; background: var(--k-secondary)"></div><div class="text-code-sm text-muted mt-1 text-center">6</div></div>
-        <div style="width: 44px"><div class="rounded-sm" style="height: 44px; background: #FB923C"></div><div class="text-code-sm text-muted mt-1 text-center">7</div></div>
-        <div style="width: 44px"><div class="rounded-sm" style="height: 44px; background: #94A3B8"></div><div class="text-code-sm text-muted mt-1 text-center">8</div></div>
+        <div style="width: 44px"><div class="rounded-sm" style="height: 44px; background: hsl(var(--chart-2))"></div><div class="text-code-sm text-muted mt-1 text-center">2</div></div>
+        <div style="width: 44px"><div class="rounded-sm" style="height: 44px; background: hsl(var(--chart-3))"></div><div class="text-code-sm text-muted mt-1 text-center">3</div></div>
+        <div style="width: 44px"><div class="rounded-sm" style="height: 44px; background: hsl(var(--chart-4))"></div><div class="text-code-sm text-muted mt-1 text-center">4</div></div>
+        <div style="width: 44px"><div class="rounded-sm" style="height: 44px; background: hsl(var(--chart-5))"></div><div class="text-code-sm text-muted mt-1 text-center">5</div></div>
+        <div style="width: 44px"><div class="rounded-sm" style="height: 44px; background: hsl(var(--chart-6))"></div><div class="text-code-sm text-muted mt-1 text-center">6</div></div>
+        <div style="width: 44px"><div class="rounded-sm" style="height: 44px; background: hsl(var(--chart-7))"></div><div class="text-code-sm text-muted mt-1 text-center">7</div></div>
+        <div style="width: 44px"><div class="rounded-sm" style="height: 44px; background: hsl(var(--chart-8))"></div><div class="text-code-sm text-muted mt-1 text-center">8</div></div>
       </div>
       <div class="w-full flex gap-2 rounded-md bg-lowest" style="max-width: 420px; align-items: flex-end; height: 96px; padding: 8px 12px; border: 1px solid var(--ghost-border-10)">
         <div class="flex-1 bg-primary" style="height: 70%; border-radius: 3px 3px 0 0"></div>
-        <div class="flex-1" style="height: 45%; border-radius: 3px 3px 0 0; background: var(--k-accent-violet)"></div>
-        <div class="flex-1" style="height: 85%; border-radius: 3px 3px 0 0; background: var(--k-accent-teal)"></div>
-        <div class="flex-1" style="height: 30%; border-radius: 3px 3px 0 0; background: #F472B6"></div>
-        <div class="flex-1" style="height: 55%; border-radius: 3px 3px 0 0; background: var(--k-warning)"></div>
+        <div class="flex-1" style="height: 45%; border-radius: 3px 3px 0 0; background: hsl(var(--chart-2))"></div>
+        <div class="flex-1" style="height: 85%; border-radius: 3px 3px 0 0; background: hsl(var(--chart-3))"></div>
+        <div class="flex-1" style="height: 30%; border-radius: 3px 3px 0 0; background: hsl(var(--chart-4))"></div>
+        <div class="flex-1" style="height: 55%; border-radius: 3px 3px 0 0; background: hsl(var(--chart-5))"></div>
       </div>
     </div>
     <div class="preview-card-footer"><code>fill: hsl(var(--chart-1)) … hsl(var(--chart-8)) · grid: ghost-border-10 · tooltip: surface-container-high</code></div>
   </div>
   <table class="token-table">
     <thead>
-      <tr><th>Token</th><th>Hex</th><th>Note</th></tr>
+      <tr><th>Token</th><th>Dark</th><th>Light</th><th>Note</th></tr>
     </thead>
     <tbody>
-      <tr><td><code>chart-1</code></td><td>#4D8EFF</td><td>Brand blue — first series is always the signature</td></tr>
-      <tr><td><code>chart-2</code></td><td>#A78BFA</td><td>Violet (= k-accent-violet)</td></tr>
-      <tr><td><code>chart-3</code></td><td>#22D3EE</td><td>Cyan (= k-accent-teal)</td></tr>
-      <tr><td><code>chart-4</code></td><td>#F472B6</td><td>Pink</td></tr>
-      <tr><td><code>chart-5</code></td><td>#FBBF24</td><td>Amber (= k-warning hex)</td></tr>
-      <tr><td><code>chart-6</code></td><td>#4ADE80</td><td>Green (= k-secondary hex)</td></tr>
-      <tr><td><code>chart-7</code></td><td>#FB923C</td><td>Orange — 7+ series only</td></tr>
-      <tr><td><code>chart-8</code></td><td>#94A3B8</td><td>Slate — "other/remainder"</td></tr>
+      <tr><td><code>chart-1</code></td><td>#4D8EFF</td><td>#1763E1</td><td>Brand blue: the first series is always the signature</td></tr>
+      <tr><td><code>chart-2</code></td><td>#A78BFA</td><td>#6107C6</td><td>Violet</td></tr>
+      <tr><td><code>chart-3</code></td><td>#22D3EE</td><td>#0B97AA</td><td>Cyan</td></tr>
+      <tr><td><code>chart-4</code></td><td>#F472B6</td><td>#B5146F</td><td>Pink</td></tr>
+      <tr><td><code>chart-5</code></td><td>#FBBF24</td><td>#9D6304</td><td>Amber</td></tr>
+      <tr><td><code>chart-6</code></td><td>#4ADE80</td><td>#07A450</td><td>Green</td></tr>
+      <tr><td><code>chart-7</code></td><td>#FB923C</td><td>#B44901</td><td>Orange: 7+ series only</td></tr>
+      <tr><td><code>chart-8</code></td><td>#94A3B8</td><td>#7589A3</td><td>Slate: &quot;other/remainder&quot; series</td></tr>
     </tbody>
   </table>
 
@@ -205,34 +292,34 @@
     <div class="preview-card-footer"><code>--gradient-primary: linear-gradient(135deg, var(--k-primary) 0%, var(--k-primary-container) 100%);</code></div>
   </div>
   <div class="callout callout-warning">
-    <div class="callout-title">&#9888;&#65039; Text on the gradient must be dark</div>
-    <p>Use <code>text-surface-container-lowest</code> (#0C0E14): 11.1:1 on the light end, 6.0:1 on the dark end — AA on both. Light text (<code>on-surface</code>) fails at 1.36:1 on the light end. This is a law, not a preference.</p>
+    <div class="callout-title">&#9888;&#65039; Text on the gradient is always on-primary</div>
+    <p>In dark it is near-black: 11.3:1 at the start of the gradient, 6.1:1 at the end. In light it is white: 8.2:1 and 5.4:1. Body text (<code>on-surface</code>) fails in both themes, as low as 1.3:1. This is a law, not a preference.</p>
   </div>
 
   <h2 id="borders">Ghost Borders</h2>
   <p>Subtle borders that separate without adding visual weight:</p>
   <div class="grid-3">
     <div class="color-swatch">
-      <div class="color-swatch-box" style="background: rgba(194,198,214,0.10)"></div>
+      <div class="color-swatch-box" style="background: var(--ghost-border-10)"></div>
       <div class="color-swatch-info">
         <div class="color-swatch-name">ghost-border-10</div>
-        <div class="color-swatch-value">rgba(194,198,214,0.10)</div>
+        <div class="color-swatch-value">rgba(194,198,214,0.10)<br>rgba(23,26,36,0.10)</div>
         <div class="color-swatch-usage">Chart grids, sub-hairlines</div>
       </div>
     </div>
     <div class="color-swatch">
-      <div class="color-swatch-box" style="background: rgba(194,198,214,0.15)"></div>
+      <div class="color-swatch-box" style="background: var(--ghost-border)"></div>
       <div class="color-swatch-info">
         <div class="color-swatch-name">ghost-border</div>
-        <div class="color-swatch-value">rgba(194,198,214,0.15)</div>
+        <div class="color-swatch-value">rgba(194,198,214,0.15)<br>rgba(23,26,36,0.15)</div>
         <div class="color-swatch-usage">Default divider and border color</div>
       </div>
     </div>
     <div class="color-swatch">
-      <div class="color-swatch-box" style="background: rgba(194,198,214,0.20)"></div>
+      <div class="color-swatch-box" style="background: var(--ghost-border-20)"></div>
       <div class="color-swatch-info">
         <div class="color-swatch-name">ghost-border-20</div>
-        <div class="color-swatch-value">rgba(194,198,214,0.20)</div>
+        <div class="color-swatch-value">rgba(194,198,214,0.20)<br>rgba(23,26,36,0.20)</div>
         <div class="color-swatch-usage">Emphasized borders, input borders</div>
       </div>
     </div>

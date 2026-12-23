@@ -26,12 +26,12 @@ A fixed `w-5 h-5` flex container centers the dot. The dot is a `rounded-full` el
 
 | Status | Color | Class | Pulse-eligible |
 |--------|-------|-------|----------------|
-| active | Green | `bg-k-secondary` | Yes |
-| success | Green | `bg-k-secondary` | Yes |
+| active | Green | `bg-k-secondary-container` | Yes |
+| success | Green | `bg-k-secondary-container` | Yes |
 | running | Blue | `bg-k-primary-container` | Yes |
-| warning | Yellow | `bg-k-warning` | No |
-| failed | Red | `bg-k-error` | No |
-| error | Red | `bg-k-error` | No |
+| warning | Yellow | `bg-k-warning-container` | No |
+| failed | Red | `bg-k-error-container` | No |
+| error | Red | `bg-k-error-container` | No |
 | inactive | Gray | `bg-on-surface-variant/50` | No |
 | offline | Gray | `bg-on-surface-variant/50` | No |
 | pending | Gray | `bg-on-surface-variant/40` | No |
@@ -53,14 +53,14 @@ The ring only renders when `pulse` is true **and** the status is `active`, `succ
 
 ```tsx
 const statusColors: Record<string, string> = {
-  active: 'bg-k-secondary',
-  success: 'bg-k-secondary',
+  active: 'bg-k-secondary-container',
+  success: 'bg-k-secondary-container',
   inactive: 'bg-on-surface-variant/50',
   offline: 'bg-on-surface-variant/50',
-  failed: 'bg-k-error',
-  error: 'bg-k-error',
+  failed: 'bg-k-error-container',
+  error: 'bg-k-error-container',
   running: 'bg-k-primary-container',
-  warning: 'bg-k-warning',
+  warning: 'bg-k-warning-container',
   pending: 'bg-on-surface-variant/40',
 }
 

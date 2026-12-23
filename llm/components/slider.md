@@ -4,7 +4,7 @@
 
 ## Overview
 
-Slider control built on the Radix UI `Slider` primitive for picking a numeric value — or a range — from a bounded interval by dragging a thumb along a track. The track reuses the Progress track geometry exactly (`h-2 rounded-full bg-surface-container-high`) and the thumb mirrors the Switch thumb (`h-4 w-4 rounded-full bg-on-surface`), so the three controls read as one family. Values are always arrays: one entry renders one thumb, two entries render a range with two thumbs.
+Slider control built on the Radix UI `Slider` primitive for picking a numeric value — or a range — from a bounded interval by dragging a thumb along a track. The track reuses the Progress track geometry exactly (`h-2 rounded-full bg-surface-container-high`) and the thumb mirrors the Switch thumb (`h-4 w-4 rounded-full bg-control-thumb`), so the three controls read as one family. Values are always arrays: one entry renders one thumb, two entries render a range with two thumbs.
 
 ## Import
 
@@ -48,13 +48,13 @@ Forwards all Radix `Slider.Root` props. The component does not add its own varia
 | Root | `relative flex w-full touch-none select-none items-center data-[disabled]:opacity-50` | Full-width flex rail; touch/select suppressed for clean dragging; disabled dims the whole control |
 | Track | `relative h-2 w-full grow overflow-hidden rounded-full bg-surface-container-high` | **Exact parity with the Progress track** — same height, radius, and fill |
 | Range | `absolute h-full bg-k-primary-container` | Blue filled segment (thumb→min for single, thumb→thumb for range) |
-| Thumb | `block h-4 w-4 rounded-full bg-on-surface shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-k-primary-container/50 disabled:pointer-events-none` | 16px light circle — mirrors the Switch thumb; 2px blue ring on keyboard focus |
+| Thumb | `block h-4 w-4 rounded-full bg-control-thumb shadow-thumb transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-k-primary-container/50 disabled:pointer-events-none` | 16px light circle — mirrors the Switch thumb; 2px blue ring on keyboard focus |
 
 > `rounded-full` here falls under the same exemption as Progress and Switch: tracks, ranges, and thumbs are inherently circular/pill elements (Key Constraint 1). Do not "fix" them to `rounded-sm`.
 
 ## States
 
-- **Default**: light thumb (`bg-on-surface`) on the dark track; filled range in `bg-k-primary-container`.
+- **Default**: light thumb (`bg-control-thumb`) on the `surface-container-high` track, in both themes. `shadow-thumb` outlines it in light, where thumb and card are both white; filled range in `bg-k-primary-container`.
 - **Focus-visible**: `focus-visible:ring-2 focus-visible:ring-k-primary-container/50` on the **thumb** — 2px blue ring; arrow keys move by `step`.
 - **Dragging**: no separate style — the thumb simply follows the pointer (`transition-colors` only transitions color, never position, so dragging stays 1:1).
 - **Disabled**: root `data-[disabled]:opacity-50`, thumb `disabled:pointer-events-none`.
@@ -122,7 +122,7 @@ const Slider = React.forwardRef<
     {(props.value ?? props.defaultValue ?? [0]).map((_, i) => (
       <SliderPrimitive.Thumb
         key={i}
-        className="block h-4 w-4 rounded-full bg-on-surface shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-k-primary-container/50 disabled:pointer-events-none"
+        className="block h-4 w-4 rounded-full bg-control-thumb shadow-thumb transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-k-primary-container/50 disabled:pointer-events-none"
       />
     ))}
   </SliderPrimitive.Root>
@@ -155,7 +155,7 @@ absolute h-full bg-k-primary-container
 Thumb (light circle, mirrors the Switch thumb):
 
 ```
-block h-4 w-4 rounded-full bg-on-surface shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-k-primary-container/50 disabled:pointer-events-none
+block h-4 w-4 rounded-full bg-control-thumb shadow-thumb transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-k-primary-container/50 disabled:pointer-events-none
 ```
 
 ## Usage Guidelines
@@ -174,10 +174,10 @@ block h-4 w-4 rounded-full bg-on-surface shadow-xs transition-colors focus-visib
 - Do NOT use a Slider for **2–5 discrete options** — use a RadioGroup (or Tabs/ToggleGroup for views).
 - Do NOT restyle the track or thumb to `rounded-sm` — they are inherently circular/pill (same exemption as Progress and Switch).
 - Do NOT change the geometry — track `h-2` and thumb `h-4 w-4` are fixed for family parity.
-- Do NOT color the thumb blue — the thumb is light (`bg-on-surface`); blue is the range fill.
+- Do NOT color the thumb blue — the thumb is light (`bg-control-thumb`); blue is the range fill.
 
 ## Related
 
 - `progress.md` — the Slider track is the Progress track (`h-2 rounded-full bg-surface-container-high`)
-- `switch.md` — the Slider thumb mirrors the Switch thumb (`h-4 w-4 rounded-full bg-on-surface`)
+- `switch.md` — the Slider thumb mirrors the Switch thumb (`h-4 w-4 rounded-full bg-control-thumb`)
 - `input.md` — use Input `type="number"` when users need exact values

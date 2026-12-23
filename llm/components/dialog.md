@@ -115,10 +115,10 @@ The base content width is `w-full max-w-[calc(100%-2rem)] sm:max-w-lg` (≈512px
 Overlay (cortex-coder-front, primary source):
 
 ```
-data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-[200] bg-black/60 backdrop-blur-sm
+data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-[200] bg-scrim backdrop-blur-sm
 ```
 
-> The overlay convention `bg-black/60 backdrop-blur-sm` is named by the token `--scrim: rgba(0, 0, 0, 0.60)` — values unchanged.
+> `bg-scrim` reads `--scrim`: black at 60% in dark, the text ink at 45% in light. Never `bg-black/60`.
 
 Content (cortex-coder-front, primary source):
 
@@ -147,7 +147,7 @@ Header / Footer / Title / Description (cortex-coder-front):
 
 | Element | Token / class |
 |---|---|
-| Overlay | `bg-black/60` (= `--scrim: rgba(0, 0, 0, 0.60)`), `backdrop-blur-sm`, `z-[200]` |
+| Overlay | `bg-scrim`, `backdrop-blur-sm`, `z-[200]` |
 | Content surface | `bg-surface-container-low` |
 | Content border | `border border-on-surface-variant/15` |
 | Content radius | `rounded-md` (6px) |

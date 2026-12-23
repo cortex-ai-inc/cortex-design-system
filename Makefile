@@ -8,4 +8,5 @@ tokens:
 
 check:
 	node scripts/build-tokens.mjs --check
+	node scripts/check-contrast.mjs
 	node scripts/check-docs.mjs

@@ -26,7 +26,7 @@ Desktop-first layout system consisting of a collapsible sidebar (260px expanded,
 <div className="flex h-screen overflow-hidden">
   {/* Sidebar */}
   <aside className="hidden lg:flex flex-col fixed lg:static inset-y-0 left-0 z-10
-    w-72 transition-all duration-200 bg-surface-dim border-r border-[rgba(194,198,214,0.15)]">
+    w-72 transition-all duration-200 bg-surface-dim border-r ghost-border">
     {/* Logo, nav, bottom actions */}
   </aside>
 
@@ -34,7 +34,7 @@ Desktop-first layout system consisting of a collapsible sidebar (260px expanded,
   <div className="flex flex-col flex-1 min-w-0">
     {/* Topbar */}
     <header className="h-12 flex items-center px-4 border-b
-      border-[rgba(194,198,214,0.15)] bg-surface-dim z-20">
+      ghost-border bg-surface-dim z-20">
       {/* Breadcrumbs, search, notifications, avatar */}
     </header>
 

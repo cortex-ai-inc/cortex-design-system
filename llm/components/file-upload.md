@@ -66,7 +66,7 @@ The dashed `border-2` is the one sanctioned exception to the "no heavy borders" 
 | Dragover | `data-[dragover]:border-k-primary-container data-[dragover]:bg-k-primary-container/5` | Set `data-dragover` on `dragenter`, clear on `dragleave`/`drop`; solid blue border + 5% blue tint |
 | Uploading (row) | `Progress` at `h-1.5` inside `ItemContent`, percent in `text-code-sm text-on-surface-variant` right-aligned next to the title | Progress indicator is `bg-k-primary-container` per `progress.md` |
 | Success (row) | `Check` icon `w-4 h-4 text-k-secondary` (or `StatusDot status="success"`); `ItemDescription` shows size · "Uploaded" | Green = success, per semantic color rules |
-| Error (row) | Item border `border-k-error/40`, `ItemTitle` gets `text-k-error`, failure reason in the description; `ItemActions` shows a RotateCw retry ghost button | Follows the semantic tint ladder (rest /20 → hover /30 → border /40) used by destructive Button |
+| Error (row) | Item border `border-k-error-container/40`, `ItemTitle` gets `text-k-error`, failure reason in the description; `ItemActions` shows a RotateCw retry ghost button | Follows the semantic tint ladder (rest /20 → hover /30 → border /40) used by destructive Button |
 | Rejected (pre-upload) | File never enters the list; an error Alert (`alert.md`, destructive variant) renders below the dropzone naming the file and the violated constraint | E.g. "report.docx — file type not accepted" |
 | Disabled | `opacity-50 pointer-events-none` on the dropzone + `disabled` on the hidden input | Standard disabled recipe |
 
@@ -127,7 +127,7 @@ Row composition (uploading state):
 Error row (failed upload):
 
 ```tsx
-<Item variant="outline" size="sm" className="border-k-error/40">
+<Item variant="outline" size="sm" className="border-k-error-container/40">
   <ItemMedia variant="icon">
     <File className="w-4 h-4" strokeWidth={1.5} />
   </ItemMedia>

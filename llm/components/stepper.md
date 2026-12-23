@@ -49,17 +49,17 @@ Base recipe (all states):
 | State | Indicator recipe | Glyph | Title |
 |---|---|---|---|
 | pending | `border ghost-border-20 bg-transparent text-on-surface-variant` | Step number | `text-on-surface-variant` |
-| current | `border-transparent bg-k-primary-container text-surface-container-lowest` | Step number (dark on blue) | `text-on-surface font-medium`; item gets `aria-current="step"` |
-| completed | `border-transparent bg-k-primary-container text-surface-container-lowest` | `Check` `h-3.5 w-3.5` `strokeWidth={2.5}` — dark glyph on blue fill, same recipe as Checkbox | `text-on-surface-variant` |
-| error | `border border-k-error/40 bg-k-error/20 text-k-error` | `X` (or the step number) | `text-k-error` |
+| current | `border-transparent bg-k-primary-container text-on-primary` | Step number (`on-primary` on blue) | `text-on-surface font-medium`; item gets `aria-current="step"` |
+| completed | `border-transparent bg-k-primary-container text-on-primary` | `Check` `h-3.5 w-3.5` `strokeWidth={2.5}` — `on-primary` glyph on blue fill, same recipe as Checkbox | `text-on-surface-variant` |
+| error | `border border-k-error-container/40 bg-k-error-container/20 text-k-error` | `X` (or the step number) | `text-k-error` |
 
-Active/completed always means **blue fill + dark glyph** (`bg-k-primary-container` + `text-surface-container-lowest`) — never light text on the blue fill. The error state uses the semantic tint ladder (`/20` fill, `/40` border).
+Active/completed always means **blue fill + `on-primary` glyph** (`bg-k-primary-container` + `text-on-primary`) — never `text-on-surface` on the blue fill. The error state uses the semantic tint ladder (`/20` fill, `/40` border).
 
 ## Separator (connector)
 
 | Orientation | Recipe | Completed segment |
 |---|---|---|
-| horizontal | `h-px flex-1 bg-[rgba(194,198,214,0.15)]` (ghost-border) | `bg-k-primary-container` |
+| horizontal | `h-px flex-1 bg-on-surface-variant/15` (ghost-border) | `bg-k-primary-container` |
 | vertical | `w-px min-h-6 ml-3` (aligned under the 24px indicator's center) | `bg-k-primary-container` |
 
 A segment is "completed" when the step **before** it is completed — filled segments trail behind the current step.
@@ -108,7 +108,7 @@ Derived state: `value < root.value` → completed, `value === root.value` → cu
 Steppers head **wizard pages**. Steps are dedicated pages or sections of one page — **never modals** (create/edit flows never live in dialogs; see `../patterns/forms.md`).
 
 - **Layout**: Stepper at the top of the page content, current step's form below it (standard form grid, `max-w-5xl` cap per `../patterns/forms.md`).
-- **Footer**: `Button variant="secondary"` "Back" on the left, primary gradient CTA (`gradient-primary` + dark text) "Continue" on the right. On the final step the CTA becomes the submit action ("Create workspace", not "Continue").
+- **Footer**: `Button variant="secondary"` "Back" on the left, primary gradient CTA (`gradient-primary` + `text-on-primary`) "Continue" on the right. On the final step the CTA becomes the submit action ("Create workspace", not "Continue").
 - **Validation**: validate the current step (Zod schema per step) before advancing; on failure keep the user on the step and mark it `error`.
 - **State**: keep entered values when navigating Back (single form store / react-hook-form context across steps) — never discard a step's data.
 - **Jump-back**: wire `StepperTrigger` + `onValueChange` so completed steps are revisitable; forward navigation only happens through the Continue CTA.
@@ -157,7 +157,7 @@ Steppers head **wizard pages**. Steps are dedicated pages or sections of one pag
 - Don't exceed 6 steps — split the flow or move optional settings out of the wizard.
 - Don't build modal wizards — steps are pages or page sections (`../patterns/forms.md`).
 - Don't skip per-step validation or let users jump forward past incomplete steps.
-- Don't put light text on the blue indicator fill — the glyph is always dark (`text-surface-container-lowest`).
+- Don't put `text-on-surface` on the blue indicator fill — the glyph is always `text-on-primary`.
 
 ## Related
 

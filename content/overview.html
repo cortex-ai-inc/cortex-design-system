@@ -3,7 +3,7 @@
     <div class="hero-copy">
       <span class="hero-eyebrow">Cortex AI &mdash; Design System</span>
       <h1>Build <span class="gradient-primary-text">dark-first</span> interfaces with confidence</h1>
-      <p>The tokens, components and patterns behind every Cortex product. Dark-only, compact, tonally layered &mdash; documented for humans and LLMs.</p>
+      <p>The tokens, components and patterns behind every Cortex product. Dark by default, with a light theme built from the same tokens &mdash; documented for humans and LLMs.</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="#installation" data-page-link="installation">Get started</a>
         <a class="btn btn-outline btn-lg" href="#button" data-page-link="button">Browse components</a>
@@ -21,7 +21,7 @@
         <div class="surface-layer bg-lowest"><span>container-lowest</span></div>
         <div class="surface-layer bg-low"><span>container-low</span></div>
         <div class="surface-layer bg-high"><span>container-high</span></div>
-        <div class="surface-layer" style="background: rgba(40,42,48,0.7)"><span>container-highest</span></div>
+        <div class="surface-layer" style="background: var(--surface-container-highest)"><span>container-highest</span></div>
         <div class="surface-layer accent"><span>gradient-primary</span></div>
       </div>
     </div>
@@ -39,19 +39,19 @@
     <div class="preview-card">
       <div class="preview-card-header">Dark by default</div>
       <div class="preview-card-body">
-        <p>A dark-first system designed for developer tools that are used for extended sessions. Reduces eye strain and emphasizes content.</p>
+        <p>Built for developer tools used in long sessions. The <a href="#theming" data-page-link="theming">light theme</a> uses the same tokens and the same classes.</p>
       </div>
     </div>
     <div class="preview-card">
       <div class="preview-card-header">Tonal layering</div>
       <div class="preview-card-body">
-        <p>Surface colors create depth without drop shadows. Each layer sits higher than the last — dim, lowest, low, high — forming a natural hierarchy.</p>
+        <p>Surface colors create depth without drop shadows. Each layer sits higher than the last — lowest, dim, low — forming a natural hierarchy.</p>
       </div>
     </div>
     <div class="preview-card">
       <div class="preview-card-header">Blue gradient accent</div>
       <div class="preview-card-body">
-        <p>The signature <strong>Cortex blue gradient</strong> — from <code>#ADC6FF</code> to <code>#4D8EFF</code> — is the primary visual identifier across all products.</p>
+        <p>The signature <strong>Cortex blue gradient</strong> — from <code>k-primary</code> to <code>k-primary-container</code> — is the primary visual identifier across all products.</p>
       </div>
     </div>
     <div class="preview-card">
@@ -94,7 +94,7 @@
       <tr><td>Icons</td><td>lucide-react</td></tr>
       <tr><td>Fonts</td><td>Inter (body) + JetBrains Mono (code)</td></tr>
       <tr><td>Forms</td><td>react-hook-form + @hookform/resolvers + Zod v4</td></tr>
-      <tr><td>Toast</td><td>sonner (dark theme)</td></tr>
+      <tr><td>Toast</td><td>sonner (follows the theme)</td></tr>
       <tr><td>Rich Text</td><td>TipTap (starter-kit, image, link, placeholder)</td></tr>
     </tbody>
   </table>

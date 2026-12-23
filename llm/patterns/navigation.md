@@ -9,7 +9,7 @@ Two-tier navigation: the **Sidebar** serves as the primary navigation with label
 ### Sidebar
 - **Width**: 260px expanded, 72px collapsed (icon-only with tooltips).
 - **Nav sections**: Grouped under uppercase labels using `text-label-sm` (11px uppercase, tracking-wide).
-- **Active state**: A 3px left border in `k-primary` (`#ADC6FF`) on the active nav item, combined with a subtle background tint.
+- **Active state**: A 3px left border in `k-primary` on the active nav item, combined with a subtle background tint.
 - **Hover state**: `hover:bg-surface-container-high/50` on nav items.
 - **Collapse trigger**: A chevron button at the bottom of the sidebar to toggle between expanded and collapsed states.
 - **Bottom actions**: Fixed at the bottom of the sidebar — Docs (external link), Help, and Logout (with `LogOut` icon).
@@ -22,7 +22,7 @@ Two-tier navigation: the **Sidebar** serves as the primary navigation with label
 
 ### Mobile
 - **Hamburger menu**: A `Menu` icon in the topbar toggles the sidebar as an overlay.
-- **Overlay backdrop**: `bg-black/50` behind the sidebar when shown as overlay.
+- **Overlay backdrop**: `bg-scrim` behind the sidebar when shown as overlay.
 - **Close**: Clicking the backdrop or a close button dismisses the sidebar.
 
 ## Breadcrumb Segment Mapping
@@ -42,10 +42,10 @@ Two-tier navigation: the **Sidebar** serves as the primary navigation with label
 ## Sidebar Structure
 
 ```tsx
-<aside className="flex flex-col h-full bg-surface-dim border-r border-[rgba(194,198,214,0.15)]
+<aside className="flex flex-col h-full bg-surface-dim border-r ghost-border
   w-72 transition-all duration-200">
   {/* Logo area */}
-  <div className="flex items-center h-12 px-4 border-b border-[rgba(194,198,214,0.15)]">
+  <div className="flex items-center h-12 px-4 border-b ghost-border">
     <span className="text-title-sm text-on-surface">Cortex Support</span>
   </div>
 
@@ -68,7 +68,7 @@ Two-tier navigation: the **Sidebar** serves as the primary navigation with label
   </nav>
 
   {/* Bottom actions */}
-  <div className="p-3 border-t border-[rgba(194,198,214,0.15)] space-y-1">
+  <div className="p-3 border-t ghost-border space-y-1">
     <NavItem icon={ExternalLink} label="Docs" href="https://docs.example.com" external />
     <NavItem icon={HelpCircle} label="Help" to="/help" />
     <NavItem icon={LogOut} label="Logout" onClick={handleLogout} />
@@ -80,7 +80,7 @@ Two-tier navigation: the **Sidebar** serves as the primary navigation with label
 
 ```tsx
 <header className="h-12 flex items-center justify-between px-4
-  border-b border-[rgba(194,198,214,0.15)] bg-surface-dim z-20">
+  border-b ghost-border bg-surface-dim z-20">
 
   {/* Left: Hamburger + Breadcrumbs */}
   <div className="flex items-center gap-3">

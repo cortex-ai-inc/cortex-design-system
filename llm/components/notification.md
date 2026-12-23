@@ -56,7 +56,7 @@ Unread badge (`rounded-full` is intentional here — it is a count chip):
 
 ```
 absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-k-error
-  text-[11px] font-bold text-surface-container-lowest flex items-center justify-center
+  text-[11px] font-bold text-on-primary flex items-center justify-center
 ```
 
 Counts above 9 render as `9+`. `aria-label` reflects the count (`"N unread notifications"` or `"Notifications"`).
@@ -136,7 +136,7 @@ Trigger button and unread badge:
   {unreadCount > 0 ? (
     <>
       <BellDot className="w-4 h-4" strokeWidth={1.5} />
-      <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-k-error text-[11px] font-bold text-surface-container-lowest flex items-center justify-center">
+      <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-k-error text-[11px] font-bold text-on-primary flex items-center justify-center">
         {unreadCount > 9 ? '9+' : unreadCount}
       </span>
     </>

@@ -45,7 +45,7 @@ Branding, nav groups, and visibility filtering are internal:
 | Aside (expanded) | w-[260px] | bg-surface-container-lowest | lg:z-10 |
 | Aside (collapsed, `lg+`) | lg:w-[72px] | bg-surface-container-lowest | lg:z-10 |
 | Aside (mobile, off-canvas) | w-[260px] | bg-surface-container-lowest | z-[120] |
-| Mobile backdrop | fixed inset-0 | bg-black/60 backdrop-blur-sm | z-[110] |
+| Mobile backdrop | fixed inset-0 | bg-scrim backdrop-blur-sm | z-[110] |
 
 Notes:
 
@@ -94,7 +94,7 @@ The sidebar is a flat layout, not a composed set of slots:
 ```
 
 - Logo tile: `w-8 h-8 rounded-md gradient-primary` with the brand icon
-  `text-surface-container-lowest` (dark icon on the blue gradient).
+  `text-on-primary` (icon on the blue gradient).
 - Brand label: `text-[13px] font-semibold text-on-surface tracking-wide`.
 - Collapse toggle (desktop only, `hidden lg:flex`): `PanelLeftClose` when expanded,
   `PanelLeftOpen` when collapsed.
@@ -156,7 +156,7 @@ Mobile backdrop (verbatim):
 
 ```tsx
 <div
-  className="fixed inset-0 z-[110] bg-black/60 backdrop-blur-sm lg:hidden animate-fade-in"
+  className="fixed inset-0 z-[110] bg-scrim backdrop-blur-sm lg:hidden animate-fade-in"
   onClick={onClose}
   aria-hidden="true"
 />

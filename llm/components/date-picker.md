@@ -58,7 +58,7 @@ Canonical `react-day-picker` classNames — day cells are **squares (`rounded-sm
 | Nav buttons | Button `ghost` restyled `h-7 w-7` with `ChevronLeft` / `ChevronRight` (`h-4 w-4`, `strokeWidth={1.5}`) | Previous/next month |
 | Head cell | `w-9 text-label-sm text-on-surface-variant font-normal` | Weekday initials (uppercase 11px label style) |
 | Day (base) | `h-9 w-9 rounded-sm text-body-sm hover:bg-surface-container-high focus-visible:ring-2 focus-visible:ring-k-primary-container/50` | 36px square cell; hover fill; 2px ring on keyboard focus |
-| Selected / range ends | `bg-k-primary-container text-surface-container-lowest` | Blue fill + **dark** glyph (selected = dark-on-blue, per canon) |
+| Selected / range ends | `bg-k-primary-container text-on-primary` | Blue fill + `on-primary` glyph |
 | Range middle | `bg-k-primary-container/20 text-on-surface rounded-none` | 20% blue tint band; radius removed so the band reads continuous |
 | Today | `border ghost-border-20 text-k-primary` | Outlined, light-blue number — never a filled circle |
 | Outside days | `text-on-surface-variant/40` | Leading/trailing days of adjacent months |
@@ -94,7 +94,7 @@ Selecting a preset sets the range immediately (and typically closes the popover)
 - **Focus (trigger)**: `focus:ring-2 focus:ring-k-primary-container/50`.
 - **Disabled (trigger)**: `disabled:opacity-50 disabled:cursor-not-allowed`.
 - **Disabled dates**: `text-on-surface-variant/30 opacity-50`, not clickable (`disabled` matcher).
-- **Range in progress**: after picking `from`, hovered/candidate days show the `bg-k-primary-container/20` band until `to` is picked; both ends render `bg-k-primary-container text-surface-container-lowest`.
+- **Range in progress**: after picking `from`, hovered/candidate days show the `bg-k-primary-container/20` band until `to` is picked; both ends render `bg-k-primary-container text-on-primary`.
 
 ## Reference implementation
 
@@ -155,7 +155,7 @@ Calendar day-cell classNames (core excerpt for `calendar.tsx`):
 
 ```
 day: "h-9 w-9 rounded-sm text-body-sm hover:bg-surface-container-high focus-visible:ring-2 focus-visible:ring-k-primary-container/50"
-day_selected: "bg-k-primary-container text-surface-container-lowest"
+day_selected: "bg-k-primary-container text-on-primary"
 day_range_middle: "bg-k-primary-container/20 text-on-surface rounded-none"
 day_today: "border ghost-border-20 text-k-primary"
 day_outside: "text-on-surface-variant/40"
@@ -181,7 +181,7 @@ caption_label: "text-body-sm font-medium text-on-surface"
 - Do NOT render a DatePicker **inside a modal** — create/edit forms live on dedicated pages (Key Constraint 6), and stacking a popover on a dialog fights the z-index scale.
 - Do NOT make day cells circular — `rounded-sm` squares only; `rounded-full` is reserved for inherently circular elements.
 - Do NOT mark today with a blue fill — today is outlined (`border ghost-border-20 text-k-primary`); the blue fill means *selected*.
-- Do NOT put light text on the selected cell — selected is `bg-k-primary-container` with **dark** `text-surface-container-lowest`.
+- Do NOT put `text-on-surface` on the selected cell — selected is `bg-k-primary-container text-on-primary`.
 
 ## Related
 

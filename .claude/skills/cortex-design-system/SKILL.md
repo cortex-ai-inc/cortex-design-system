@@ -11,8 +11,9 @@ description: >-
 ## Objective
 
 Ensure every piece of interface code this agent produces strictly follows the Cortex Design System
-defined in `DESIGN.md`. Cortex is **dark-only**, tonal (depth from surface colors, not shadows),
-with a **blue gradient** primary accent (`#ADC6FF → #4D8EFF`), compact 13px body text, and
+defined in `DESIGN.md`. Cortex is **dark by default with a light theme** (same classes,
+different token values), tonal (depth from surface colors, not shadows), with a **blue gradient**
+primary accent (`k-primary → k-primary-container`), compact 13px body text, and
 `rounded-sm`/`rounded-md` (never > 6px) geometry. Built on Tailwind CSS + shadcn/ui (New York) +
 `class-variance-authority` + `cn()` + `lucide-react`.
 
@@ -40,8 +41,10 @@ missing rather than guessing values.
 4. **Build new components from tokens** — compose novel UI from the documented surface/brand/
    semantic tokens and utilities so it stays visually consistent with the rest of the system.
 5. **Honor the load-bearing rules** (see the Do's & Don'ts and Key Constraints in `DESIGN.md`):
-   - Primary CTA = `gradient-primary` + **dark** text (`text-surface-container-lowest`) +
-     sentence-case `text-body-sm`, weight 500. Never light text on the gradient.
+   - Primary CTA = `gradient-primary` + `text-on-primary` + sentence-case `text-body-sm`, weight 500.
+     Never `text-on-surface` on the gradient.
+   - Both themes, one set of classes: no `dark:`/`light:` variants, `text-white`, `bg-black/…` or raw
+     hex. Semantic tints and dots use `-container` tokens; semantic text uses the base token.
    - Rectangular geometry: `rounded-sm` (buttons/inputs/badges), `rounded-md` (cards/dialogs/menus).
      `rounded-full` only for inherently circular elements.
    - All form-row controls are `h-9` (36px).
@@ -65,6 +68,6 @@ layouts, or styles. If the user explicitly says not to apply the design system, 
 
 - **User:** "Create a primary action button for this page."
 - **Agent:** Reads `DESIGN.md`, then emits the Button `default` variant — `gradient-primary`
-  background, `text-surface-container-lowest` (dark) sentence-case `text-body-sm` label, `h-9 px-4`,
+  background, `text-on-primary` sentence-case `text-body-sm` label, `h-9 px-4`,
   `rounded-sm`, `hover:brightness-110 active:brightness-95`, and the 2px brand-blue focus ring —
   composed with `cn()`.

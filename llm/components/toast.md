@@ -2,7 +2,7 @@
 
 ## Overview
 
-Toast notifications powered by the [`sonner`](https://sonner.emilkowal.ski/) library, wrapped as a project `Toaster` component. Provides non-blocking feedback for actions, errors, and system events. The wrapper applies the Cortex dark theme via CSS variable overrides and supplies a fixed set of lucide icons per toast type.
+Toast notifications powered by the [`sonner`](https://sonner.emilkowal.ski/) library, wrapped as a project `Toaster` component. Provides non-blocking feedback for actions, errors, and system events. The wrapper applies the active Cortex theme via CSS variable overrides and supplies a fixed set of lucide icons per toast type.
 
 The wrapper itself only configures the `<Sonner>` Toaster; toasts are still fired with the `toast` API imported directly from `sonner`.
 
@@ -43,13 +43,13 @@ Each toast type renders a `lucide-react` icon at `size-4` (`w-4 h-4`):
 
 ### CSS variable overrides
 
-The wrapper styles toasts by mapping Sonner's variables onto the app's shadcn CSS variables. In `cortex-coder-front` these resolve to the stock shadcn **slate** dark palette (HSL), not the Cortex branded hex tokens:
+The wrapper styles toasts by mapping Sonner's variables onto the app's shadcn CSS variables. Since v1.1 those variables equal the Cortex surfaces, so toasts follow both themes with no extra code:
 
-| Sonner var | Mapped to | Dark-theme value |
+| Sonner var | Mapped to | Cortex token |
 |------------|-----------|------------------|
-| `--normal-bg` | `var(--popover)` | `226.7 15.3% 11.6%` (= `surface-container-low`) |
-| `--normal-text` | `var(--popover-foreground)` | `210 40% 98%` (≈ `#F8FAFC`) |
-| `--normal-border` | `var(--border)` | `223.6 9.9% 21.8%` (`#32353D`, opaque `ghost-border`) |
+| `--normal-bg` | `var(--popover)` | `surface-container-low` |
+| `--normal-text` | `var(--popover-foreground)` | `on-surface` |
+| `--normal-border` | `var(--border)` | opaque `ghost-border` |
 | `--border-radius` | `var(--radius)` | `0.5rem` (8px) |
 
 ## Reference implementation
@@ -152,7 +152,7 @@ toast.promise(saveTicket(), {
 - Multiple toasts stack; position defaults to `bottom-right`.
 - Auto-dismiss after `duration` (default 4s); loading toasts persist until resolved/dismissed.
 - Click to dismiss unless `dismissible: false`.
-- Theme follows `next-themes` — in the dark theme the toast renders on the shadcn slate popover surface (`var(--popover)`) with a slate `var(--border)` and `0.5rem` (8px) radius from `var(--radius)`.
+- Theme follows `next-themes` — in both themes the toast renders on the popover surface (`var(--popover)`) with `var(--border)` and `0.5rem` (8px) radius from `var(--radius)`.
 
 ## Related
 

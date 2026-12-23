@@ -72,7 +72,7 @@ There are **no named size variants**. `DialogContent` ships with a single defaul
 
 | Element | CSS Classes |
 |---|---|
-| Overlay | `fixed inset-0 z-[200] bg-black/60 backdrop-blur-sm` — the `bg-black/60` scrim is named by the token `--scrim: rgba(0, 0, 0, 0.60)` |
+| Overlay | `fixed inset-0 z-[200] bg-scrim backdrop-blur-sm` — the scrim token, with its own value in each theme |
 | Content | `bg-surface-container-low fixed top-[50%] left-[50%] z-[200] grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-md border border-on-surface-variant/15 p-6 shadow-ambient sm:max-w-lg` |
 | Close button | `text-on-surface-variant hover:text-on-surface absolute top-4 right-4 rounded-xs opacity-70 hover:opacity-100 focus:ring-2 focus:ring-offset-2` (`XIcon`, `size-4`) |
 | Header | `flex flex-col gap-1.5 text-left` |
@@ -82,11 +82,11 @@ There are **no named size variants**. `DialogContent` ships with a single defaul
 
 ## States / Notes
 
-- **Surface**: dialog sits on `bg-surface-container-low` (#191B22), the panel surface — not `bg-background`.
+- **Surface**: dialog sits on `bg-surface-container-low`, the panel surface — not `bg-background`.
 - **Border**: thin `border-on-surface-variant/15` (ghost border), `rounded-md` (6px) corners.
 - **Depth**: uses `shadow-ambient` — one of the only places shadows are allowed. Dialogs/modals/sheets keep `shadow-ambient`; small floats (dropdowns, tooltips, selects) use `shadow-overlay`.
 - **Z-index**: overlay and content both render at `z-[200]` (the dialog/overlay layer).
-- **Backdrop**: `bg-black/60` with `backdrop-blur-sm` — the overlay color is named by the token `--scrim: rgba(0, 0, 0, 0.60)` (values unchanged).
+- **Backdrop**: `bg-scrim` with `backdrop-blur-sm` — the scrim token has its own value in each theme.
 - **Animation**: `fade-in` + `slide-in-from-bottom-2` on open, `fade-out` + `slide-out-to-bottom-2` on close, `duration-200` (= `--motion-base`, ease-out).
 - **Close behavior**: Escape closes; clicking the overlay closes; top-right X closes (unless `showCloseButton={false}`).
 - **Focus**: content is `outline-none`; focus is trapped inside while open and restored on close.
@@ -106,12 +106,12 @@ className={cn(
 
 ```tsx
 className={cn(
-  "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-[200] bg-black/60 backdrop-blur-sm",
+  "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-[200] bg-scrim backdrop-blur-sm",
   className
 )}
 ```
 
-> The `bg-black/60` overlay value is named by the token `--scrim: rgba(0, 0, 0, 0.60)`.
+> `bg-scrim` reads `--scrim`: black at 60% in dark, the text ink at 45% in light. Never `bg-black/60`.
 
 Auto-rendered close button (verbatim):
 
@@ -162,5 +162,5 @@ Auto-rendered close button (verbatim):
 ### Don't
 - Don't render create/edit forms in a Dialog — use a dedicated page with `?mode=edit`.
 - Don't stack dialogs — close one before opening another.
-- Don't make the dialog primary button use light text on the gradient; primary actions are `gradient-primary` with dark text (`text-surface-container-lowest`).
+- Don't make the dialog primary button use `text-on-surface` on the gradient; primary actions are `gradient-primary text-on-primary`.
 - Don't exceed `rounded-md` (6px) on the content surface.

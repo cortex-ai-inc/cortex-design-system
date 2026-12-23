@@ -45,7 +45,7 @@ function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
 | Border radius | `rounded-md` (6px) |
 | Background | `bg-accent` |
 
-> Note: the base uses `rounded-md` and the muted `bg-accent` token (resolves to the dark slate tint `#1E293B` in dark mode — a low-emphasis surface, distinct from `surface-container-high` #282A30). Override radius or background via `className` when needed (e.g. `rounded-full` for avatars).
+> Note: the base uses `rounded-md` and the muted `bg-accent` token (= `surface-container-high` in both themes since v1.1). Override radius or background via `className` when needed (e.g. `rounded-full` for avatars).
 
 ## Usage patterns
 

@@ -86,7 +86,7 @@ export function RichTextEditor({
   if (!editor) return <div className="h-40" />
 
   return (
-    <div className={cn("border border-[rgba(194,198,214,0.15)] rounded-sm", className)}>
+    <div className={cn("border ghost-border rounded-sm", className)}>
       {editable && <RichTextToolbar editor={editor} />}
       <EditorContent editor={editor} className="px-4 py-3 min-h-[200px]" />
     </div>
@@ -103,7 +103,7 @@ interface RichTextToolbarProps {
 
 export function RichTextToolbar({ editor }: RichTextToolbarProps) {
   return (
-    <div className="flex items-center gap-1 p-2 border-b border-[rgba(194,198,214,0.15)] flex-wrap">
+    <div className="flex items-center gap-1 p-2 border-b ghost-border flex-wrap">
       {/* Text formatting */}
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleBold().run()}

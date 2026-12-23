@@ -34,6 +34,27 @@ for (const page of pages) {
   for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) report(file, `duplicate id "${id}"`);
 }
 
+/* Two themes: a fixed color or a one-theme class breaks one of them */
+const FIXED = /#[0-9a-f]{6}\b|rgba?\(\s*\d/i;
+const ONE_THEME = /\b(?:text|fill)-surface-container-lowest\b|\bbg-black\b|\b(?:bg|border|ring)-k-(?:secondary|error|warning|accent-violet|accent-teal)\//;
+for (const page of pages) {
+  const markup = read(`content/${page}.html`).replace(/<pre[\s\S]*?<\/pre>/g, '');
+  for (const [, value] of markup.matchAll(/style="([^"]*)"/g)) {
+    if (FIXED.test(value)) report(`content/${page}.html`, `fixed color in a style attribute: "${value}"`);
+  }
+}
+read('assets/styles.css').split('\n').forEach((line, i) => {
+  if (FIXED.test(line) && !/^\s*--syntax-/.test(line)) report(`assets/styles.css:${i + 1}`, `fixed color: ${line.trim()}`);
+});
+const specs = ['components', 'patterns'].flatMap((dir) => readdirSync(join(ROOT, 'llm', dir)).map((f) => `llm/${dir}/${f}`));
+for (const file of ['DESIGN.md', ...specs, ...pages.map((p) => `content/${p}.html`)]) {
+  if (/theming\.(md|html)$/.test(file)) continue; /* lists these classes as what not to use */
+  read(file).split('\n').forEach((line, i) => {
+    const hit = line.match(ONE_THEME);
+    if (hit && !/Never `bg-black/.test(line)) report(`${file}:${i + 1}`, `class that breaks the light theme: "${hit[0]}"`);
+  });
+}
+
 if (read('DESIGN.md') !== read('.claude/skills/cortex-design-system/DESIGN.md')) {
   report('DESIGN.md', 'differs from its mirror in .claude/skills/cortex-design-system/');
 }

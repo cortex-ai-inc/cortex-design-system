@@ -13,8 +13,8 @@
     A custom compound component — no Radix primitive. The React implementation renders
     <code>&lt;nav aria-label="Progress"&gt;</code> wrapping an <code>&lt;ol&gt;</code> with one
     <code>&lt;li&gt;</code> per step; the current item carries <code>aria-current="step"</code>.
-    Indicator colors follow the StatusDot semantics: blue fill with a <strong>dark</strong> glyph
-    (<code>bg-k-primary-container</code> + <code>text-surface-container-lowest</code>) for current and
+    Indicator colors follow the StatusDot semantics: blue fill with an <strong>on-primary</strong> glyph
+    (<code>bg-k-primary-container</code> + <code>text-on-primary</code>) for current and
     completed steps, red tints for errors, ghost outline for pending. The circular indicator is a
     sanctioned <code>rounded-full</code> use. See <code>stepper.md</code> for the full spec.
   </p>
@@ -50,7 +50,7 @@
       </div>
     </div>
     <div class="preview-card-footer">
-      <code>indicator: flex h-6 w-6 rounded-full border text-label-sm · completed/current: bg-k-primary-container text-surface-container-lowest · connector: h-px flex-1, completed = bg-k-primary-container</code>
+      <code>indicator: flex h-6 w-6 rounded-full border text-label-sm · completed/current: bg-k-primary-container text-on-primary · connector: h-px flex-1, completed = bg-k-primary-container</code>
     </div>
   </div>
 
@@ -93,7 +93,7 @@
   </div>
 
   <h2 id="error">Error state</h2>
-  <p>Mark a step <code>error</code> when its validation fails so users can see where to return. The indicator uses the semantic tint ladder (<code>bg-k-error/20</code> fill, <code>border-k-error/40</code>), and the title turns red.</p>
+  <p>Mark a step <code>error</code> when its validation fails so users can see where to return. The indicator uses the semantic tint ladder (<code>bg-k-error-container/20</code> fill, <code>border-k-error-container/40</code>), and the title turns red.</p>
   <div class="preview-card">
     <div class="preview-card-header">Failed validation on step 2</div>
     <div class="preview-card-body">
@@ -119,7 +119,7 @@
       </div>
     </div>
     <div class="preview-card-footer">
-      <code>error: border border-k-error/40 bg-k-error/20 text-k-error · title: text-k-error · glyph: X h-3.5 w-3.5 strokeWidth 2.5</code>
+      <code>error: border border-k-error-container/40 bg-k-error-container/20 text-k-error · title: text-k-error · glyph: X h-3.5 w-3.5 strokeWidth 2.5</code>
     </div>
   </div>
 
@@ -248,7 +248,7 @@
         <li>Exceed 6 steps — split the flow instead</li>
         <li>Build modal wizards — steps are pages or page sections</li>
         <li>Skip validation or allow jumping ahead to pending steps</li>
-        <li>Put light text on the blue indicator fill — the glyph is dark</li>
+        <li>Put on-surface text on the blue indicator fill — the glyph is on-primary</li>
       </ul>
     </div>
   </div>

@@ -40,7 +40,9 @@ There is no `tailwind.config.js` in v4: the theme lives in CSS. Copy `tokens/cor
 
 - Class names are the same as in v3 (`bg-surface-container-low`, `text-body-sm`, `gradient-primary`, `ghost-border-20`, `shadow-overlay`), so component code moves between versions unchanged.
 - `tw-animate-css` replaces `tailwindcss-animate`, which shadcn/ui deprecated in March 2025.
-- Both files are generated from `tokens/cortex.tokens.json`. Never edit them by hand.
+- Both files are generated from the token files in `tokens/`. Never edit them by hand.
+- Import `cortex.css` as shown, without `layer(...)`: its variables must win over the theme layer.
+- Both themes come along. Dark is the default; `class="light"` on `<html>` turns on light. See [`patterns/theming.md`](patterns/theming.md).
 
 ### React 19 component style
 
@@ -53,11 +55,16 @@ There is no `tailwind.config.js` in v4: the theme lives in CSS. Copy `tokens/cor
 Used by `cortex-coder-front`, `cortex-support-front` and `cortex-note-app`. It has **two color layers**:
 
 1. **shadcn semantic tokens** (`border`, `primary`, `card`, …) wired to the HSL CSS variables below. These power every shadcn/ui component — without them classes like `bg-primary`, `border-border`, and `text-card-foreground` silently produce nothing.
-2. **Cortex brand/surface tokens** (`surface-*`, `k-*`, `on-surface*`) used directly for the dark theme and the gradient accent.
+2. **Cortex brand/surface tokens** (`surface-*`, `k-*`, `on-surface*`) used directly for layout, brand color and the gradient accent. They read the variables of `tokens/cortex.css`, so the same classes work in both themes.
 
 Note there is **no `fontSize` block** — typography is delivered via the `.text-*` utility classes (see [Typography Utilities](#typography-utilities)) plus the default Tailwind scale.
 
 ```js
+// Reads the variable at runtime, so one class follows both themes, and keeps
+// opacity modifiers working: bg-k-error-container/20
+const token = (name) =>
+  `color-mix(in srgb, var(--${name}) calc(<alpha-value> * 100%), transparent)`;
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: ["class"],
@@ -119,20 +126,32 @@ module.exports = {
         "chart-7": "hsl(var(--chart-7))",
         "chart-8": "hsl(var(--chart-8))",
         // ── Cortex brand / surface layer ──
-        "surface-dim": "#111319",
-        "surface-container-lowest": "#0C0E14",
-        "surface-container-low": "#191B22",
-        "surface-container-high": "#282A30",
-        "surface-container-highest": "rgba(40, 42, 48, 0.70)",
-        "k-primary": "#ADC6FF",
-        "k-primary-container": "#4D8EFF",
-        "on-surface": "#E2E2E5",
-        "on-surface-variant": "#C2C6D6",
-        "k-secondary": "#4ADE80",
-        "k-error": "#F87171",
-        "k-warning": "#FBBF24",
-        "k-accent-violet": "#A78BFA",
-        "k-accent-teal": "#22D3EE",
+        "surface-dim": token("surface-dim"),
+        "surface-container-lowest": token("surface-container-lowest"),
+        "surface-container-low": token("surface-container-low"),
+        "surface-container-high": token("surface-container-high"),
+        "k-primary": token("k-primary"),
+        "k-primary-container": token("k-primary-container"),
+        "on-primary": token("on-primary"),
+        "on-surface": token("on-surface"),
+        "on-surface-variant": token("on-surface-variant"),
+        "k-secondary": token("k-secondary"),
+        "k-secondary-container": token("k-secondary-container"),
+        "k-error": token("k-error"),
+        "k-error-container": token("k-error-container"),
+        "k-warning": token("k-warning"),
+        "k-warning-container": token("k-warning-container"),
+        "k-accent-violet": token("k-accent-violet"),
+        "k-accent-violet-container": token("k-accent-violet-container"),
+        "k-accent-teal": token("k-accent-teal"),
+        "k-accent-teal-container": token("k-accent-teal-container"),
+        "control-track": token("control-track"),
+        "control-thumb": token("control-thumb"),
+        // These carry their own alpha, so they take no /opacity modifier
+        "surface-container-highest": "var(--surface-container-highest)",
+        "k-primary-tint": "var(--k-primary-tint)",
+        "control-outline": "var(--control-outline)",
+        "scrim": "var(--scrim)",
       },
       fontFamily: {
         inter: ["Inter", "system-ui", "sans-serif"],
@@ -148,10 +167,11 @@ module.exports = {
         xs: "calc(var(--radius) - 6px)",
       },
       boxShadow: {
-        xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
-        overlay: "0 8px 24px rgba(0, 0, 0, 0.40)",
-        ambient: "0 32px 64px rgba(0, 0, 0, 0.12)",
-        "glow-primary": "0 0 24px 0 rgba(77, 142, 255, 0.25)",
+        xs: "var(--shadow-xs)",
+        thumb: "var(--shadow-thumb)",
+        overlay: "var(--shadow-overlay)",
+        ambient: "var(--shadow-ambient)",
+        "glow-primary": "var(--shadow-glow-primary)",
       },
       transitionDuration: {
         fast: "150ms",
@@ -213,57 +233,29 @@ module.exports = {
 
 ## CSS Variables
 
-These are the values of `tokens/cortex.css`. Since v1.1 the shadcn layer equals the Cortex surfaces, so an unmodified shadcn `Popover` or `Card` already renders in the right color.
-
-The system is **dark-only**, so the dark palette lives directly on `:root` (no light block, no theme toggle). Wrap these in `@layer base`. `cortex-coder-front` is the one product that keeps a light `:root` and applies these under a `.dark` class on `<html>` — for a new app, prefer the dark-on-`:root` form below.
+Copy `tokens/cortex.css` from this repository and import it before your own styles. Do not retype the values: the file is generated, and `make check` keeps it in sync with the tokens.
 
 ```css
-:root {
-  --background: 225 19% 8.2%;
-  --foreground: 240 5.5% 89.2%;
-  --card: 226.7 15.3% 11.6%;
-  --card-foreground: 240 5.5% 89.2%;
-  --popover: 226.7 15.3% 11.6%;
-  --popover-foreground: 240 5.5% 89.2%;
-  --primary: 210 40% 98%;
-  --primary-foreground: 222.2 47.4% 11.2%;
-  --secondary: 225 9.1% 17.3%;
-  --secondary-foreground: 240 5.5% 89.2%;
-  --muted: 225 9.1% 17.3%;
-  --muted-foreground: 228 20% 80%;
-  --accent: 225 9.1% 17.3%;
-  --accent-foreground: 240 5.5% 89.2%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 223.6 9.9% 21.8%;
-  --input: 223.6 9.6% 22.5%;
-  /* Focus ring is BRAND BLUE (#4D8EFF), not shadcn's light slate —
-     every focus ring is part of the signature. */
-  --ring: 218 100% 65%;
-  --radius: 0.5rem;
-  /* Data-viz categorical palette (see design-tokens.md → Data Visualization) */
-  --chart-1: 218 100% 65%;
-  --chart-2: 255.1 91.7% 76.3%;
-  --chart-3: 187.9 85.7% 53.3%;
-  --chart-4: 328.6 85.5% 70.2%;
-  --chart-5: 43.3 96.4% 56.3%;
-  --chart-6: 142 69% 58%;
-  --chart-7: 27 96% 61%;
-  --chart-8: 215 20% 65%;
-  --sidebar-background: 225 25% 6.3%;
-  --sidebar-foreground: 228 20% 80%;
-  --sidebar-primary: 218 100% 65%;
-  --sidebar-primary-foreground: 225 25% 6.3%;
-  --sidebar-accent: 225 9.1% 17.3%;
-  --sidebar-accent-foreground: 240 5.5% 89.2%;
-  --sidebar-border: 222 11.4% 17.3%;
-  --sidebar-ring: 218 100% 65%;
-}
+/* src/index.css */
+@import "./cortex.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 ```
+
+It defines, for each theme, the Cortex colors (`--surface-dim`, `--k-primary`, …), the shadcn HSL layer (`--background`, `--border`, `--ring`, …), the chart palette, the gradient, the focus rings and the shadows. Since v1.1 the shadcn layer equals the Cortex surfaces, so an unmodified shadcn `Popover` or `Card` already renders in the right color.
+
+| Selector | Theme |
+|---|---|
+| `:root`, `.dark`, `[data-theme="dark"]` | Dark, the default |
+| `.light`, `[data-theme="light"]` | Light |
+
+A product that sets no class stays dark. To offer light, set the class on `<html>`: see [`patterns/theming.md`](patterns/theming.md). `cortex-coder-front` keeps a light `:root` with a `.dark` override: importing this file replaces both blocks.
 
 ## Base Styles
 
-Add to your root CSS inside `@layer base` (this is the exact base layer the products ship — note the dark-only `:root` above, the `border-border` reset, the 16px input bump that stops iOS auto-zoom, and the dark scrollbars):
+Add to your root CSS inside `@layer base` (this is the exact base layer the products ship — note the `border-border` reset, the 16px input bump that stops iOS auto-zoom, and the themed scrollbars):
 
 ```css
 @layer base {
@@ -294,12 +286,12 @@ Add to your root CSS inside `@layer base` (this is the exact base layer the prod
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(194, 198, 214, 0.2) transparent;
+    scrollbar-color: color-mix(in srgb, var(--on-surface-variant) 20%, transparent) transparent;
   }
   ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: rgba(194, 198, 214, 0.18); border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: rgba(194, 198, 214, 0.3); }
+  ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--on-surface-variant) 18%, transparent); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--on-surface-variant) 30%, transparent); }
   ::-webkit-scrollbar-corner { background: transparent; }
 }
 ```
@@ -395,11 +387,11 @@ The type scale and the brand helpers live in `@layer utilities`. These class nam
   }
 
   .gradient-primary {
-    background: linear-gradient(135deg, #ADC6FF 0%, #4D8EFF 100%);
+    background: var(--gradient-primary);
   }
-  .ghost-border-10 { border-color: rgba(194, 198, 214, 0.10); }
-  .ghost-border { border-color: rgba(194, 198, 214, 0.15); }
-  .ghost-border-20 { border-color: rgba(194, 198, 214, 0.20); }
+  .ghost-border-10 { border-color: var(--ghost-border-10); }
+  .ghost-border { border-color: var(--ghost-border); }
+  .ghost-border-20 { border-color: var(--ghost-border-20); }
 }
 ```
 
@@ -407,7 +399,7 @@ Everything else (`text-sm`, `text-xs`, `text-lg`, …) uses the default Tailwind
 
 ## Framework Notes
 
-The hex palette is identical across every Cortex product; only the framework plumbing differs. This guide targets the **React + Tailwind v3** stack (`cortex-coder-front`, `cortex-support-front`, `cortex-note-app`) — the config and CSS above are copied verbatim from those apps. Two variants exist:
+The palette is identical across every Cortex product; only the framework plumbing differs. This guide targets the **React + Tailwind v3** stack (`cortex-coder-front`, `cortex-support-front`, `cortex-note-app`) — the config and CSS above are copied verbatim from those apps. Two variants exist:
 
 ### Astro + Tailwind v4 (`cortex-coder-home`)
 
@@ -430,7 +422,7 @@ This product predates `tokens/tailwind-v4.css` and uses shorter names. New proje
 @utility gradient-primary { background: linear-gradient(135deg, #adc6ff 0%, #4d8eff 100%); }
 ```
 
-The surface tokens drop the `-container-` infix (`surface-low` instead of `surface-container-low`). Same hex values.
+The surface tokens drop the `-container-` infix (`surface-low` instead of `surface-container-low`). Same hex values, dark only: to offer light, move to the generated files.
 
 ### Astro + Starlight (`cortex-coder-docs`)
 

@@ -1,4 +1,4 @@
-/* Generated from tokens/cortex.tokens.json by scripts/build-tokens.mjs. Do not edit. */
+/* Generated from the DTCG files in tokens/ by scripts/build-tokens.mjs. Do not edit. */
 /*
  * Tailwind v4 theme. Class names match the v3 config one to one.
  *
@@ -8,23 +8,10 @@
  *   @import "./tailwind-v4.css";
  */
 
-@theme {
-  --color-surface-dim: #111319;
-  --color-surface-container-lowest: #0C0E14;
-  --color-surface-container-low: #191B22;
-  --color-surface-container-high: #282A30;
-  --color-surface-container-highest: rgba(40, 42, 48, 0.70);
-  --color-k-primary: #ADC6FF;
-  --color-k-primary-container: #4D8EFF;
-  --color-on-surface: #E2E2E5;
-  --color-on-surface-variant: #C2C6D6;
-  --color-k-secondary: #4ADE80;
-  --color-k-error: #F87171;
-  --color-k-warning: #FBBF24;
-  --color-k-accent-violet: #A78BFA;
-  --color-k-accent-teal: #22D3EE;
-  --color-k-primary-tint: rgba(77, 142, 255, 0.08);
+/* Stock shadcn components carry "dark:" classes: dark is anything that is not inside .light */
+@custom-variant dark (&:not(:where(.light, .light *, [data-theme="light"], [data-theme="light"] *)));
 
+@theme {
   --font-inter: Inter, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
@@ -37,11 +24,6 @@
   --radius-2xl: 6px;
   --radius-3xl: 6px;
   --radius-4xl: 6px;
-
-  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-overlay: 0 8px 24px 0 rgba(0, 0, 0, 0.40);
-  --shadow-ambient: 0 32px 64px 0 rgba(0, 0, 0, 0.12);
-  --shadow-glow-primary: 0 0 24px 0 rgba(77, 142, 255, 0.25);
 
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
@@ -64,8 +46,43 @@
   }
 }
 
-/* shadcn/ui layer: "inline" makes the utilities read the :root variables */
+/*
+ * Theme-dependent values. "inline" makes every utility read the variables in cortex.css where it
+ * is used, so the same classes follow the .light and .dark blocks. Write no "dark:" variants.
+ */
 @theme inline {
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-k-primary: var(--k-primary);
+  --color-k-primary-container: var(--k-primary-container);
+  --color-on-primary: var(--on-primary);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-k-secondary: var(--k-secondary);
+  --color-k-error: var(--k-error);
+  --color-k-warning: var(--k-warning);
+  --color-k-secondary-container: var(--k-secondary-container);
+  --color-k-error-container: var(--k-error-container);
+  --color-k-warning-container: var(--k-warning-container);
+  --color-k-accent-violet: var(--k-accent-violet);
+  --color-k-accent-teal: var(--k-accent-teal);
+  --color-k-accent-violet-container: var(--k-accent-violet-container);
+  --color-k-accent-teal-container: var(--k-accent-teal-container);
+  --color-k-primary-tint: var(--k-primary-tint);
+  --color-control-outline: var(--control-outline);
+  --color-control-track: var(--control-track);
+  --color-control-thumb: var(--control-thumb);
+  --color-scrim: var(--scrim);
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-thumb: var(--shadow-thumb);
+  --shadow-overlay: var(--shadow-overlay);
+  --shadow-ambient: var(--shadow-ambient);
+  --shadow-glow-primary: var(--shadow-glow-primary);
+
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
   --color-card: hsl(var(--card));

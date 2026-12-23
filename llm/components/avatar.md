@@ -80,7 +80,7 @@ All props pass through to the underlying Radix primitives.
 |---|---|---|
 | Avatar (root) | `relative flex h-10 w-10 shrink-0 overflow-hidden rounded-sm` | 40×40px, clips children, 4px radius |
 | AvatarImage | `aspect-square h-full w-full` | Fills container, square aspect ratio |
-| AvatarFallback | `flex h-full w-full items-center justify-center rounded-sm bg-surface-container-high text-on-surface` | Centered content, `#282A30` tint, primary text |
+| AvatarFallback | `flex h-full w-full items-center justify-center rounded-sm bg-surface-container-high text-on-surface` | Centered content, neutral tint, primary text |
 
 ### Resizing
 

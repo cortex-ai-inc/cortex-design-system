@@ -101,7 +101,7 @@ If a product wraps the recipe as `<Combobox />`, use this prop surface:
 | Item (highlighted) | `data-[selected=true]:bg-surface-container-high` | cmdk pointer/keyboard highlight — same fill as Select item focus |
 | Item check | `Check` — `ml-auto h-4 w-4 text-k-primary-container` | Trailing blue check on the selected item; render `opacity-0` when unselected to keep row width stable |
 
-> Selection is indicated by the trailing check, not a filled row — the `bg-k-primary-container` + dark-text treatment is reserved for the highlighted/active surfaces of controls like Calendar days and Checkbox, not for list rows that must remain scannable.
+> Selection is indicated by the trailing check, not a filled row — the `bg-k-primary-container` + `text-on-primary` treatment is reserved for the highlighted/active surfaces of controls like Calendar days and Checkbox, not for list rows that must remain scannable.
 
 ## MultiSelect variant
 

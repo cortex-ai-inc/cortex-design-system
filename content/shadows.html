@@ -7,31 +7,35 @@
   <p>Tonal layering is the primary depth language — cards and panels get <strong>no shadow</strong>. Four tiers exist for elements that float above the page:</p>
   <table class="token-table">
     <thead>
-      <tr><th>Tier</th><th>Token</th><th>Value</th><th>Elements</th></tr>
+      <tr><th>Tier</th><th>Token</th><th>Dark</th><th>Light</th><th>Elements</th></tr>
     </thead>
     <tbody>
       <tr>
         <td>0</td>
         <td><em>none — tonal only</em></td>
         <td>—</td>
+        <td>—</td>
         <td>Cards, panels, page sections</td>
       </tr>
       <tr>
         <td>1</td>
         <td><code>shadow-xs</code></td>
-        <td><code>0 1px 2px 0 rgb(0 0 0 / 0.05)</code></td>
+        <td><code>0 1px 2px 0 rgba(0,0,0,0.05)</code></td>
+        <td><code>0 1px 2px 0 rgba(23,26,36,0.08)</code></td>
         <td>Switch thumb, tiny raised details</td>
       </tr>
       <tr>
         <td>2</td>
         <td><code>shadow-overlay</code></td>
-        <td><code>0 8px 24px rgba(0, 0, 0, 0.40)</code></td>
+        <td><code>0 8px 24px 0 rgba(0,0,0,0.40)</code></td>
+        <td><code>0 2px 6px 0 rgba(23,26,36,0.06), 0 8px 24px 0 rgba(23,26,36,0.14)</code></td>
         <td>Dropdowns, selects, tooltips, popovers, command palette</td>
       </tr>
       <tr>
         <td>3</td>
         <td><code>shadow-ambient</code></td>
-        <td><code>0 32px 64px rgba(0, 0, 0, 0.12)</code></td>
+        <td><code>0 32px 64px 0 rgba(0,0,0,0.12)</code></td>
+        <td><code>0 32px 64px 0 rgba(23,26,36,0.20)</code></td>
         <td>Modals, dialogs, sheets</td>
       </tr>
     </tbody>
@@ -51,12 +55,13 @@
   <h2 id="glow">Glow — accent, not elevation</h2>
   <table class="token-table">
     <thead>
-      <tr><th>Token</th><th>Value</th></tr>
+      <tr><th>Token</th><th>Dark</th><th>Light</th></tr>
     </thead>
     <tbody>
       <tr>
         <td><code>shadow-glow-primary</code></td>
-        <td><code>0 0 24px 0 rgba(77, 142, 255, 0.25)</code></td>
+        <td><code>0 0 24px 0 rgba(77,142,255,0.25)</code></td>
+        <td><code>0 0 24px 0 rgba(23,99,225,0.28)</code></td>
       </tr>
     </tbody>
   </table>
@@ -66,7 +71,7 @@
     <div class="preview-card-body" style="padding: 2.5rem 1.5rem">
       <button class="btn btn-primary shadow-glow-primary">Get started</button>
     </div>
-    <div class="preview-card-footer"><code>class="gradient-primary text-surface-container-lowest shadow-glow-primary"</code></div>
+    <div class="preview-card-footer"><code>class="gradient-primary text-on-primary shadow-glow-primary"</code></div>
   </div>
   <div class="callout callout-warning">
     <div class="callout-title">&#9888;&#65039; Glow rules</div>
@@ -78,6 +83,6 @@
 
   <div class="callout callout-info">
     <div class="callout-title">&#128161; Design Principle</div>
-    <p>Surface colors create depth: surface-dim &rarr; surface-container-lowest &rarr; surface-container-low &rarr; surface-container-high. Each level sits "higher" than the last without requiring a drop shadow.</p>
+    <p>Surface colors create depth: surface-container-lowest &rarr; surface-dim &rarr; surface-container-low. In both themes each level is lighter than the last and sits "higher" without a drop shadow. surface-container-high is the hover and active fill: one step toward the text color.</p>
   </div>
 </div>

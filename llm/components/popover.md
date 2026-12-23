@@ -63,7 +63,7 @@ None. `PopoverContent` is a single styled surface with a `w-72 p-4` default. For
 
 > Z-index: the source string says `z-50` (stock shadcn); the canonical Cortex layer for dropdowns/tooltips/popovers is `z-[100]`. Normalize to `z-[100]` when generating.
 
-> `shadow-overlay` (`0 8px 24px rgba(0,0,0,0.40)`) is the elevation token for small floating panels (selects, dropdowns, tooltips, popovers); dialogs keep `shadow-ambient`.
+> `shadow-overlay` is the elevation token for small floating panels (selects, dropdowns, tooltips, popovers); dialogs keep `shadow-ambient`.
 
 ## States
 

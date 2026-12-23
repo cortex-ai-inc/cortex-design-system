@@ -1,5 +1,5 @@
 {
-  "$description": "Cortex Design System tokens. Single source of truth: edit this file, then run `make tokens`. Format: DTCG 2025.10.",
+  "$description": "Cortex Design System tokens, dark theme (the default). Source of truth for every token; cortex.light.tokens.json overrides only what changes in the light theme. Edit, then run `make tokens`. Format: DTCG 2025.10.",
   "color": {
     "$type": "color",
     "surface-dim": {
@@ -24,7 +24,7 @@
         ],
         "hex": "#0c0e14"
       },
-      "$description": "Sidebar background, dark text on gradient"
+      "$description": "Sidebar background, code blocks, inset wells"
     },
     "surface-container-low": {
       "$value": {
@@ -69,11 +69,11 @@
         "components": [
           0.6784,
           0.7765,
-          1.0
+          1
         ],
         "hex": "#adc6ff"
       },
-      "$description": "Light blue accent, gradient start, links"
+      "$description": "Blue as text: links, active labels, gradient start"
     },
     "k-primary-container": {
       "$value": {
@@ -81,11 +81,23 @@
         "components": [
           0.302,
           0.5569,
-          1.0
+          1
         ],
         "hex": "#4d8eff"
       },
       "$description": "Gradient end, focus rings, checked and active fills"
+    },
+    "on-primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0471,
+          0.0549,
+          0.0784
+        ],
+        "hex": "#0c0e14"
+      },
+      "$description": "Text and glyphs on gradient-primary and on any solid accent fill"
     },
     "on-surface": {
       "$value": {
@@ -121,7 +133,7 @@
         ],
         "hex": "#4ade80"
       },
-      "$description": "Success, resolved, active"
+      "$description": "Success as text and icon: resolved, active"
     },
     "k-error": {
       "$value": {
@@ -133,7 +145,7 @@
         ],
         "hex": "#f87171"
       },
-      "$description": "Error, destructive, critical"
+      "$description": "Error as text and icon: destructive, critical"
     },
     "k-warning": {
       "$value": {
@@ -145,7 +157,19 @@
         ],
         "hex": "#fbbf24"
       },
-      "$description": "Warning, pending, attention"
+      "$description": "Warning as text and icon: pending, attention"
+    },
+    "k-secondary-container": {
+      "$value": "{color.k-secondary}",
+      "$description": "Success as a fill: tints (/10 to /40), dots, bars"
+    },
+    "k-error-container": {
+      "$value": "{color.k-error}",
+      "$description": "Error as a fill: tints (/10 to /40), dots, bars"
+    },
+    "k-warning-container": {
+      "$value": "{color.k-warning}",
+      "$description": "Warning as a fill: tints (/10 to /40), dots, bars"
     },
     "k-accent-violet": {
       "$value": {
@@ -157,7 +181,7 @@
         ],
         "hex": "#a78bfa"
       },
-      "$description": "AI and intelligence tags. Never on interactive elements"
+      "$description": "AI and intelligence tags, as text. Never on interactive elements"
     },
     "k-accent-teal": {
       "$value": {
@@ -169,7 +193,15 @@
         ],
         "hex": "#22d3ee"
       },
-      "$description": "Data and metrics highlights. Never on interactive elements"
+      "$description": "Data and metrics highlights, as text. Never on interactive elements"
+    },
+    "k-accent-violet-container": {
+      "$value": "{color.k-accent-violet}",
+      "$description": "Violet as a fill: tints, dots"
+    },
+    "k-accent-teal-container": {
+      "$value": "{color.k-accent-teal}",
+      "$description": "Teal as a fill: tints, dots"
     },
     "k-primary-tint": {
       "$value": {
@@ -177,12 +209,33 @@
         "components": [
           0.302,
           0.5569,
-          1.0
+          1
         ],
         "alpha": 0.08,
         "hex": "#4d8eff"
       },
       "$description": "Info-tinted backgrounds"
+    },
+    "control-outline": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7608,
+          0.7765,
+          0.8392
+        ],
+        "alpha": 0.3,
+        "hex": "#c2c6d6"
+      },
+      "$description": "Checkbox and radio outline"
+    },
+    "control-track": {
+      "$value": "{color.surface-container-high}",
+      "$description": "Switch track when off"
+    },
+    "control-thumb": {
+      "$value": "{color.on-surface}",
+      "$description": "Switch and slider thumb"
     },
     "ghost-border-10": {
       "$value": {
@@ -227,9 +280,9 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0
         ],
         "alpha": 0.6,
         "hex": "#000000"
@@ -238,15 +291,13 @@
     }
   },
   "chart": {
-    "$type": "color",
-    "$description": "Categorical palette, in usage order. Two series: 1 + 5.",
     "1": {
       "$value": {
         "colorSpace": "srgb",
         "components": [
           0.302,
           0.5569,
-          1.0
+          1
         ],
         "hex": "#4d8eff"
       }
@@ -328,6 +379,8 @@
         "hex": "#94a3b8"
       }
     },
+    "$type": "color",
+    "$description": "Categorical palette, in usage order. Two series: 1 + 5.",
     "grid": {
       "$value": "{color.ghost-border-10}"
     }
@@ -455,7 +508,7 @@
       "$value": "{color.k-primary-container}"
     },
     "sidebar-primary-foreground": {
-      "$value": "{color.surface-container-lowest}"
+      "$value": "{color.on-primary}"
     },
     "sidebar-accent": {
       "$value": "{color.surface-container-high}"
@@ -615,9 +668,9 @@
         "color": {
           "colorSpace": "srgb",
           "components": [
-            0.0,
-            0.0,
-            0.0
+            0,
+            0,
+            0
           ],
           "alpha": 0.05,
           "hex": "#000000"
@@ -641,14 +694,18 @@
       },
       "$description": "Switch thumb, tiny details"
     },
+    "thumb": {
+      "$value": "{shadow.xs}",
+      "$description": "Slider thumb"
+    },
     "overlay": {
       "$value": {
         "color": {
           "colorSpace": "srgb",
           "components": [
-            0.0,
-            0.0,
-            0.0
+            0,
+            0,
+            0
           ],
           "alpha": 0.4,
           "hex": "#000000"
@@ -677,9 +734,9 @@
         "color": {
           "colorSpace": "srgb",
           "components": [
-            0.0,
-            0.0,
-            0.0
+            0,
+            0,
+            0
           ],
           "alpha": 0.12,
           "hex": "#000000"
@@ -710,7 +767,7 @@
           "components": [
             0.302,
             0.5569,
-            1.0
+            1
           ],
           "alpha": 0.25,
           "hex": "#4d8eff"

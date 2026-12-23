@@ -66,7 +66,7 @@ import {
 
 > The `cortex-support-front` `SelectItem` renders only `SelectPrimitive.ItemText` — there is **no** check-mark `ItemIndicator`. The `pl-8` padding is reserved gutter, not an icon slot.
 
-> `shadow-overlay` (`0 8px 24px rgba(0,0,0,0.40)`) is the elevation token for small floating panels (selects, dropdowns, tooltips, popovers); dialogs keep `shadow-ambient`. Stock shadcn ships `z-50` on floating content — the Cortex z-index scale places dropdowns/tooltips/popovers at `z-[100]`.
+> `shadow-overlay` is the elevation token for small floating panels (selects, dropdowns, tooltips, popovers); dialogs keep `shadow-ambient`. Stock shadcn ships `z-50` on floating content — the Cortex z-index scale places dropdowns/tooltips/popovers at `z-[100]`.
 
 ## States
 

@@ -18,7 +18,8 @@ If you are an LLM helping with a Cortex product, start with:
 
 | File | Description |
 |---|---|
-| `/tokens/cortex.tokens.json` | Source of truth for every token value (DTCG 2025.10). Generates `cortex.css` and `tailwind-v4.css` |
+| `/tokens/cortex.tokens.json` | Source of truth for every token value, dark theme (DTCG 2025.10). Generates `cortex.css` and `tailwind-v4.css` |
+| `/tokens/cortex.light.tokens.json` | Light theme: only the values that differ |
 | `getting-started.md` | Installation, Tailwind config, font setup, cn() utility, shadcn config |
 | `design-tokens.md` | Complete reference: colors, typography, spacing, radius, shadows, animations, z-index, gradients |
 
@@ -75,6 +76,7 @@ If you are an LLM helping with a Cortex product, start with:
 
 | File | Description |
 |---|---|
+| `patterns/theming.md` | Dark and light themes: switching, choosing tokens, rules |
 | `patterns/layout.md` | App shell, page headers, responsive behavior, z-index, width caps |
 | `patterns/navigation.md` | Sidebar, topbar breadcrumbs, active states, mobile nav |
 | `patterns/forms.md` | Form grids, field orientation, validation, form sections |

@@ -13,9 +13,11 @@ or spacing that are not documented below.
 
 ## 🎨 Visual Theme & Atmosphere
 
-- **Dark only** — no light mode. Deep charcoal/obsidian surfaces throughout.
+- **Dark by default, light on request** — two themes, same token names, same classes. Dark lives on
+  `:root`; light is `class="light"` on `<html>`. Never write `dark:`/`light:` variants.
 - **Tonal layering over shadows** — depth comes from surface colors, not drop shadows.
-- **Blue gradient accent** — `#ADC6FF → #4D8EFF` is the signature gradient for primary actions.
+- **Blue gradient accent** — `k-primary → k-primary-container` is the signature gradient for primary
+  actions (dark `#ADC6FF → #4D8EFF`, light `#0F47B3 → #1763E1`).
 - **Compact & information-dense** — 13px default body text, tight spacing.
 - **Rectangular by default** — practical border-radius capped at 6px.
 - **Semantic color** — green = success, red = error, yellow = warning, blue = primary/interactive.
@@ -25,71 +27,103 @@ or spacing that are not documented below.
 
 ## 🎯 Color Palette
 
+The higher the layer, the lighter it is, in both themes. Only `surface-container-high` changes
+direction: it always moves one step toward the text color.
+
 ### Surfaces (background hierarchy — build depth by layering these)
 
-| Token | Value | Usage |
-|---|---|---|
-| `surface-dim` | `#111319` | Main app background; input fills |
-| `surface-container-lowest` | `#0C0E14` | Sidebar background; dark text on gradient |
-| `surface-container-low` | `#191B22` | Cards, panels, menus, popovers |
-| `surface-container-high` | `#282A30` | Hover states, active items, tooltips |
-| `surface-container-highest` | `rgba(40,42,48,0.70)` | Glassmorphism overlays |
+| Token | Dark (default) | Light | Usage |
+|---|---|---|---|
+| `surface-dim` | `#111319` | `#F5F6FA` | Main app background, input fills |
+| `surface-container-lowest` | `#0C0E14` | `#ECEEF4` | Sidebar background, code blocks, inset wells |
+| `surface-container-low` | `#191B22` | `#FFFFFF` | Cards, panels, menus, popovers |
+| `surface-container-high` | `#282A30` | `#D9DDE8` | Hover states, active items, tooltips |
+| `surface-container-highest` | `rgba(40,42,48,0.70)` | `rgba(217,221,232,0.70)` | Glassmorphism overlays |
 
 ### Brand & Text
 
-| Token | Value | Usage |
-|---|---|---|
-| `k-primary` | `#ADC6FF` | Light blue accent, gradient **start**, links, active nav border |
-| `k-primary-container` | `#4D8EFF` | Darker blue, gradient **end**, focus rings, checked/active fills |
-| `on-surface` | `#E2E2E5` | Primary text |
-| `on-surface-variant` | `#C2C6D6` | Secondary text, labels, placeholders |
+| Token | Dark (default) | Light | Usage |
+|---|---|---|---|
+| `k-primary` | `#ADC6FF` | `#0F47B3` | Blue as text: links, active labels, gradient start |
+| `k-primary-container` | `#4D8EFF` | `#1763E1` | Blue as fill: gradient end, focus rings, checked and active fills |
+| `on-primary` | `#0C0E14` | `#FFFFFF` | Text and glyphs on the gradient and on any solid accent fill |
+| `on-surface` | `#E2E2E5` | `#171A24` | Primary text |
+| `on-surface-variant` | `#C2C6D6` | `#2D3243` | Secondary text, labels, placeholders (at `/70`) |
 
-### Semantic
+### Semantic (`k-x` is text, `k-x-container` is fill)
 
-| Token | Value | Meaning |
-|---|---|---|
-| `k-secondary` | `#4ADE80` | Success, resolved, active |
-| `k-error` | `#F87171` | Error, destructive, critical |
-| `k-warning` | `#FBBF24` | Warning, pending, attention |
+| Token | Dark (default) | Light | Usage |
+|---|---|---|---|
+| `k-secondary` | `#4ADE80` | `#026B34` | Success as text and icon |
+| `k-secondary-container` | `#4ADE80` | `#00A352` | Success as fill: tints, dots, bars |
+| `k-error` | `#F87171` | `#B3041C` | Error as text and icon; solid counter behind `on-primary` |
+| `k-error-container` | `#F87171` | `#EA4E4D` | Error as fill: tints, dots, bars |
+| `k-warning` | `#FBBF24` | `#845304` | Warning as text and icon |
+| `k-warning-container` | `#FBBF24` | `#C57E07` | Warning as fill: tints, dots, bars |
 
 ### Accents (subordinate to blue — **labels only**, ≤10% of any view)
 
-| Token | Value | Usage |
-|---|---|---|
-| `k-accent-violet` | `#A78BFA` | AI/intelligence tags, feature badges |
-| `k-accent-teal` | `#22D3EE` | Data/metrics highlights, sparklines |
-| `k-primary-tint` | `rgba(77,142,255,0.08)` | Info-tinted backgrounds |
+| Token | Dark (default) | Light | Usage |
+|---|---|---|---|
+| `k-accent-violet` | `#A78BFA` | `#722EDC` | AI/intelligence tags, as text |
+| `k-accent-violet-container` | `#A78BFA` | `#9C74FF` | Violet as fill: tints, dots |
+| `k-accent-teal` | `#22D3EE` | `#056678` | Data/metrics highlights, as text |
+| `k-accent-teal-container` | `#22D3EE` | `#029BB5` | Teal as fill: tints, dots |
+| `k-primary-tint` | `rgba(77,142,255,0.08)` | `rgba(23,99,225,0.08)` | Info-tinted backgrounds |
 
 > Accents **never** appear on buttons, links, focus rings, checked states, or active navigation —
 > those are exclusively blue.
 
+### Controls and scrim
+
+| Token | Dark (default) | Light | Usage |
+|---|---|---|---|
+| `control-outline` | `rgba(194,198,214,0.30)` | `#7E8393` | Checkbox and radio outline |
+| `control-track` | `#282A30` | `#7E8393` | Switch track when off |
+| `control-thumb` | `#E2E2E5` | `#FFFFFF` | Switch and slider thumb |
+| `scrim` | `rgba(0,0,0,0.60)` | `rgba(23,26,36,0.45)` | Behind dialogs, sheets and the mobile sidebar: `bg-scrim` |
+
 ### Ghost Borders (utility `border-color` classes, not color tokens — apply with `border ghost-border`)
 
-| Class | Value | Usage |
-|---|---|---|
-| `ghost-border-10` | `rgba(194,198,214,0.10)` | Chart grids, sub-hairlines |
-| `ghost-border` | `rgba(194,198,214,0.15)` | Default dividers, card borders |
-| `ghost-border-20` | `rgba(194,198,214,0.20)` | Emphasized/input borders |
+| Token | Dark (default) | Light | Usage |
+|---|---|---|---|
+| `ghost-border-10` | `rgba(194,198,214,0.10)` | `rgba(23,26,36,0.10)` | Chart grids, sub-hairlines |
+| `ghost-border` | `rgba(194,198,214,0.15)` | `rgba(23,26,36,0.15)` | Default dividers, card borders |
+| `ghost-border-20` | `rgba(194,198,214,0.20)` | `rgba(23,26,36,0.20)` | Input borders, emphasized borders |
 
 ### Data Visualization (charts only — never on UI controls)
 
-Use in order: `chart-1` `#4D8EFF` · `chart-2` `#A78BFA` · `chart-3` `#22D3EE` · `chart-4` `#F472B6`
-· `chart-5` `#FBBF24` · `chart-6` `#4ADE80` · `chart-7` `#FB923C` · `chart-8` `#94A3B8`.
-Two series = `chart-1` + `chart-5` (color-blind-safe). Grid lines = `ghost-border-10`.
+| Token | Dark (default) | Light | Note |
+|---|---|---|---|
+| `chart-1` | `#4D8EFF` | `#1763E1` | Brand blue: the first series is always the signature |
+| `chart-2` | `#A78BFA` | `#6107C6` | Violet |
+| `chart-3` | `#22D3EE` | `#0B97AA` | Cyan |
+| `chart-4` | `#F472B6` | `#B5146F` | Pink |
+| `chart-5` | `#FBBF24` | `#9D6304` | Amber |
+| `chart-6` | `#4ADE80` | `#07A450` | Green |
+| `chart-7` | `#FB923C` | `#B44901` | Orange: 7+ series only |
+| `chart-8` | `#94A3B8` | `#7589A3` | Slate: "other/remainder" series |
+
+Use in order. Two series = `chart-1` + `chart-5` (color-blind-safe). Grid lines = `ghost-border-10`.
 
 ### shadcn Semantic Layer (HSL — required for shadcn components; Cortex tokens override brand/layout)
 
-| Token | HSL | Notes |
-|---|---|---|
-| `background` / `foreground` | `225 19% 8.2%` / `240 5.5% 89.2%` | = `surface-dim` / `on-surface` |
-| `card` / `popover` (+ `-foreground`) | `226.7 15.3% 11.6%` / `240 5.5% 89.2%` | = `surface-container-low` / `on-surface` |
-| `primary` / `primary-foreground` | `210 40% 98%` / `222.2 47.4% 11.2%` | Cortex CTAs override with `gradient-primary` |
-| `secondary` / `muted` / `accent` | `225 9.1% 17.3%` | = `surface-container-high` |
-| `muted-foreground` | `228 20% 80%` | = `on-surface-variant` |
-| `destructive` | `0 62.8% 30.6%` | Cortex uses `k-error` tints instead |
-| `border` / `input` | `223.6 9.9% 21.8%` / `223.6 9.6% 22.5%` | Opaque equivalents of `ghost-border` / `ghost-border-20` |
-| `ring` | **`218 100% 65%`** | Focus ring — recolored to **brand blue** (`#4D8EFF`) |
-| `sidebar.*` | `background 225 25% 6.3%`, `foreground 228 20% 80%`, `primary 218 100% 65%`, `accent 225 9.1% 17.3%`, `border 222 11.4% 17.3%`, `ring 218 100% 65%` | Sidebar primitive subtokens |
+| Token | Dark (default) | Light | Notes |
+|---|---|---|---|
+| `background` | `225 19% 8.2%` | `228 33% 97%` | = `surface-dim` |
+| `foreground` | `240 5.5% 89.2%` | `226.2 22% 11.6%` | = `on-surface` |
+| `card` | `226.7 15.3% 11.6%` | `0 0% 100%` | = `surface-container-low`; `popover` is the same |
+| `primary` | `210 40% 98%` | `222.2 47.4% 11.2%` | Cortex CTAs override with `gradient-primary` |
+| `primary-foreground` | `222.2 47.4% 11.2%` | `210 40% 98%` | Text on `primary` |
+| `secondary` | `225 9.1% 17.3%` | `224 25% 88%` | = `surface-container-high`; `muted` and `accent` are the same |
+| `muted-foreground` | `228 20% 80%` | `226 20% 22%` | = `on-surface-variant` |
+| `destructive` | `0 62.8% 30.6%` | `351.8 95.6% 35.9%` | Cortex uses the `k-error` pair instead |
+| `border` | `223.6 9.9% 21.8%` | `210 2.9% 86.7%` | Opaque equivalent of `ghost-border` |
+| `input` | `223.6 9.6% 22.5%` | `230 6% 80%` | Opaque equivalent of `ghost-border-20` |
+| `ring` | `218 100% 65%` | `217.4 81.5% 48.6%` | Focus ring: the **brand blue** of the theme |
+| `sidebar-background` | `225 25% 6.3%` | `225 27% 94%` | = `surface-container-lowest` |
+
+Every value: `tokens/cortex.css`.
 
 ---
 
@@ -142,21 +176,21 @@ Base: `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-s
 
 | Variant | Classes |
 |---|---|
-| `default` (primary CTA) | `gradient-primary text-surface-container-lowest text-body-sm hover:brightness-110 active:brightness-95` |
+| `default` (primary CTA) | `gradient-primary text-on-primary text-body-sm hover:brightness-110 active:brightness-95` |
 | `secondary` | `bg-transparent border ghost-border-20 text-on-surface text-body-sm hover:bg-surface-container-high/50 active:bg-surface-container-high/70` |
-| `destructive` | `bg-k-error/20 text-k-error border border-k-error/40 text-body-sm hover:bg-k-error/30 active:brightness-95` |
+| `destructive` | `bg-k-error-container/20 text-k-error border border-k-error-container/40 text-body-sm hover:bg-k-error-container/30 active:brightness-95` |
 | `ghost` | `text-on-surface-variant text-body-sm hover:bg-surface-container-high hover:text-on-surface active:bg-surface-container-high/70` |
 | `outline` | `border ghost-border bg-transparent text-on-surface text-body-sm hover:bg-surface-container-high/50 active:bg-surface-container-high/70` |
 | `link` | `text-k-primary text-body-sm underline-offset-4 hover:underline` |
 
 Sizes: `default` h-9 px-4 py-2 · `sm` h-8 px-3 · `lg` h-10 px-6 · `icon` h-8 w-8.
-**Primary CTA law:** blue gradient + **dark** text (`text-surface-container-lowest`) + sentence-case
-`text-body-sm`, weight 500 from the base. Never put light text on the gradient (fails contrast on the light end). Loading =
+**Primary CTA law:** blue gradient + `text-on-primary` (dark in dark, white in light) + sentence-case
+`text-body-sm`, weight 500 from the base. Never put `text-on-surface` on the gradient (fails contrast in both themes). Loading =
 consumer renders a Spinner and sets `disabled` (no `loading` prop).
 
 ### Input / Textarea (native, no variants)
 `flex h-9 w-full rounded-sm border ghost-border-20 bg-surface-dim px-3 py-2 text-body-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50`
-Textarea = same, swap `h-9` → `min-h-[80px]`. Error state: border → `border-k-error/50`, message
+Textarea = same, swap `h-9` → `min-h-[80px]`. Error state: border → `border-k-error-container/50`, message
 below in `text-k-error`. No hover change. Focus uses `focus:` (not `focus-visible:`), **no offset**.
 
 ### Card (no variants, static container)
@@ -165,7 +199,8 @@ Parts: `CardHeader` = `flex flex-col gap-1.5 p-5` · `CardTitle` = `text-title-s
 
 ### Badge (`cva`, non-interactive label)
 Base: `inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 text-label-sm font-medium`. Icons
-here are `size-3` (12px). All variants are `bg-<token>/20 text-<token>`: `default`
+here are `size-3` (12px). `primary` is `bg-k-primary/20 text-k-primary`; the other colors are
+`bg-<token>-container/20 text-<token>`: `default`
 (surface-container-high / on-surface-variant), `primary` (k-primary), `success` (k-secondary),
 `warning` (k-warning), `destructive` (k-error), `accent-violet`, `accent-teal`. `outline` =
 `border ghost-border` transparent. **Cortex badges are `rounded-sm`, not `rounded-full`.**
@@ -174,10 +209,10 @@ here are `size-3` (12px). All variants are `bg-<token>/20 text-<token>`: `defaul
 Trigger matches Input exactly + `ChevronDown h-4 w-4 opacity-50`. Content:
 `z-[100] rounded-md border border-on-surface-variant/10 bg-surface-container-low shadow-overlay animate-fade-in`.
 Items: `rounded-sm px-2 py-1.5 text-body-sm focus:bg-surface-container-high focus:text-on-surface`;
-destructive item `text-k-error focus:bg-k-error/10`.
+destructive item `text-k-error focus:bg-k-error-container/10`.
 
 ### Dialog / AlertDialog (Radix — confirmations & small interactions ONLY)
-Overlay: `bg-black/60 backdrop-blur-sm z-[200]`. Content:
+Overlay: `bg-scrim backdrop-blur-sm z-[200]`. Content:
 `bg-surface-container-low z-[200] rounded-md border border-on-surface-variant/15 p-6 shadow-ambient`,
 centered. Width tiers via `max-w-*`: confirmations `sm:max-w-[440px]` · forms `sm:max-w-[560px]` ·
 complex `sm:max-w-[720px]`. Title `text-title-sm text-on-surface`; description
@@ -185,11 +220,11 @@ complex `sm:max-w-[720px]`. Title `text-title-sm text-on-surface`; description
 **Never place create/edit forms in a dialog — use a dedicated page.**
 
 ### Checkbox / RadioGroup / Switch (Radix)
-Checkbox: `h-4 w-4 shrink-0 rounded-sm border border-on-surface-variant/30 bg-transparent`; checked
-`data-[state=checked]:bg-k-primary-container` with dark glyph `text-surface-container-lowest`
-(`Check h-3 w-3 strokeWidth={2.5}`). RadioGroup mirrors this with a dark center dot. Switch: track
-`h-5 w-9 rounded-full border-2 border-transparent shadow-xs` — unchecked `bg-surface-container-high`,
-checked `bg-k-primary-container`; thumb `h-4 w-4 rounded-full bg-on-surface` translating
+Checkbox: `h-4 w-4 shrink-0 rounded-sm border border-control-outline bg-transparent`; checked
+`data-[state=checked]:bg-k-primary-container` with glyph `text-on-primary`
+(`Check h-3 w-3 strokeWidth={2.5}`). RadioGroup mirrors this with an `on-primary` center dot. Switch: track
+`h-5 w-9 rounded-full border-2 border-transparent shadow-xs` — unchecked `bg-control-track`,
+checked `bg-k-primary-container`; thumb `h-4 w-4 rounded-full bg-control-thumb` translating
 `translate-x-0 → translate-x-4`.
 
 ### Tooltip (Radix)
@@ -197,7 +232,7 @@ checked `bg-k-primary-container`; thumb `h-4 w-4 rounded-full bg-on-surface` tra
 
 ### Alert (custom, `cva`, non-interactive)
 Base: `relative w-full rounded-md border px-4 py-3 text-body-sm flex gap-3 [&_svg]:w-4 [&_svg]:h-4 [&_svg]:shrink-0 [&_svg]:mt-0.5`.
-Variants `bg-<token>/10 border-<token>/40 [&>svg]:text-<token>`: `info` (k-primary-container, `Info`),
+Variants `bg-<token>-container/10 border-<token>-container/40 [&>svg]:text-<token>`: `info` (k-primary-container, `Info`),
 `success` (k-secondary, `CircleCheck`), `warning` (k-warning, `TriangleAlert`), `error` (k-error,
 `CircleAlert`). `AlertTitle` = `text-on-surface font-semibold`; `AlertDescription` =
 `text-on-surface-variant`.
@@ -212,16 +247,17 @@ Wrapper `relative w-full overflow-x-auto`; header cell `h-10 px-2 text-left font
 
 ## 🌓 Shadows & Elevation
 
-Cards and panels rely on **tonal layering** — no heavy shadow. Four tiers for floating elements:
+Cards and panels rely on **tonal layering** — no heavy shadow, in either theme:
 
-| Token | Value | When |
-|---|---|---|
-| `shadow-xs` | `0 1px 2px 0 rgb(0 0 0 / 0.05)` | Switch thumb, Card root (near-invisible) |
-| `shadow-overlay` | `0 8px 24px rgba(0,0,0,0.40)` | Dropdowns, selects, tooltips, popovers, command |
-| `shadow-ambient` | `0 32px 64px rgba(0,0,0,0.12)` | Modals, dialogs, sheets |
-| `shadow-glow-primary` | `0 0 24px 0 rgba(77,142,255,0.25)` | Blue halo — **only** on `gradient-primary` CTAs, **max 1 per viewport** |
+| Token | Dark (default) | Light | Usage |
+|---|---|---|---|
+| `shadow-xs` | `0 1px 2px 0 rgba(0,0,0,0.05)` | `0 1px 2px 0 rgba(23,26,36,0.08)` | Switch thumb, Card root |
+| `shadow-thumb` | `0 1px 2px 0 rgba(0,0,0,0.05)` | `0 0 0 1px #7E8393, 0 1px 2px 0 rgba(23,26,36,0.12)` | Slider thumb: in light it carries the outline that white on white needs |
+| `shadow-overlay` | `0 8px 24px 0 rgba(0,0,0,0.40)` | `0 2px 6px 0 rgba(23,26,36,0.06), 0 8px 24px 0 rgba(23,26,36,0.14)` | Dropdowns, selects, tooltips, popovers, command |
+| `shadow-ambient` | `0 32px 64px 0 rgba(0,0,0,0.12)` | `0 32px 64px 0 rgba(23,26,36,0.20)` | Modals, dialogs, sheets |
+| `shadow-glow-primary` | `0 0 24px 0 rgba(77,142,255,0.25)` | `0 0 24px 0 rgba(23,99,225,0.28)` | Blue halo, only on `gradient-primary` elements, max 1 per viewport |
 
-Scrim behind dialogs/sheets: `rgba(0,0,0,0.60)` + `backdrop-blur-sm`.
+Scrim behind dialogs/sheets: `bg-scrim` + `backdrop-blur-sm`.
 
 ---
 
@@ -249,7 +285,9 @@ elements · respect `prefers-reduced-motion`.
 
 **Do**
 - Build depth with surface tokens (`surface-dim` → `-container-low` → `-container-high`).
-- Use the gradient + dark sentence-case label for the single primary action per view.
+- Use the gradient + `text-on-primary` sentence-case label for the single primary action per view.
+- Paint semantic tints and dots with `-container` tokens, and write semantic text with the base token.
+- Check both themes before shipping a screen.
 - Keep every control in a form row at `h-9`.
 - Use `rounded-sm` (buttons, inputs, badges) and `rounded-md` (cards, dialogs, menus).
 - Give icons `w-4 h-4 strokeWidth={1.5}` (lucide-react).
@@ -260,7 +298,8 @@ elements · respect `prefers-reduced-motion`.
 - ❌ Exceed 6px border-radius on rectangular elements (`rounded-lg`/`xl` are clamped to 6px anyway).
   `rounded-full` is reserved for inherently circular elements (Switch, Spinner, StatusDot, avatar
   fallback, Slider thumb, radio dot).
-- ❌ Put light text (`on-surface`) on the blue gradient — always `text-surface-container-lowest`.
+- ❌ Put `on-surface` text on the blue gradient — always `text-on-primary`.
+- ❌ Write `dark:`/`light:` variants, `text-white`, scrims in raw black or raw hex: they break one of the themes.
 - ❌ Use accent colors (violet/teal) on buttons, links, focus rings, checked states, or active nav.
 - ❌ Separate major sections with 1px borders — use a tonal surface shift instead.
 - ❌ Put create/edit forms in a modal/sheet/drawer.
@@ -273,7 +312,7 @@ elements · respect `prefers-reduced-motion`.
 
 | Breakpoint | Behavior |
 |---|---|
-| base (`< 640`) | Single column; sidebar becomes a hidden overlay (hamburger, backdrop `bg-black/50`); form grids collapse to 1 col; tables scroll horizontally; `text-display-sm` → 26px; inputs → 16px font |
+| base (`< 640`) | Single column; sidebar becomes a hidden overlay (hamburger, backdrop `bg-scrim`); form grids collapse to 1 col; tables scroll horizontally; `text-display-sm` → 26px; inputs → 16px font |
 | `sm` (`≥ 640`) | Page headers switch `flex-col → flex-row` |
 | `md` (`≥ 768`) | Form grids become 2 columns (`md:grid-cols-2`); mobile font bump ends |
 | `lg` (`≥ 1024`) | Sidebar pinned/visible (`lg:hidden` hamburger disappears) |
@@ -285,7 +324,7 @@ elements · respect `prefers-reduced-motion`.
 
 ### Gradient
 ```css
---gradient-primary: linear-gradient(135deg, #ADC6FF 0%, #4D8EFF 100%);
+--gradient-primary: linear-gradient(135deg, var(--k-primary) 0%, var(--k-primary-container) 100%);
 .gradient-primary { background: var(--gradient-primary); }
 ```
 
@@ -298,9 +337,9 @@ elements · respect `prefers-reduced-motion`.
 - Hover — filled/gradient `hover:brightness-110`; transparent → fill `bg-surface-container-high`
   (ghost) or `/50` (bordered). Hover never moves/scales.
 - Pressed — `active:brightness-95` (filled) / `active:bg-surface-container-high/70` (transparent).
-- Checked/active/selected — `bg-k-primary-container` + dark glyph `text-surface-container-lowest`.
+- Checked/active/selected — `bg-k-primary-container` + glyph `text-on-primary`.
 - Disabled — `opacity-50` (+ `pointer-events-none` on buttons, `cursor-not-allowed` on inputs).
-- Semantic tint ladder — rest `/20` → hover `/30` → border `/40`.
+- Semantic tint ladder — on the `-container` token: rest `/20` → hover `/30` → border `/40`.
 
 ### Icon sizing exceptions
 `size-3` (12px) inside `text-label-sm` chips (Badge) · `w-3 h-3` breadcrumb chevrons ·

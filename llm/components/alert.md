@@ -40,9 +40,9 @@ import { Alert, AlertTitle, AlertDescription, AlertActions } from "@/components/
 | Variant | Background | Border (left) | Icon color | Icon | Use Case |
 |---|---|---|---|---|---|
 | info | `bg-k-primary-container/10` | `border-k-primary-container/40` | `[&>svg]:text-k-primary-container` | `Info` | Neutral guidance, contextual tips |
-| success | `bg-k-secondary/10` | `border-k-secondary/40` | `[&>svg]:text-k-secondary` | `CircleCheck` | Completed/resolved persistent state |
-| warning | `bg-k-warning/10` | `border-k-warning/40` | `[&>svg]:text-k-warning` | `TriangleAlert` | Degraded state, attention needed |
-| error | `bg-k-error/10` | `border-k-error/40` | `[&>svg]:text-k-error` | `CircleAlert` | Form-level errors, failures |
+| success | `bg-k-secondary-container/10` | `border-k-secondary-container/40` | `[&>svg]:text-k-secondary` | `CircleCheck` | Completed/resolved persistent state |
+| warning | `bg-k-warning-container/10` | `border-k-warning-container/40` | `[&>svg]:text-k-warning` | `TriangleAlert` | Degraded state, attention needed |
+| error | `bg-k-error-container/10` | `border-k-error-container/40` | `[&>svg]:text-k-error` | `CircleAlert` | Form-level errors, failures |
 
 Icons are recommended but optional; when present, always the matching lucide icon at the standard `w-4 h-4` with `strokeWidth={1.5}`.
 
@@ -71,9 +71,9 @@ const alertVariants = cva(
     variants: {
       variant: {
         info: "bg-k-primary-container/10 border-k-primary-container/40 [&>svg]:text-k-primary-container",
-        success: "bg-k-secondary/10 border-k-secondary/40 [&>svg]:text-k-secondary",
-        warning: "bg-k-warning/10 border-k-warning/40 [&>svg]:text-k-warning",
-        error: "bg-k-error/10 border-k-error/40 [&>svg]:text-k-error",
+        success: "bg-k-secondary-container/10 border-k-secondary-container/40 [&>svg]:text-k-secondary",
+        warning: "bg-k-warning-container/10 border-k-warning-container/40 [&>svg]:text-k-warning",
+        error: "bg-k-error-container/10 border-k-error-container/40 [&>svg]:text-k-error",
       },
     },
     defaultVariants: { variant: "info" },

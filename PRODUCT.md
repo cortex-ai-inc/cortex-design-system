@@ -16,7 +16,7 @@ The Cortex Design System documentation is both an implementation reference and a
 
 ## Positioning
 
-The system combines a dark-only, compact visual language with implementation-ready shadcn/ui conventions and explicit Cortex tokens, making design intent and production usage available in one reference.
+The system combines a compact visual language, dark by default with a matching light theme, with implementation-ready shadcn/ui conventions and explicit Cortex tokens, making design intent and production usage available in one reference.
 
 ## Operating Context
 
@@ -26,7 +26,7 @@ Users navigate a static documentation site, search across the component and toke
 
 - The repository is a static HTML documentation site with shared CSS and JavaScript-driven page navigation.
 - Documentation covers design principles, installation, design tokens, components, and reusable patterns.
-- The system is dark-only and must preserve the documented Cortex component, accessibility, and implementation conventions.
+- The system has two themes, dark (default) and light, with the same tokens and classes. It must preserve the documented Cortex component, accessibility, and implementation conventions.
 - Do not invent product claims, customer evidence, pricing, or testimonials.
 
 ## Brand Commitments

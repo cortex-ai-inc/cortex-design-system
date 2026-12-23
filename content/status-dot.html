@@ -14,23 +14,23 @@
     <div class="preview-card-body">
       <div class="grid-3 grid gap-4" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))">
         <div class="bg-low bordered rounded-md p-4 flex items-center" style="gap: 10px">
-          <div class="rounded-full" style="width: 8px; height: 8px; background: var(--k-secondary); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5)"></div>
+          <div class="rounded-full" style="width: 8px; height: 8px; background: var(--k-secondary-container); box-shadow: 0 0 0 0 color-mix(in srgb, var(--k-secondary-container) 50%, transparent)"></div>
           <span class="fs-body text-default">Active / Success</span>
         </div>
         <div class="bg-low bordered rounded-md p-4 flex items-center" style="gap: 10px">
-          <div class="rounded-full" style="width: 8px; height: 8px; background: rgba(194, 198, 214, 0.3)"></div>
+          <div class="rounded-full" style="width: 8px; height: 8px; background: color-mix(in srgb, var(--on-surface-variant) 30%, transparent)"></div>
           <span class="fs-body text-default">Inactive / Offline</span>
         </div>
         <div class="bg-low bordered rounded-md p-4 flex items-center" style="gap: 10px">
-          <div class="rounded-full" style="width: 8px; height: 8px; background: var(--k-error)"></div>
+          <div class="rounded-full" style="width: 8px; height: 8px; background: var(--k-error-container)"></div>
           <span class="fs-body text-default">Failed / Error</span>
         </div>
         <div class="bg-low bordered rounded-md p-4 flex items-center" style="gap: 10px">
-          <div class="rounded-full" style="width: 8px; height: 8px; background: var(--k-primary); box-shadow: 0 0 0 0 rgba(173, 198, 255, 0.5)"></div>
+          <div class="rounded-full" style="width: 8px; height: 8px; background: var(--k-primary); box-shadow: 0 0 0 0 color-mix(in srgb, var(--k-primary) 50%, transparent)"></div>
           <span class="fs-body text-default">Running</span>
         </div>
         <div class="bg-low bordered rounded-md p-4 flex items-center" style="gap: 10px">
-          <div class="rounded-full" style="width: 8px; height: 8px; background: var(--k-warning)"></div>
+          <div class="rounded-full" style="width: 8px; height: 8px; background: var(--k-warning-container)"></div>
           <span class="fs-body text-default">Warning</span>
         </div>
         <div class="bg-low bordered rounded-md p-4 flex items-center" style="gap: 10px">
@@ -48,11 +48,11 @@
     <div class="preview-card-body">
       <div class="flex gap-4 items-center flex-wrap">
         <div class="flex gap-3 items-center">
-          <div class="rounded-full" style="width: 6px; height: 6px; background: var(--k-secondary)"></div>
+          <div class="rounded-full" style="width: 6px; height: 6px; background: var(--k-secondary-container)"></div>
           <span class="fs-code text-muted">sm (6px)</span>
         </div>
         <div class="flex gap-3 items-center">
-          <div class="rounded-full" style="width: 8px; height: 8px; background: var(--k-secondary)"></div>
+          <div class="rounded-full" style="width: 8px; height: 8px; background: var(--k-secondary-container)"></div>
           <span class="fs-code text-muted">md (8px)</span>
         </div>
       </div>
@@ -73,37 +73,37 @@
       <tbody>
         <tr>
           <td><span class="prop-name">active / success</span></td>
-          <td><span class="text-success">Green (#4ADE80)</span></td>
+          <td><span class="text-success">Green (k-secondary)</span></td>
           <td>--k-secondary</td>
           <td>Yes</td>
         </tr>
         <tr>
           <td><span class="prop-name">inactive / offline</span></td>
-          <td><span class="text-muted">Gray (#C2C6D6)</span></td>
+          <td><span class="text-muted">Gray (on-surface-variant)</span></td>
           <td>--on-surface-variant</td>
           <td>No</td>
         </tr>
         <tr>
           <td><span class="prop-name">failed / error</span></td>
-          <td><span class="text-error">Red (#F87171)</span></td>
+          <td><span class="text-error">Red (k-error)</span></td>
           <td>--k-error</td>
           <td>No</td>
         </tr>
         <tr>
           <td><span class="prop-name">running</span></td>
-          <td><span class="text-primary">Blue (#ADC6FF)</span></td>
+          <td><span class="text-primary">Blue (k-primary)</span></td>
           <td>--k-primary</td>
           <td>Yes</td>
         </tr>
         <tr>
           <td><span class="prop-name">warning</span></td>
-          <td><span class="text-warning">Yellow (#FBBF24)</span></td>
+          <td><span class="text-warning">Yellow (k-warning)</span></td>
           <td>--k-warning</td>
           <td>No</td>
         </tr>
         <tr>
           <td><span class="prop-name">pending</span></td>
-          <td><span class="text-muted">Gray (#C2C6D6)</span></td>
+          <td><span class="text-muted">Gray (on-surface-variant)</span></td>
           <td>--on-surface-variant</td>
           <td>No</td>
         </tr>

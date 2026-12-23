@@ -34,26 +34,42 @@ npm install react-hook-form @hookform/resolvers zod</code></pre>
 
   <h2 id="tailwind-config">Tailwind Configuration</h2>
   <p>Extend your <code>tailwind.config.js</code> with the following. Note there is <strong>no <code>fontSize</code> block</strong> — the type scale ships as <code>.text-*</code> utility classes (see <code>llm/getting-started.md</code> for the full canonical config including the shadcn HSL layer):</p>
-  <pre><code>module.exports = {
+  <pre><code>// Reads the variable at runtime: one class follows both themes, and /20 still works
+const token = (name) =&gt;
+  `color-mix(in srgb, var(--${name}) calc(&lt;alpha-value&gt; * 100%), transparent)`;
+
+module.exports = {
   darkMode: 'class',
   theme: {
     extend: {
       colors: {
         // shadcn HSL layer (border, ring, primary, chart-1..8, ...) — see getting-started.md
-        'surface-dim': '#111319',
-        'surface-container-lowest': '#0C0E14',
-        'surface-container-low': '#191B22',
-        'surface-container-high': '#282A30',
-        'surface-container-highest': 'rgba(40,42,48,0.70)',
-        'k-primary': '#ADC6FF',
-        'k-primary-container': '#4D8EFF',
-        'on-surface': '#E2E2E5',
-        'on-surface-variant': '#C2C6D6',
-        'k-secondary': '#4ADE80',
-        'k-error': '#F87171',
-        'k-warning': '#FBBF24',
-        'k-accent-violet': '#A78BFA',
-        'k-accent-teal': '#22D3EE',
+        'surface-dim': token('surface-dim'),
+        'surface-container-lowest': token('surface-container-lowest'),
+        'surface-container-low': token('surface-container-low'),
+        'surface-container-high': token('surface-container-high'),
+        'k-primary': token('k-primary'),
+        'k-primary-container': token('k-primary-container'),
+        'on-primary': token('on-primary'),
+        'on-surface': token('on-surface'),
+        'on-surface-variant': token('on-surface-variant'),
+        'k-secondary': token('k-secondary'),
+        'k-secondary-container': token('k-secondary-container'),
+        'k-error': token('k-error'),
+        'k-error-container': token('k-error-container'),
+        'k-warning': token('k-warning'),
+        'k-warning-container': token('k-warning-container'),
+        'k-accent-violet': token('k-accent-violet'),
+        'k-accent-violet-container': token('k-accent-violet-container'),
+        'k-accent-teal': token('k-accent-teal'),
+        'k-accent-teal-container': token('k-accent-teal-container'),
+        'control-track': token('control-track'),
+        'control-thumb': token('control-thumb'),
+        // These carry their own alpha, so they take no /opacity modifier
+        'surface-container-highest': 'var(--surface-container-highest)',
+        'k-primary-tint': 'var(--k-primary-tint)',
+        'control-outline': 'var(--control-outline)',
+        'scrim': 'var(--scrim)',
       },
       fontFamily: {
         inter: ['Inter', 'system-ui', 'sans-serif'],
@@ -68,10 +84,11 @@ npm install react-hook-form @hookform/resolvers zod</code></pre>
         xs: 'calc(var(--radius) - 6px)',
       },
       boxShadow: {
-        xs: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
-        overlay: '0 8px 24px rgba(0, 0, 0, 0.40)',
-        ambient: '0 32px 64px rgba(0, 0, 0, 0.12)',
-        'glow-primary': '0 0 24px 0 rgba(77, 142, 255, 0.25)',
+        xs: 'var(--shadow-xs)',
+        thumb: 'var(--shadow-thumb)',
+        overlay: 'var(--shadow-overlay)',
+        ambient: 'var(--shadow-ambient)',
+        'glow-primary': 'var(--shadow-glow-primary)',
       },
       transitionDuration: {
         fast: '150ms',
@@ -121,11 +138,11 @@ npm install react-hook-form @hookform/resolvers zod</code></pre>
 }</code></pre>
 
   <h2 id="css-variables">CSS Variables</h2>
-  <p>Add these CSS custom properties to your root stylesheet:</p>
+  <p>Import this file before your own styles. Read <a href="#theming" data-page-link="theming">Theming</a> to offer the light theme:</p>
   <pre data-src="tokens/cortex.css"><code>/* See tokens/cortex.css in the repository */</code></pre>
   <div class="callout callout-info">
     <div class="callout-title">Generated file</div>
-    <p>This is <code>tokens/cortex.css</code>, generated from <code>tokens/cortex.tokens.json</code>. It includes the shadcn semantic layer (<code>--background</code>, <code>--border</code>, <code>--primary</code>): without it, shadcn components silently render unstyled.</p>
+    <p>This is <code>tokens/cortex.css</code>, generated from the token files. It holds both themes: dark on <code>:root</code>, light on <code>.light</code>. It includes the shadcn semantic layer (<code>--background</code>, <code>--border</code>, <code>--primary</code>): without it, shadcn components silently render unstyled.</p>
   </div>
 
   <h2 id="tailwind-v4">Tailwind v4 (new projects)</h2>
@@ -159,7 +176,7 @@ code, pre {
 }</code></pre>
 
   <h2 id="cn-utility">cn() Utility</h2>
-  <p>The <code>cn()</code> utility merges Tailwind classes, resolving conflicts. Keep the <code>font-size</code> extension: without it, <code>text-body-sm</code> and a text color delete each other, and the primary button loses its dark text.</p>
+  <p>The <code>cn()</code> utility merges Tailwind classes, resolving conflicts. Keep the <code>font-size</code> extension: without it, <code>text-body-sm</code> and a text color delete each other, and the primary button loses its text color.</p>
   <pre><code>import { clsx, type ClassValue } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
 

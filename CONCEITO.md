@@ -29,23 +29,25 @@ Um sistema de design que é **tão opinado que elimina decisões**. Um desenvolv
 
 ## A Identidade Visual
 
-### Dark Mode como Padrão
+### Escuro por Padrão, Claro por Escolha
 
-Diferente de sistemas de design tradicionais que suportam light e dark como pares simétricos, o Cortex Design System é **dark-only por escolha**. Isso não é uma limitação técnica — é uma declaração de identidade:
+O Cortex nasce **escuro**, e essa continua sendo a sua identidade: é o tema padrão de todo produto, reduz a fadiga visual em sessões longas e cria uma presença reconhecível.
 
-- Produtos profissionais e ferramentas de desenvolvedor são escuros. É o visual de ambientes de trabalho sérios.
-- Reduz fadiga visual em sessões longas de uso.
-- Cria uma presença visual única e reconhecível: nenhum produto Cortex será confundido com um concorrente só de olhar.
+O **tema claro** existe para quem trabalha em ambientes iluminados ou prefere ler em fundo claro. Ele não é o escuro invertido: cada cor mantém o seu papel e ganha um valor composto para o fundo claro.
+
+- **Mesmos tokens, mesmas classes.** O componente não sabe em que tema está. Quem muda é o valor do token.
+- **A mesma luz.** Nos dois temas, quanto mais elevada a camada, mais clara ela é.
+- **A mesma assinatura.** O gradiente azul continua sendo a única voz de ação, com texto escuro no tema escuro e branco no tema claro.
 
 ### Paleta de Superfícies
 
-Em vez de usar sombras para criar profundidade (o padrão da web), o sistema usa **tons de superfície**: 5 níveis de cinza-azulado escuro que criam hierarquia visual. Quanto mais escuro, mais "fundo". Quanto mais claro, mais "frente". Panel, card, sidebar, modal — cada um tem sua cor de superfície designada.
+Em vez de usar sombras para criar profundidade (o padrão da web), o sistema usa **tons de superfície**: 5 níveis de cinza-azulado que criam hierarquia visual. Nos dois temas, quanto mais escuro, mais "fundo"; quanto mais claro, mais "frente". Panel, card, sidebar, modal — cada um tem sua cor de superfície designada.
 
 Isso é tanto estético quanto funcional: elimina a complexidade de gerenciar sombras consistentes e força um visual limpo e chapado, sem decoração desnecessária.
 
 ### O Gradiente Azul
 
-`#ADC6FF → #4D8EFF` é a assinatura visual da marca. Aparece em botões primários, indicadores ativos, destaques de navegação e acentos decorativos. É o único gradiente do sistema — repetido à exaustão até se tornar reconhecível como "a cor do Cortex".
+`#ADC6FF → #4D8EFF` (no claro, `#0F47B3 → #1763E1`) é a assinatura visual da marca. Aparece em botões primários, indicadores ativos, destaques de navegação e acentos decorativos. É o único gradiente do sistema — repetido à exaustão até se tornar reconhecível como "a cor do Cortex".
 
 ### Profundidade e Luz
 
@@ -53,7 +55,7 @@ A camada tonal continua sendo a linguagem primária de profundidade — cards e 
 
 O **glow azul** (`shadow-glow-primary`) é o único floreio luminoso do sistema: um halo derivado do gradiente, permitido exclusivamente sobre elementos `gradient-primary` e no máximo um por tela. É a exceção que confirma a sobriedade.
 
-**Violeta** (`#A78BFA`, IA/inteligência) e **teal** (`#22D3EE`, dados/métricas) são vozes de apoio — categorizam e decoram, mas nunca competem com o azul: jamais aparecem em botões, links, focus rings, estados marcados ou navegação ativa.
+**Violeta** (IA/inteligência) e **teal** (dados/métricas) são vozes de apoio — categorizam e decoram, mas nunca competem com o azul: jamais aparecem em botões, links, focus rings, estados marcados ou navegação ativa.
 
 O movimento é sóbrio: 150/200/300ms, sempre `ease-out`, sem springs ou bounces. Nada acima de 300ms exceto loops de carregamento — e tudo respeita `prefers-reduced-motion`.
 
@@ -102,7 +104,7 @@ O design system vive como documentação em três formas:
 | Característica | Cortex DS | Design System Típico |
 |---|---|---|
 | **Documentação para LLM** | Sim (`llm/` diretório dedicado) | Raro |
-| **Dark-only por escolha, não por opção** | Sim | Não (light e dark duais) |
+| **Dois temas com as mesmas classes, sem variantes `dark:`** | Sim | Raro |
 | **Hierarquia por tonalidade, não sombra** | Sim | Não (sombras) |
 | **Regras rígidas e documentadas** | Sim (max-radius, icon-size, no-modals-for-forms) | Parcial |
 | **Type-safe styling (CVA + cn())** | Sim | Variável |

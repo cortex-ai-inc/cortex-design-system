@@ -43,7 +43,7 @@ import {
 | Vertical padding | `py-1` |
 | Font | `text-code-sm` (12px JetBrains Mono) |
 | Text color | `text-on-surface` |
-| Box shadow | `shadow-overlay` (`0 8px 24px rgba(0,0,0,0.40)`) |
+| Box shadow | `shadow-overlay` |
 | Animation | `animate-fade-in` (200ms = `--motion-base`) |
 
 ## Reference implementation
@@ -54,7 +54,7 @@ import {
 z-[100] overflow-hidden rounded-sm bg-surface-container-high px-2.5 py-1 text-code-sm text-on-surface shadow-overlay animate-fade-in
 ```
 
-> `shadow-overlay` (`0 8px 24px rgba(0,0,0,0.40)`) is the elevation token for small floating panels (tooltips, dropdowns, selects, popovers); dialogs keep `shadow-ambient`. Stock shadcn ships `z-50`; the Cortex z-index scale places tooltips at the popover layer (`z-[100]`).
+> `shadow-overlay` is the elevation token for small floating panels (tooltips, dropdowns, selects, popovers); dialogs keep `shadow-ambient`. Stock shadcn ships `z-50`; the Cortex z-index scale places tooltips at the popover layer (`z-[100]`).
 
 `TooltipProvider`, `Tooltip`, and `TooltipTrigger` are direct re-exports of the Radix
 primitives with no added styling:

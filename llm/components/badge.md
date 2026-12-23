@@ -20,17 +20,17 @@ import { Badge, badgeVariants } from "@/components/ui/badge"
 |---|---|---|---|---|
 | default | bg-surface-container-high | text-on-surface-variant | none | Generic tags, neutral metadata |
 | primary | bg-k-primary/20 | text-k-primary | none | Active status, primary category labels |
-| success | bg-k-secondary/20 | text-k-secondary | none | Resolved, completed, online, active |
-| warning | bg-k-warning/20 | text-k-warning | none | Pending, in progress, attention needed |
-| destructive | bg-k-error/20 | text-k-error | none | Error, failed, blocked, offline |
-| accent-violet | bg-k-accent-violet/20 | text-k-accent-violet | none | AI / intelligence tags |
-| accent-teal | bg-k-accent-teal/20 | text-k-accent-teal | none | Data / metrics tags |
+| success | bg-k-secondary-container/20 | text-k-secondary | none | Resolved, completed, online, active |
+| warning | bg-k-warning-container/20 | text-k-warning | none | Pending, in progress, attention needed |
+| destructive | bg-k-error-container/20 | text-k-error | none | Error, failed, blocked, offline |
+| accent-violet | bg-k-accent-violet-container/20 | text-k-accent-violet | none | AI / intelligence tags |
+| accent-teal | bg-k-accent-teal-container/20 | text-k-accent-teal | none | Data / metrics tags |
 | secondary | bg-secondary | text-secondary-foreground | none | Neutral shadcn-toned chip |
 | outline | transparent | text-on-surface-variant | border ghost-border | Subtle tags, less emphasis needed |
 
 Badges are `rounded-sm` (4px) — **not** `rounded-full`. They are non-interactive labels.
 
-The accent variants use two new tokens: `--k-accent-violet: #A78BFA` and `--k-accent-teal: #22D3EE`. **Subordination rule**: accent colors never appear on buttons, links, focus rings, checked states, or active navigation — those are exclusively blue. Accents are passive labeling colors only.
+The accent variants pair a text token (`k-accent-violet`, `k-accent-teal`) with its fill (`-container`). **Subordination rule**: accent colors never appear on buttons, links, focus rings, checked states, or active navigation — those are exclusively blue. Accents are passive labeling colors only.
 
 ## Props
 
@@ -57,11 +57,11 @@ const badgeVariants = cva(
       variant: {
         default: "bg-surface-container-high text-on-surface-variant",
         primary: "bg-k-primary/20 text-k-primary",
-        success: "bg-k-secondary/20 text-k-secondary",
-        warning: "bg-k-warning/20 text-k-warning",
-        destructive: "bg-k-error/20 text-k-error",
-        "accent-violet": "bg-k-accent-violet/20 text-k-accent-violet",
-        "accent-teal": "bg-k-accent-teal/20 text-k-accent-teal",
+        success: "bg-k-secondary-container/20 text-k-secondary",
+        warning: "bg-k-warning-container/20 text-k-warning",
+        destructive: "bg-k-error-container/20 text-k-error",
+        "accent-violet": "bg-k-accent-violet-container/20 text-k-accent-violet",
+        "accent-teal": "bg-k-accent-teal-container/20 text-k-accent-teal",
         secondary: "bg-secondary text-secondary-foreground",
         outline: "text-on-surface-variant border ghost-border",
       },

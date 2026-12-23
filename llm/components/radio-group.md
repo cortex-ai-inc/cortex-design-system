@@ -4,7 +4,7 @@
 
 ## Overview
 
-Mutually exclusive selection control built on the Radix UI `RadioGroup` primitive. Rendered as a set of 16x16 circles — exactly one can be selected at a time. RadioGroup deliberately mirrors the Checkbox visual language: transparent unchecked outline, and a **filled blue** checked state with a **dark** center dot (not the stock shadcn outline-plus-blue-dot).
+Mutually exclusive selection control built on the Radix UI `RadioGroup` primitive. Rendered as a set of 16x16 circles — exactly one can be selected at a time. RadioGroup deliberately mirrors the Checkbox visual language: transparent unchecked outline, and a **filled blue** checked state with an `on-primary` center dot (not the stock shadcn outline-plus-blue-dot).
 
 **Import path**: `@/components/ui/radio-group`
 
@@ -21,7 +21,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 - `RadioGroupPrimitive.Root` — the group container (`grid gap-2`); manages the single `value` and roving keyboard focus (arrow keys move selection).
 - `RadioGroupPrimitive.Item` — the 16x16 circular control, one per option.
 - `RadioGroupPrimitive.Indicator` — centers the dot; only rendered when checked.
-- `Circle` (lucide-react) — the dot glyph, fixed at `h-2 w-2` with `fill-surface-container-lowest text-surface-container-lowest` (dark, against the blue fill).
+- `Circle` (lucide-react) — the dot glyph, fixed at `h-2 w-2` with `fill-on-primary text-on-primary` (dark in dark, white in light).
 
 The component exposes no custom variants — Root and Item are single styled elements. Pass `className` to extend.
 
@@ -55,8 +55,8 @@ Forwards all `@radix-ui/react-radio-group` `Root` props. Common ones:
 
 ## States
 
-- **Unchecked**: `bg-transparent` with a `border-on-surface-variant/30` outline; indicator hidden.
-- **Checked**: `data-[state=checked]:bg-k-primary-container` fill and `data-[state=checked]:border-k-primary-container` border. The `Circle` dot shows in `fill-surface-container-lowest text-surface-container-lowest` (dark, against the blue fill).
+- **Unchecked**: `bg-transparent` with a `border-control-outline` outline; indicator hidden.
+- **Checked**: `data-[state=checked]:bg-k-primary-container` fill and `data-[state=checked]:border-k-primary-container` border. The `Circle` dot shows in `fill-on-primary text-on-primary` (dark in dark, white in light).
 - **Disabled**: `disabled:cursor-not-allowed disabled:opacity-50`. Cannot be selected.
 - **Focus**: `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2` over `ring-offset-background`.
 - **Hover**: No visual change (consistent with Checkbox).
@@ -68,13 +68,13 @@ Forwards all `@radix-ui/react-radio-group` `Root` props. Common ones:
 | `aspect-square h-4 w-4` | 16x16 pixel sizing |
 | `shrink-0` | Prevents flex shrinking |
 | `rounded-full` | Inherently circular control (one of the few sanctioned `rounded-full` uses) |
-| `border border-on-surface-variant/30` | Default unchecked border |
+| `border border-control-outline` | Default unchecked border |
 | `bg-transparent` | Default unchecked fill |
 | `data-[state=checked]:bg-k-primary-container` | Checked fill (blue accent) |
 | `data-[state=checked]:border-k-primary-container` | Checked border |
 | `ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2` | Focus ring |
 | `disabled:cursor-not-allowed disabled:opacity-50` | Disabled styling |
-| `fill-surface-container-lowest text-surface-container-lowest` | Dot color (on the `Circle` icon) |
+| `fill-on-primary text-on-primary` | Dot color (on the `Circle` icon) |
 
 ## Reference implementation
 
@@ -87,18 +87,18 @@ Forwards all `@radix-ui/react-radio-group` `Root` props. Common ones:
 `RadioGroupPrimitive.Item` canonical className (verbatim target):
 
 ```tsx
-"aspect-square h-4 w-4 shrink-0 rounded-full border border-on-surface-variant/30 bg-transparent ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-k-primary-container data-[state=checked]:border-k-primary-container"
+"aspect-square h-4 w-4 shrink-0 rounded-full border border-control-outline bg-transparent ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-k-primary-container data-[state=checked]:border-k-primary-container"
 ```
 
 Indicator + icon:
 
 ```tsx
 <RadioGroupPrimitive.Indicator className="flex items-center justify-center">
-  <Circle className="h-2 w-2 fill-surface-container-lowest text-surface-container-lowest" />
+  <Circle className="h-2 w-2 fill-on-primary text-on-primary" />
 </RadioGroupPrimitive.Indicator>
 ```
 
-> Variation: stock shadcn ships an outlined item (`border-primary`) with a **blue** dot (`Circle` at `fill-primary text-primary`). Cortex deliberately diverges: checked = solid `k-primary-container` fill with a **dark** dot, mirroring the Checkbox checked state (blue box, dark glyph). This divergence is canonical.
+> Variation: stock shadcn ships an outlined item (`border-primary`) with a **blue** dot (`Circle` at `fill-primary text-primary`). Cortex deliberately diverges: checked = solid `k-primary-container` fill with an `on-primary` dot, mirroring the Checkbox checked state. This divergence is canonical.
 
 ## Usage
 
@@ -199,8 +199,8 @@ Indicator + icon:
 - Do NOT use RadioGroup for more than 5 options — use Select.
 - Do NOT use RadioGroup for independently toggleable options — use Checkbox.
 - Do NOT remove the focus ring — it is required for accessibility.
-- Do NOT change the dot size; `h-2 w-2` with the dark `surface-container-lowest` fill is fixed.
-- Do NOT revert to the stock shadcn outline-plus-blue-dot checked state — the filled-blue/dark-dot pairing is the Cortex canon.
+- Do NOT change the dot size; `h-2 w-2` with the `on-primary` fill is fixed.
+- Do NOT revert to the stock shadcn outline-plus-blue-dot checked state — the filled-blue/`on-primary`-dot pairing is the Cortex canon.
 
 ## Related
 

@@ -9,12 +9,12 @@ Form system built on `react-hook-form` with Zod validation via `@hookform/resolv
 - **Grid layout**: `grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5` — single column on mobile, two columns above md breakpoint.
 - **Control height**: all controls in one form row share the default height `h-9` (36px) — Button `default`, `Input`, and the `Select` trigger all render `h-9`, so they align with zero hacks.
 - **Full-width fields**: Use `md:col-span-2` for fields that should span both columns (rich text editors, textareas, multi-selects).
-- **FormSection**: A card-like container `rounded-sm p-4 border border-[rgba(194,198,214,0.15)]` with an icon, title, and description header for grouping related fields.
+- **FormSection**: A card-like container `rounded-sm p-4 border ghost-border` with an icon, title, and description header for grouping related fields.
 - **Field orientation**:
   - **Vertical** (default): Label above input, stacked layout.
   - **Horizontal**: Label and input side by side (`flex items-center gap-4`) — used for toggles, switches, and compact fields.
 - **Validation**: Zod schemas defined alongside the form, resolved via `zodResolver`.
-- **Error state**: Input border becomes `border-k-error/50`, and a `FormMessage` appears below the field with the error text in `text-k-error text-sm`.
+- **Error state**: Input border becomes `border-k-error-container/50`, and a `FormMessage` appears below the field with the error text in `text-k-error text-sm`.
 - **Submit button**: `flex justify-end gap-2` at the bottom of the form, with a primary submit button and a secondary cancel button.
 - **View/Edit toggle**: Detail pages accept `?mode=edit` query parameter. When absent, the page renders in view mode (read-only). When present, fields become editable.
 - **NO modals for create/edit**: All creation and editing happens on dedicated route pages, never in modals, sheets, or drawers.

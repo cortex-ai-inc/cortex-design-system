@@ -69,7 +69,7 @@ import {
 <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
 ```
 
-The variant is applied via `data-variant` attribute styling, not a className you write by hand. In cortex-support-front there is no `variant` prop — apply destructive styling manually with `className="text-k-error focus:bg-k-error/10 focus:text-k-error"`.
+The variant is applied via `data-variant` attribute styling, not a className you write by hand. In cortex-support-front there is no `variant` prop — apply destructive styling manually with `className="text-k-error focus:bg-k-error-container/10 focus:text-k-error"`.
 
 ## Props
 
@@ -151,16 +151,16 @@ Other support-front classNames:
 
 ### Design-system token mapping
 
-The canonical content classes are `z-[100]` (the Cortex z-index scale places dropdowns/popovers/tooltips at the popover layer, 100) and `shadow-overlay` (`0 8px 24px rgba(0,0,0,0.40)` — the elevation token for small floating panels; dialogs keep `shadow-ambient`). Stock shadcn ships `z-50` and `shadow-md` — normalize at port time. The branded surface intent is:
+The canonical content classes are `z-[100]` (the Cortex z-index scale places dropdowns/popovers/tooltips at the popover layer, 100) and `shadow-overlay` (the elevation token for small floating panels; dialogs keep `shadow-ambient`). Stock shadcn ships `z-50` and `shadow-md` — normalize at port time. The branded surface intent is:
 
 | Element | Coder-front (shadcn) | Branded Cortex token |
 |---|---|---|
-| Content surface | `bg-popover` | `bg-surface-container-low` (#191B22) |
-| Content shadow | `shadow-md` | `shadow-overlay` (`0 8px 24px rgba(0,0,0,0.40)`) |
+| Content surface | `bg-popover` | `bg-surface-container-low` |
+| Content shadow | `shadow-md` | `shadow-overlay` |
 | Content z-index | `z-50` | `z-[100]` (popover layer 100) |
 | Content border | `border` | `border ghost-border` / `border-on-surface-variant/10` |
-| Item focus bg | `bg-accent` | `bg-surface-container-high` (#282A30) |
-| Destructive text | `text-destructive` | `text-k-error` (#F87171) |
+| Item focus bg | `bg-accent` | `bg-surface-container-high` |
+| Destructive text | `text-destructive` | `text-k-error` |
 | Label text | `text-muted-foreground` | `text-on-surface-variant`, `text-label-sm` |
 
 Radius is `rounded-md` (content/sub-content) and `rounded-sm` (items). Icons resolve to `size-4` (`w-4 h-4`).

@@ -15,22 +15,29 @@ Chat interface pattern used for AI assistant conversations, ticket comments, and
 ### Markdown Rendering
 - **Library**: `react-markdown` with `remark-gfm` plugin.
 - **Supported elements**: Paragraphs, headings, links, lists (ordered/unordered), tables, task lists, strikethrough, inline code, code blocks, blockquotes.
-- **Code blocks**: Syntax highlighted via refractor (Prism) with a dark theme.
+- **Code blocks**: Syntax highlighted via refractor (Prism) with the colors below, in both themes.
 - **Chat prose class**: `.prose-chat` — a custom Tailwind typography variant for chat content.
 - **Inline code**: `.chat-inline-code` — styled with `bg-surface-container-high/50 text-code-sm font-mono px-1 rounded-sm`.
 
-### Prism Syntax Colors (Dark Theme)
+### Prism Syntax Colors
 
-| Token | Color | Style |
-|---|---|---|
-| Comments | `rgba(194,198,214,0.5)` | italic |
-| Keywords | `#ADC6FF` (k-primary) | normal |
-| Strings | `#4ADE80` (k-secondary) | normal |
-| Numbers | `#FBBF24` (k-warning) | normal |
-| Functions | `#93C5FD` | light blue |
-| Tags | `#F9A8D4` | pink |
-| Punctuation | `rgba(194,198,214,0.7)` | normal |
-| Operators | `rgba(194,198,214,0.9)` | normal |
+| Token | Color | Dark (default) | Light | Style |
+|---|---|---|---|---|
+| Comments | `text-on-surface-variant/80` | follows the token | follows the token | italic |
+| Keywords | `text-k-primary` | follows the token | follows the token | normal |
+| Strings | `text-k-secondary` | follows the token | follows the token | normal |
+| Numbers | `text-k-warning` | follows the token | follows the token | normal |
+| Functions | `var(--syntax-function)` | `#93C5FD` | `#1A56B4` | light blue |
+| Tags | `var(--syntax-attribute)` | `#F9A8D4` | `#A8126A` | pink |
+| Punctuation | `text-on-surface-variant/80` | follows the token | follows the token | normal |
+| Operators | `text-on-surface-variant` | follows the token | follows the token | normal |
+
+Two colors exist only for code, so they are not design tokens. Declare them next to the highlighter:
+
+```css
+:root  { --syntax-function: #93C5FD; --syntax-attribute: #F9A8D4; }
+.light { --syntax-function: #1A56B4; --syntax-attribute: #A8126A; }
+```
 
 ### Code Diff View
 - **Library**: `react-diff-view` for displaying side-by-side or unified diffs.
@@ -196,7 +203,7 @@ export function CodeBlock({ language, children }: CodeBlockProps) {
     <div className="relative group my-3 rounded-sm bg-surface-container-high/30">
       {/* Header */}
       <div className="flex items-center justify-between px-3 py-1.5
-        border-b border-[rgba(194,198,214,0.10)]">
+        border-b ghost-border-10">
         <span className="text-label-sm text-on-surface-variant/70">{language}</span>
         <Button
           variant="ghost"
@@ -223,7 +230,7 @@ function prismColorMap(className?: string[]): string {
   const cls = className.join(" ")
 
   if (cls.includes("comment") || cls.includes("prolog") || cls.includes("doctype"))
-    return "text-[rgba(194,198,214,0.5)] italic"
+    return "text-on-surface-variant/80 italic"
   if (cls.includes("keyword") || cls.includes("selector") || cls.includes("builtin"))
     return "text-k-primary"
   if (cls.includes("string") || cls.includes("attr-value"))
@@ -231,13 +238,13 @@ function prismColorMap(className?: string[]): string {
   if (cls.includes("number") || cls.includes("boolean"))
     return "text-k-warning"
   if (cls.includes("function") || cls.includes("class-name"))
-    return "text-[#93C5FD]"
+    return "text-[var(--syntax-function)]"
   if (cls.includes("tag") || cls.includes("namespace"))
-    return "text-[#F9A8D4]"
+    return "text-[var(--syntax-attribute)]"
   if (cls.includes("punctuation"))
-    return "text-[rgba(194,198,214,0.7)]"
+    return "text-on-surface-variant/80"
   if (cls.includes("operator"))
-    return "text-[rgba(194,198,214,0.9)]"
+    return "text-on-surface-variant"
 
   return ""
 }
@@ -263,7 +270,7 @@ function prismColorMap(className?: string[]): string {
 }
 
 .chat-inline-code {
-  background-color: rgba(40, 42, 48, 0.5);
+  background-color: color-mix(in srgb, var(--surface-container-high) 50%, transparent);
   padding: 1px 4px;
   border-radius: 4px;
   font-family: "JetBrains Mono", monospace;
@@ -287,7 +294,7 @@ export function DiffView({ diff }: DiffViewProps) {
   return (
     <div className="space-y-4">
       {files.map((file, i) => (
-        <div key={i} className="rounded-sm border border-[rgba(194,198,214,0.15)]
+        <div key={i} className="rounded-sm border ghost-border
           overflow-hidden">
           <div className="px-3 py-1.5 bg-surface-container-high/30
             text-code-sm font-mono text-on-surface-variant">

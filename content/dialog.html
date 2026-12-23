@@ -12,7 +12,7 @@
   <p>
     Dialogs interrupt the current flow to present critical information or request user input. Built on Radix Dialog,
     they provide accessible modal behavior: focus trapping, escape to close, click-outside to close,
-    and proper ARIA attributes. An overlay backdrop with <code>bg-black/60 backdrop-blur-sm</code>
+    and proper ARIA attributes. An overlay backdrop with <code>bg-scrim backdrop-blur-sm</code>
     sits at <code>z-[200]</code> to obscure the page beneath.
   </p>
   <p>
@@ -122,7 +122,7 @@
     </div>
     <div class="preview-card">
       <div class="preview-card-header">Overlay Preview</div>
-      <div class="preview-card-body flex flex-col gap-4 rounded-sm p-5 items-center justify-center" style="background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); min-height: 200px">
+      <div class="preview-card-body flex flex-col gap-4 rounded-sm p-5 items-center justify-center" style="background: var(--scrim); backdrop-filter: blur(4px); min-height: 200px">
         <div class="bg-low bordered rounded-sm p-5 w-full flex flex-col gap-3" style="max-width: 360px">
           <div class="font-semibold text-default" style="font-size: 0.9375rem">Confirm</div>
           <div class="fs-body text-muted">Dialog with backdrop blur overlay.</div>

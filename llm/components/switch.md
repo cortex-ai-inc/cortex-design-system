@@ -35,18 +35,18 @@ Forwards all Radix `Switch.Root` props. The component does not add its own varia
 | Part | State | CSS Classes | Description |
 |---|---|---|---|
 | Track | Base | `peer inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent shadow-xs transition-colors` | 20x36px pill with a 2px transparent border |
-| Track | Unchecked | `data-[state=unchecked]:bg-surface-container-high` | Dark gray background |
+| Track | Unchecked | `data-[state=unchecked]:bg-control-track` | Off: dark gray in dark, mid gray in light (3:1 on white) |
 | Track | Checked | `data-[state=checked]:bg-k-primary-container` | Filled with the blue accent |
 | Track | Disabled | `disabled:cursor-not-allowed disabled:opacity-50` | Dimmed, non-interactive |
 | Track | Focus | `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background` | Standard focus ring |
-| Thumb | Base | `pointer-events-none block h-4 w-4 rounded-full bg-on-surface shadow-lg ring-0 transition-transform` | 16x16 circle, `on-surface` color |
+| Thumb | Base | `pointer-events-none block h-4 w-4 rounded-full bg-control-thumb shadow-lg ring-0 transition-transform` | 16x16 circle, `on-surface` color |
 | Thumb | Unchecked | `data-[state=unchecked]:translate-x-0` | Left-aligned |
 | Thumb | Checked | `data-[state=checked]:translate-x-4` | Slides 16px to the right |
 
 ## States
 
-- **Off / unchecked**: Track `bg-surface-container-high`, thumb `bg-on-surface` at left position (`translate-x-0`).
-- **On / checked**: Track `bg-k-primary-container`, thumb `bg-on-surface` at right position (`translate-x-4`).
+- **Off / unchecked**: Track `bg-control-track`, thumb `bg-control-thumb` at left position (`translate-x-0`).
+- **On / checked**: Track `bg-k-primary-container`, thumb `bg-control-thumb` at right position (`translate-x-4`).
 - **Disabled**: `cursor-not-allowed opacity-50`. Cannot be toggled.
 - **Focus**: `ring-2 ring-ring` with `ring-offset-2 ring-offset-background`.
 - **Hover**: No dedicated hover style — color only changes with state.
@@ -59,10 +59,10 @@ Forwards all Radix `Switch.Root` props. The component does not add its own varia
 | `w-9` | Track width 36px |
 | `rounded-full` | Fully rounded pill shape (allowed exception to the radius rule) |
 | `border-2 border-transparent` | Invisible border for spacing consistency |
-| `bg-surface-container-high` | Unchecked track color |
+| `bg-control-track` | Unchecked track color |
 | `bg-k-primary-container` | Checked track color (blue accent) |
 | `h-4 w-4` | Thumb size 16x16 |
-| `bg-on-surface` | Thumb color |
+| `bg-control-thumb` | Thumb color |
 | `translate-x-0` | Thumb off position |
 | `translate-x-4` | Thumb on position (16px slide) |
 | `transition-colors` | Smooth track color transition |
@@ -75,13 +75,13 @@ Forwards all Radix `Switch.Root` props. The component does not add its own varia
 Track (`SwitchPrimitives.Root`) className, verbatim:
 
 ```
-peer inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-k-primary-container data-[state=unchecked]:bg-surface-container-high
+peer inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-k-primary-container data-[state=unchecked]:bg-control-track
 ```
 
 Thumb (`SwitchPrimitives.Thumb`) className, verbatim:
 
 ```
-pointer-events-none block h-4 w-4 rounded-full bg-on-surface shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0
+pointer-events-none block h-4 w-4 rounded-full bg-control-thumb shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0
 ```
 
 > Note: cortex-coder-front ships the upstream shadcn variant (`h-[1.15rem] w-8`, `data-[state=checked]:bg-primary`, `data-[state=unchecked]:bg-input`, thumb `translate-x-[calc(100%-2px)]`). The branded values above (from cortex-support-front) are canonical for Cortex — checked uses the blue `bg-k-primary-container`, not shadcn's near-white `bg-primary`.

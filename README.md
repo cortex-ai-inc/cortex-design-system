@@ -1,6 +1,6 @@
 # Cortex Design System
 
-The official design system for Cortex AI — a **dark-only**, **shadcn/ui-based** component library and design language used across Cortex products.
+The official design system for Cortex AI — a **dark by default**, **shadcn/ui-based** component library and design language used across Cortex products.
 
 > **Status:** Active — documented from `cortex-support-front`, `cortex-coder-front`, and `cortex-coder-home`.
 
@@ -8,9 +8,9 @@ The official design system for Cortex AI — a **dark-only**, **shadcn/ui-based*
 
 ## Design Principles
 
-1. **Dark by default** — no light mode. The interface lives in deep charcoal/obsidian surfaces.
+1. **Dark by default, light on request** — two themes with the same tokens and the same classes. `class="light"` on `<html>` switches.
 2. **Tonal layering** over drop shadows — surfaces distinguish hierarchy through background color shifts, not shadows.
-3. **Blue gradient accent** — `#ADC6FF → #4D8EFF` is the primary gradient. Used for buttons, active indicators, links.
+3. **Blue gradient accent** — `k-primary → k-primary-container` is the primary gradient. Used for buttons, active indicators, links.
 4. **Compact & efficient** — 13px body text, tight spacing, New York style rounding (`0.5rem` / 8px base radius).
 5. **Semantic color, not decorative** — green for success, red for errors, yellow for warnings. Every color carries meaning.
 6. **Accessibility-first** — proper contrast ratios, focus indicators, ARIA attributes.
@@ -39,8 +39,9 @@ cortex-design-system/
 ├── content/                # One HTML fragment per page, loaded by assets/app.js
 ├── assets/                 # Site styles, router, search and live demos
 ├── tokens/
-│   ├── cortex.tokens.json  # Source of truth (DTCG 2025.10). Edit this one
-│   ├── cortex.css          # Generated: :root variables + shadcn HSL layer
+│   ├── cortex.tokens.json        # Source of truth, dark theme (DTCG 2025.10)
+│   ├── cortex.light.tokens.json  # Light theme: only what differs
+│   ├── cortex.css          # Generated: both themes + shadcn HSL layer
 │   └── tailwind-v4.css     # Generated: Tailwind v4 @theme and utilities
 ├── llm/                    # Markdown guides for LLMs (tokens, components, patterns)
 ├── scripts/                # Token generator and documentation checks
@@ -54,8 +55,8 @@ cortex-design-system/
 | Command | What it does |
 |---|---|
 | `make up` | Serves the site at http://localhost:8000 |
-| `make tokens` | Regenerates `tokens/*.css` after editing `cortex.tokens.json` |
-| `make check` | Verifies generated tokens, page structure and spec mirrors |
+| `make tokens` | Regenerates `tokens/*.css` after editing the `.tokens.json` files |
+| `make check` | Verifies generated tokens, contrast in both themes, page structure and spec mirrors |
 
 [Impeccable](https://impeccable.style) is versioned in `.claude/skills/impeccable`. Its hook is per developer: run `/impeccable hooks on` once in Claude Code. Update with `npx impeccable update`.
 
@@ -72,42 +73,9 @@ cortex-design-system/
 ```bash
 # Install dependencies
 npm install class-variance-authority clsx tailwind-merge lucide-react
-
-# Tailwind config — extend with cortex theme
-# See pages/getting-started/installation.html for full config
 ```
 
-Add to your `tailwind.config.js`:
-
-```js
-module.exports = {
-  darkMode: ['class'],
-  content: ['./src/**/*.{js,ts,jsx,tsx}'],
-  theme: {
-    extend: {
-      colors: {
-        'surface-dim': '#111319',
-        'surface-container-lowest': '#0C0E14',
-        'surface-container-low': '#191B22',
-        'surface-container-high': '#282A30',
-        'surface-container-highest': 'rgba(40, 42, 48, 0.70)',
-        'k-primary': '#ADC6FF',
-        'k-primary-container': '#4D8EFF',
-        'on-surface': '#E2E2E5',
-        'on-surface-variant': '#C2C6D6',
-        'k-secondary': '#4ADE80',
-        'k-error': '#F87171',
-        'k-warning': '#FBBF24',
-      },
-      fontFamily: {
-        inter: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
-      },
-    },
-  },
-  plugins: [require('tailwindcss-animate'), require('@tailwindcss/typography')],
-}
-```
+Then copy `tokens/cortex.css` into the project and follow [`llm/getting-started.md`](llm/getting-started.md) for the Tailwind v4 or v3 configuration. To offer the light theme, see [`llm/patterns/theming.md`](llm/patterns/theming.md).
 
 ## License
 

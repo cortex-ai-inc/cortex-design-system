@@ -16,26 +16,26 @@
     <div class="preview-card-body">
       <div class="grid-2 grid gap-4" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))">
         <div class="bg-low bordered rounded-md p-6 flex flex-col items-center gap-2">
-          <div class="rounded-md flex items-center justify-center" style="width: 48px; height: 48px; border: 2px dashed rgba(194, 198, 214, 0.3)">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C2C6D6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6"/><path d="M21 15v6h-6"/><path d="M3 15v6h6"/><path d="M21 9V3h-6"/></svg>
+          <div class="rounded-md flex items-center justify-center" style="width: 48px; height: 48px; border: 2px dashed color-mix(in srgb, var(--on-surface-variant) 30%, transparent)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6"/><path d="M21 15v6h-6"/><path d="M3 15v6h6"/><path d="M21 9V3h-6"/></svg>
           </div>
           <span class="fs-body text-default">Right (default)</span>
         </div>
         <div class="bg-low bordered rounded-md p-6 flex flex-col items-center gap-2">
-          <div class="rounded-md flex items-center justify-center" style="width: 48px; height: 48px; border: 2px dashed rgba(194, 198, 214, 0.3)">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C2C6D6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6"/><path d="M15 3h6v6"/><path d="M15 21h6v-6"/><path d="M3 15v6h6"/></svg>
+          <div class="rounded-md flex items-center justify-center" style="width: 48px; height: 48px; border: 2px dashed color-mix(in srgb, var(--on-surface-variant) 30%, transparent)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6"/><path d="M15 3h6v6"/><path d="M15 21h6v-6"/><path d="M3 15v6h6"/></svg>
           </div>
           <span class="fs-body text-default">Left</span>
         </div>
         <div class="bg-low bordered rounded-md p-6 flex flex-col items-center gap-2">
-          <div class="rounded-md flex items-center justify-center" style="width: 48px; height: 48px; border: 2px dashed rgba(194, 198, 214, 0.3)">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C2C6D6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18"/><path d="M3 12h18"/><path d="M3 21h18"/></svg>
+          <div class="rounded-md flex items-center justify-center" style="width: 48px; height: 48px; border: 2px dashed color-mix(in srgb, var(--on-surface-variant) 30%, transparent)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18"/><path d="M3 12h18"/><path d="M3 21h18"/></svg>
           </div>
           <span class="fs-body text-default">Top</span>
         </div>
         <div class="bg-low bordered rounded-md p-6 flex flex-col items-center gap-2">
-          <div class="rounded-md flex items-center justify-center" style="width: 48px; height: 48px; border: 2px dashed rgba(194, 198, 214, 0.3)">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C2C6D6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18"/><path d="M12 3v18"/><path d="M21 3v18"/></svg>
+          <div class="rounded-md flex items-center justify-center" style="width: 48px; height: 48px; border: 2px dashed color-mix(in srgb, var(--on-surface-variant) 30%, transparent)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18"/><path d="M12 3v18"/><path d="M21 3v18"/></svg>
           </div>
           <span class="fs-body text-default">Bottom</span>
         </div>
@@ -53,9 +53,9 @@
         <button class="btn btn-secondary">Open Drawer</button>
       </div>
       <div class="mt-4 relative rounded-md overflow-hidden bg-lowest" style="height: 320px">
-        <div class="absolute flex justify-center" style="inset: 0; background: rgba(0, 0, 0, 0.5); align-items: flex-end">
-          <div class="w-full bg-low bordered p-6" style="max-width: 320px; border-radius: 12px 12px 0 0; box-shadow: 0 -8px 24px rgba(0,0,0,0.3)">
-            <div style="width: 40px; height: 4px; border-radius: 2px; background: rgba(194, 198, 214, 0.3); margin: 0 auto 16px"></div>
+        <div class="absolute flex justify-center" style="inset: 0; background: var(--scrim); align-items: flex-end">
+          <div class="w-full bg-low bordered p-6" style="max-width: 320px; border-radius: 12px 12px 0 0; box-shadow: var(--shadow-ambient)">
+            <div style="width: 40px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--on-surface-variant) 30%, transparent); margin: 0 auto 16px"></div>
             <h3 class="font-semibold text-default" style="margin: 0 0 8px; font-size: 14px">Drawer Title</h3>
             <p class="fs-body text-muted" style="margin: 0 0 16px">This is a mobile-friendly bottom drawer example using vaul. It features a drag handle at the top and can be swiped down to close.</p>
             <button class="btn btn-primary w-full">Action</button>
@@ -71,7 +71,7 @@
     </div>
     <div class="preview-card-body">
       <div class="flex justify-end bg-lowest rounded-md relative overflow-hidden" style="min-height: 200px">
-        <div class="absolute" style="inset: 0; background: rgba(0, 0, 0, 0.5)"></div>
+        <div class="absolute" style="inset: 0; background: var(--scrim)"></div>
         <div class="relative bg-low p-6" style="width: 75%; max-width: 384px; border-left: 1px solid var(--ghost-border)">
           <div class="flex justify-between items-center mb-5">
             <h3 class="m-0 font-semibold text-default" style="font-size: 14px">Ticket Details</h3>
@@ -103,7 +103,7 @@
   </div>
 
   <div class="callout callout-info mt-6">
-    <p>Sheets are side panels powered by <span class="font-mono text-code-sm">@radix-ui/react-dialog</span>. Available sides: <span class="font-mono text-code-sm">top</span>, <span class="font-mono text-code-sm">right</span> (default), <span class="font-mono text-code-sm">bottom</span>, <span class="font-mono text-code-sm">left</span>. The overlay uses <span class="font-mono text-code-sm">bg-black/50</span>. Width defaults to <span class="font-mono text-code-sm">w-3/4 sm:max-w-sm</span>. Drawers use <span class="font-mono text-code-sm">vaul</span> for mobile-first bottom sheets with drag-to-dismiss behavior.</p>
+    <p>Sheets are side panels powered by <span class="font-mono text-code-sm">@radix-ui/react-dialog</span>. Available sides: <span class="font-mono text-code-sm">top</span>, <span class="font-mono text-code-sm">right</span> (default), <span class="font-mono text-code-sm">bottom</span>, <span class="font-mono text-code-sm">left</span>. The overlay uses <span class="font-mono text-code-sm">bg-scrim</span>. Width defaults to <span class="font-mono text-code-sm">w-3/4 sm:max-w-sm</span>. Drawers use <span class="font-mono text-code-sm">vaul</span> for mobile-first bottom sheets with drag-to-dismiss behavior.</p>
   </div>
 
   <h2 id="sheet-api">API</h2>
@@ -174,7 +174,7 @@ import { Drawer } from 'vaul'
     &lt;Button&gt;Open Drawer&lt;/Button&gt;
   &lt;/Drawer.Trigger&gt;
   &lt;Drawer.Portal&gt;
-    &lt;Drawer.Overlay className="fixed inset-0 bg-black/50" /&gt;
+    &lt;Drawer.Overlay className="fixed inset-0 bg-scrim" /&gt;
     &lt;Drawer.Content className="..."&gt;
       &lt;div className="mx-auto w-12 h-1.5 rounded-full bg-muted" /&gt;
       &lt;Drawer.Title&gt;Title&lt;/Drawer.Title&gt;

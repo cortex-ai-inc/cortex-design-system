@@ -2,7 +2,7 @@
 
 ## Overview
 
-Native `<input>` and `<textarea>` elements styled to the Cortex form-control convention: dark `bg-surface-dim` surface, ghost border at 20% opacity, compact `text-body-sm` (13px), and a blue-toned focus ring in `k-primary-container`. No CVA, no variants — a single base className applied via `cn()`. Used directly in forms or wrapped with `FormControl` inside the Form compound.
+Native `<input>` and `<textarea>` elements styled to the Cortex form-control convention: `bg-surface-dim` surface, ghost border at 20% opacity, compact `text-body-sm` (13px), and a blue-toned focus ring in `k-primary-container`. No CVA, no variants — a single base className applied via `cn()`. Used directly in forms or wrapped with `FormControl` inside the Form compound.
 
 Two reference implementations exist. Both share the canonical default control height `h-9` (36px; the control scale is sm `h-8` / default `h-9` / lg `h-10`):
 
@@ -57,7 +57,7 @@ There is a single, unvaried style. No CVA, no `variant` prop.
 
 ### States
 
-- **Default**: `bg-surface-dim` background, `text-on-surface` value, `border ghost-border-20` (= `rgba(194,198,214,0.20)`).
+- **Default**: `bg-surface-dim` background, `text-on-surface` value, `border ghost-border-20`.
 - **Placeholder**: `placeholder:text-on-surface-variant/70`.
 - **Focus**: `focus:outline-none` removes the native outline; `focus:ring-2 focus:ring-k-primary-container/50` adds the blue focus ring, with no offset. (Note: `focus:`, not `focus-visible:` — the ring marks the active field even on mouse focus.)
 - **Disabled**: `disabled:cursor-not-allowed disabled:opacity-50`.

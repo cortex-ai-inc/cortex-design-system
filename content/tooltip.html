@@ -16,7 +16,7 @@
       <div class="flex gap-4 items-center flex-wrap">
         <div class="relative inline-flex">
           <button class="btn btn-secondary relative">Hover me
-            <div class="absolute bg-high text-default rounded-sm fs-code font-mono" style="bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); padding: 6px 10px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.4); pointer-events: none; z-index: 50">
+            <div class="absolute bg-high text-default rounded-sm fs-code font-mono" style="bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); padding: 6px 10px; white-space: nowrap; box-shadow: var(--shadow-overlay); pointer-events: none; z-index: 50">
               Tooltip on top
               <div class="absolute" style="top: 100%; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: var(--surface-container-high)"></div>
             </div>
@@ -24,7 +24,7 @@
         </div>
         <div class="relative inline-flex">
           <button class="btn btn-secondary relative">Right side
-            <div class="absolute bg-high text-default rounded-sm fs-code font-mono" style="left: calc(100% + 8px); top: 50%; transform: translateY(-50%); padding: 6px 10px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.4); pointer-events: none; z-index: 50">
+            <div class="absolute bg-high text-default rounded-sm fs-code font-mono" style="left: calc(100% + 8px); top: 50%; transform: translateY(-50%); padding: 6px 10px; white-space: nowrap; box-shadow: var(--shadow-overlay); pointer-events: none; z-index: 50">
               Tooltip on right
               <div class="absolute" style="right: 100%; top: 50%; transform: translateY(-50%); border: 6px solid transparent; border-right-color: var(--surface-container-high)"></div>
             </div>
@@ -32,7 +32,7 @@
         </div>
         <div class="relative inline-flex">
           <span class="text-primary fs-body" style="text-decoration: underline; cursor: help">What is this?
-            <div class="absolute bg-high text-default rounded-sm fs-code" style="bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); padding: 6px 10px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.4); pointer-events: none; z-index: 50">
+            <div class="absolute bg-high text-default rounded-sm fs-code" style="bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); padding: 6px 10px; white-space: nowrap; box-shadow: var(--shadow-overlay); pointer-events: none; z-index: 50">
               Additional context about this element
               <div class="absolute" style="top: 100%; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: var(--surface-container-high)"></div>
             </div>
@@ -43,7 +43,7 @@
   </div>
 
   <div class="callout callout-info mt-6">
-    <p>Tooltip content renders with <span class="font-mono text-code-sm">bg-surface-container-high (#282A30)</span> background, <span class="font-mono text-code-sm">shadow-ambient</span>, and <span class="font-mono text-code-sm">text-code-sm</span> (12px) typography. The <span class="font-mono text-code-sm">delayDuration</span> prop controls the open delay (default 700ms).</p>
+    <p>Tooltip content renders with <span class="font-mono text-code-sm">bg-surface-container-high</span> background, <span class="font-mono text-code-sm">shadow-ambient</span>, and <span class="font-mono text-code-sm">text-code-sm</span> (12px) typography. The <span class="font-mono text-code-sm">delayDuration</span> prop controls the open delay (default 700ms).</p>
   </div>
 
   <h2 id="tooltip-api">API</h2>

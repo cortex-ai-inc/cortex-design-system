@@ -315,7 +315,7 @@
         ? '<a class="page-footer-link next" href="#' + next.page + '" data-page-link="' + next.page + '">' +
           '<span class="page-footer-dir">Next &rarr;</span><span class="page-footer-title">' + next.title + '</span></a>'
         : '<span class="page-footer-spacer"></span>') +
-      '<div class="page-footer-meta">Cortex Design System &middot; v1.1</div>';
+      '<div class="page-footer-meta">Cortex Design System &middot; v1.2</div>';
     contentArea.appendChild(footer);
   }
 
@@ -677,6 +677,33 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && sidebar.classList.contains('open')) setNavOpen(false);
   });
+
+  /* ─── Theme ────────────────────────────────────────────── */
+  var THEME_KEY = 'cortex-ds-theme';
+  var root = document.documentElement;
+  var themeToggle = document.getElementById('themeToggle');
+
+  function applyTheme(theme) {
+    /* Every element has its own color transition: without this they change one by one */
+    root.classList.add('theme-switching');
+    root.classList.toggle('light', theme === 'light');
+    root.classList.toggle('dark', theme !== 'light');
+    themeToggle.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    document.querySelector('meta[name="theme-color"]').content =
+      getComputedStyle(root).getPropertyValue('--surface-dim').trim();
+    requestAnimationFrame(function () { root.classList.remove('theme-switching'); });
+  }
+
+  themeToggle.addEventListener('click', function () {
+    var theme = root.classList.contains('light') ? 'dark' : 'light';
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* storage blocked: applies to this visit */ }
+    applyTheme(theme);
+  });
+  /* Keep other open tabs in step */
+  window.addEventListener('storage', function (e) {
+    if (e.key === THEME_KEY) applyTheme(e.newValue === 'light' ? 'light' : 'dark');
+  });
+  applyTheme(root.classList.contains('light') ? 'light' : 'dark');
 
   /* ─── Init ─────────────────────────────────────────────── */
   var initial = parseHash(location.hash);
