@@ -69,5 +69,5 @@ layouts, or styles. If the user explicitly says not to apply the design system, 
 - **User:** "Create a primary action button for this page."
 - **Agent:** Reads `DESIGN.md`, then emits the Button `default` variant — `gradient-primary`
   background, `text-on-primary` sentence-case `text-body-sm` label, `h-9 px-4`,
-  `rounded-sm`, `hover:brightness-110 active:brightness-95`, and the 2px brand-blue focus ring —
+  `rounded-sm`, `hover:brightness-hover active:brightness-pressed`, and the 2px brand-blue focus ring —
   composed with `cn()`.

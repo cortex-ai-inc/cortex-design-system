@@ -78,6 +78,8 @@ const themeBlock = (scheme) => {
       line('focus-ring-inset', 'inset 0 0 0 2px var(--k-primary-container)'),
     ]),
     block('Elevation', theme('shadow').map(([n, v]) => line(`shadow-${n}`, cssShadow(v)))),
+    block('Hover and pressed on filled controls: filter: brightness(var(--brightness-hover))',
+      theme('brightness').map(([n, v]) => line(`brightness-${n}`, v))),
   ].join('\n').trimEnd();
 };
 
@@ -191,6 +193,7 @@ ${entries('text').map(typeUtility).join('\n\n')}
   background: var(--gradient-primary);
 }
 ${entries('color').filter(([n]) => GHOST.test(n)).map(([n]) => `@utility ${n} {\n  border-color: var(--${n});\n}`).join('\n')}
+${entries('brightness').map(([n]) => `@utility brightness-${n} {\n  filter: brightness(var(--brightness-${n}));\n}`).join('\n')}
 
 ${entries('z').filter(([n]) => n !== 'base').map(([n, v]) => `@utility z-${n} {\n  z-index: ${v};\n}`).join('\n')}
 

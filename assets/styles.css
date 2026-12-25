@@ -543,11 +543,11 @@ img {
   color: var(--on-primary);
 }
 .btn-primary:hover {
-  filter: brightness(1.1);
+  filter: brightness(var(--brightness-hover));
 }
 .btn-primary:active,
 .btn-destructive:active {
-  filter: brightness(0.95);
+  filter: brightness(var(--brightness-pressed));
 }
 .btn-secondary:active,
 .btn-ghost:active,
@@ -2168,7 +2168,7 @@ h4:hover .anchor-link,
   opacity: 0.8;
 }
 /* Forced states mirror the real :hover / :focus rules */
-.btn-primary.force-hover     { filter: brightness(1.1); }
+.btn-primary.force-hover     { filter: brightness(var(--brightness-hover)); }
 .btn-secondary.force-hover   { background: color-mix(in srgb, var(--surface-container-high) 50%, transparent); }
 .btn-destructive.force-hover { background: color-mix(in srgb, var(--k-error-container) 30%, transparent); }
 .btn-ghost.force-hover       { background: var(--surface-container-high); color: var(--on-surface); }

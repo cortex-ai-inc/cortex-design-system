@@ -233,17 +233,16 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.7608,
-          0.7765,
-          0.8392
+          0.4392,
+          0.4549,
+          0.5059
         ],
-        "alpha": 0.3,
-        "hex": "#c2c6d6"
+        "hex": "#707481"
       },
-      "$description": "Checkbox and radio outline"
+      "$description": "Checkbox and radio outline. Opaque: the outline is the control, so it keeps 3:1, hovered rows included"
     },
     "control-track": {
-      "$value": "{color.surface-container-high}",
+      "$value": "{color.control-outline}",
       "$description": "Switch track when off"
     },
     "control-thumb": {
@@ -860,6 +859,18 @@
     "$type": "number",
     "disabled": {
       "$value": 0.5
+    }
+  },
+  "brightness": {
+    "$type": "number",
+    "$description": "Filter on filled controls. It moves the fill away from its text, so it goes up in dark and down in light.",
+    "hover": {
+      "$value": 1.1,
+      "$description": "Hover on filled and gradient controls"
+    },
+    "pressed": {
+      "$value": 0.95,
+      "$description": "Pressed on filled and gradient controls"
     }
   },
   "z": {

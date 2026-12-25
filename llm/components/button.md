@@ -18,9 +18,9 @@ import { Button, buttonVariants } from "@/components/ui/button"
 
 | Variant | CSS Class | Visual Description | Use Case |
 |---|---|---|---|
-| default | `gradient-primary text-on-primary text-body-sm hover:brightness-110 active:brightness-95` | Blue gradient (`k-primary → k-primary-container`) with `on-primary`, sentence-case label text; brightens on hover | Primary CTA, main actions, form submissions |
+| default | `gradient-primary text-on-primary text-body-sm hover:brightness-hover active:brightness-pressed` | Blue gradient (`k-primary → k-primary-container`) with `on-primary`, sentence-case label text; brightens on hover | Primary CTA, main actions, form submissions |
 | secondary | `bg-transparent ghost-border-20 border text-on-surface text-body-sm hover:bg-surface-container-high/50 active:bg-surface-container-high/70` | Transparent with an emphasized ghost border; fills subtly on hover | Secondary actions, cancel buttons |
-| destructive | `bg-k-error-container/20 text-k-error text-body-sm border border-k-error-container/40 hover:bg-k-error-container/30 active:brightness-95` | Red-tinted background, red text and border | Delete, remove, irreversible destructive actions |
+| destructive | `bg-k-error-container/20 text-k-error text-body-sm border border-k-error-container/40 hover:bg-k-error-container/30 active:brightness-pressed` | Red-tinted background, red text and border | Delete, remove, irreversible destructive actions |
 | ghost | `text-on-surface-variant text-body-sm hover:bg-surface-container-high hover:text-on-surface active:bg-surface-container-high/70` | No background; fills on hover | Toolbar actions, less prominent controls |
 | outline | `border ghost-border bg-transparent text-on-surface text-body-sm hover:bg-surface-container-high/50 active:bg-surface-container-high/70` | Subtle ghost border, no fill | Alternative to secondary, paired with default |
 | link | `text-k-primary text-body-sm underline-offset-4 hover:underline` | Text only, blue, underline on hover | Inline actions, navigation links styled as buttons |
@@ -56,8 +56,8 @@ This is the canonical control-height scale for all form controls (sm 32px / defa
 ## States
 
 - **Default**: Renders with the chosen variant's styling at the chosen size.
-- **Hover**: `default` brightens the gradient (`hover:brightness-110`); `secondary`/`outline` fill to `bg-surface-container-high/50`; `ghost` fills to `bg-surface-container-high`; `destructive` deepens to `bg-k-error-container/30`.
-- **Active / Press**: Filled/gradient variants (`default`, `destructive`) add `active:brightness-95`; transparent variants (`secondary`, `ghost`, `outline`) add `active:bg-surface-container-high/70`. Purely cosmetic — optional for products to adopt.
+- **Hover**: `default` shifts the gradient away from its label (`hover:brightness-hover`: lighter in dark, darker in light); `secondary`/`outline` fill to `bg-surface-container-high/50`; `ghost` fills to `bg-surface-container-high`; `destructive` deepens to `bg-k-error-container/30`.
+- **Active / Press**: Filled/gradient variants (`default`, `destructive`) add `active:brightness-pressed`; transparent variants (`secondary`, `ghost`, `outline`) add `active:bg-surface-container-high/70`. Purely cosmetic — optional for products to adopt.
 - **Focus-visible**: `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2` — a 2px ring in the `ring` color, offset from the button. Keyboard-only (not on click). Note: `--ring` is now brand blue (`218 100% 65%` = #4D8EFF), so `ring-ring` renders the Cortex blue.
 - **Disabled**: `opacity-50 pointer-events-none`. No hover or focus styling.
 - **Loading**: Show a Spinner alongside the label and set `disabled`. No separate loading prop — handled by the consumer.
@@ -72,9 +72,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "gradient-primary text-on-primary text-body-sm hover:brightness-110 active:brightness-95",
+        default: "gradient-primary text-on-primary text-body-sm hover:brightness-hover active:brightness-pressed",
         secondary: "bg-transparent ghost-border-20 border text-on-surface text-body-sm hover:bg-surface-container-high/50 active:bg-surface-container-high/70",
-        destructive: "bg-k-error-container/20 text-k-error text-body-sm border border-k-error-container/40 hover:bg-k-error-container/30 active:brightness-95",
+        destructive: "bg-k-error-container/20 text-k-error text-body-sm border border-k-error-container/40 hover:bg-k-error-container/30 active:brightness-pressed",
         ghost: "text-on-surface-variant text-body-sm hover:bg-surface-container-high hover:text-on-surface active:bg-surface-container-high/70",
         outline: "border ghost-border bg-transparent text-on-surface text-body-sm hover:bg-surface-container-high/50 active:bg-surface-container-high/70",
         link: "text-k-primary text-body-sm underline-offset-4 hover:underline",
@@ -91,7 +91,7 @@ const buttonVariants = cva(
 )
 ```
 
-> Note: `cortex-coder-front` (the reference) does not always route primary CTAs through this component — it frequently hand-writes the same class string (`h-9 px-4 gradient-primary rounded-sm text-body-sm font-medium text-on-primary hover:brightness-110`) directly on a `<button>`. Either way the rendered CTA is identical: gradient + `on-primary` sentence-case label.
+> Note: `cortex-coder-front` (the reference) does not always route primary CTAs through this component — it frequently hand-writes the same class string (`h-9 px-4 gradient-primary rounded-sm text-body-sm font-medium text-on-primary hover:brightness-hover`) directly on a `<button>`. Either way the rendered CTA is identical: gradient + `on-primary` sentence-case label.
 
 ## Usage Guidelines
 

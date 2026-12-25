@@ -29,8 +29,8 @@
   --k-accent-violet-container: #A78BFA;
   --k-accent-teal-container: #22D3EE;
   --k-primary-tint: rgba(77, 142, 255, 0.08);
-  --control-outline: rgba(194, 198, 214, 0.30);
-  --control-track: #282A30;
+  --control-outline: #707481;
+  --control-track: #707481;
   --control-thumb: #E2E2E5;
   --ghost-border-10: rgba(194, 198, 214, 0.10);
   --ghost-border: rgba(194, 198, 214, 0.15);
@@ -91,6 +91,10 @@
   --shadow-overlay: 0 8px 24px 0 rgba(0, 0, 0, 0.40);
   --shadow-ambient: 0 32px 64px 0 rgba(0, 0, 0, 0.12);
   --shadow-glow-primary: 0 0 24px 0 rgba(77, 142, 255, 0.25);
+
+  /* Hover and pressed on filled controls: filter: brightness(var(--brightness-hover)) */
+  --brightness-hover: 1.1;
+  --brightness-pressed: 0.95;
 }
 
 /* Light theme: put class="light" (or data-theme="light") on <html>. */
@@ -183,6 +187,10 @@
   --shadow-overlay: 0 2px 6px 0 rgba(35, 50, 81, 0.06), 0 8px 24px 0 rgba(35, 50, 81, 0.14);
   --shadow-ambient: 0 8px 20px 0 rgba(35, 50, 81, 0.06), 0 32px 64px 0 rgba(35, 50, 81, 0.18);
   --shadow-glow-primary: 0 6px 20px 0 rgba(40, 106, 238, 0.28);
+
+  /* Hover and pressed on filled controls: filter: brightness(var(--brightness-hover)) */
+  --brightness-hover: 0.95;
+  --brightness-pressed: 0.9;
 }
 
 /* The same in both themes */
