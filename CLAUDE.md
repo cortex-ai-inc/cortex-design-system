@@ -81,7 +81,7 @@ Accents **never** appear on buttons, links, focus rings, checked states, or acti
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `control-outline` | `#707481` | `#7F889B` | Checkbox and radio outline |
+| `control-outline` | `#707481` | `#7F889B` | Checkbox, radio and form field outline |
 | `control-track` | `#707481` | `#7F889B` | Switch track when off |
 | `control-thumb` | `#E2E2E5` | `#FFFFFF` | Switch and slider thumb |
 | `scrim` | `rgba(0,0,0,0.60)` | `rgba(20,26,40,0.45)` | Behind dialogs, sheets, mobile sidebar: `bg-scrim` |
@@ -107,7 +107,7 @@ Use in order. Two series = chart-1 + chart-5 (color-blind-safe). Grid lines = `g
 |---|---|---|---|
 | `ghost-border-10` | `rgba(194,198,214,0.10)` | `rgba(35,50,81,0.10)` | Chart grids, sub-hairlines |
 | `ghost-border` | `rgba(194,198,214,0.15)` | `rgba(35,50,81,0.15)` | Default dividers, card borders |
-| `ghost-border-20` | `rgba(194,198,214,0.20)` | `rgba(35,50,81,0.20)` | Input borders, emphasized borders |
+| `ghost-border-20` | `rgba(194,198,214,0.20)` | `rgba(35,50,81,0.20)` | Emphasized borders: secondary button, dropzone. Not form fields |
 
 `ghost-border*` are **utility classes** (`border-color`), not color tokens. Apply with `border ghost-border`.
 
@@ -173,7 +173,7 @@ Durations: `--motion-fast` 150ms (hovers) · `--motion-base` 200ms (entrances/ex
 - **Pressed**: `active:brightness-pressed` (filled) / `active:bg-surface-container-high/70` (transparent).
 - **Checked/active/selected**: `bg-k-primary-container` + glyph `text-on-primary`.
 - **Disabled**: `opacity-50` (+ `pointer-events-none` buttons, `cursor-not-allowed` inputs).
-- **Focus ring**: always **2px**, brand blue. Compact controls `focus-visible:ring-2 ring-ring ring-offset-2`; form fields `focus:ring-2 ring-k-primary-container/50` (no offset); full-width rows `focus-visible:ring-2 ring-ring/50` (no offset).
+- **Focus ring**: always **2px**, brand blue. Compact controls `focus-visible:ring-2 ring-ring ring-offset-2`; form fields `focus:border-k-primary-container focus:ring-2 ring-k-primary-container/50` (no offset); full-width rows `focus-visible:ring-2 ring-ring/50` (no offset).
 - **Semantic tint ladder** (on `-container` tokens): rest `/20` → hover `/30` → border `/40`.
 - **Scrim**: `bg-scrim` + `backdrop-blur-sm` behind dialogs.
 
@@ -237,7 +237,7 @@ Components live at `@/components/ui/` (path alias `@` → `./src`). See `llm/com
 | DropdownMenu | DropdownMenu | Items: default, destructive |
 | Popover | Popover | Floating panel: surface-container-low, shadow-overlay, rounded-md |
 | Tabs | Tabs | segmented control (active = surface-container-low, no underline) |
-| Input | No (native) | h-9, ghost-border-20, focus:ring-2 |
+| Input | No (native) | h-9, border-control-outline, focus:ring-2 |
 | Textarea | No (native) | Same styling as Input |
 | Select | Select | Same styling as Input |
 | Combobox | cmdk + Popover | single, multi (Badge chips), async loading, empty state |
@@ -345,3 +345,6 @@ One line per change, greppable. Products apply these to converge with the curren
 25. `MIGRATION(v1.3): primary badge uses the fill token — replace bg-k-primary/20 with bg-k-primary-container/20 in badge.tsx; the dark tint gets slightly bluer — all products.`
 26. `MIGRATION(v1.4): dark off controls reach 3:1 — set --control-outline and --control-track to #707481 in the dark block (copy tokens/cortex.css); no class changes, light values stay identical — all products.`
 27. `MIGRATION(v1.4): hover and pressed on filled controls follow the theme — copy --brightness-hover and --brightness-pressed, add brightness: { hover, pressed } to the Tailwind v3 config (v4 gets the utilities from tailwind-v4.css), then replace hover:brightness-110 with hover:brightness-hover and active:brightness-95 with active:brightness-pressed; in light, 110 drops the white label to 4.1:1 — all products.`
+28. `MIGRATION(v1.5): form field borders reach 3:1 — replace ghost-border-20 with border-control-outline in input.tsx, textarea.tsx, select.tsx trigger, combobox.tsx and date-picker.tsx triggers; secondary buttons, dropzones and calendar today keep ghost-border-20 — all products.`
+29. `MIGRATION(v1.5): --input equals control-outline — copy it from tokens/cortex.css (stock border-input follows), and first replace dark:bg-input/30 with bg-surface-dim, since that fill would turn lighter — cortex-coder-front.`
+30. `MIGRATION(v1.5): field states stay stronger than rest — add focus:border-k-primary-container next to focus:ring-2, and replace border-k-error-container/50 with border-k-error-container — all products.`

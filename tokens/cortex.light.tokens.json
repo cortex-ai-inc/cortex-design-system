@@ -464,18 +464,6 @@
       },
       "$description": "ghost-border over surface-container-low"
     },
-    "input": {
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.8039,
-          0.8196,
-          0.8549
-        ],
-        "hex": "#cdd1da"
-      },
-      "$description": "ghost-border-20 over surface-dim"
-    },
     "sidebar-border": {
       "$value": {
         "colorSpace": "srgb",

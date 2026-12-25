@@ -6,7 +6,7 @@ Native `<input>` and `<textarea>` elements styled to the Cortex form-control con
 
 Two reference implementations exist. Both share the canonical default control height `h-9` (36px; the control scale is sm `h-8` / default `h-9` / lg `h-10`):
 
-- **cortex-support-front** (primary, branded) — `h-9`, `rounded-sm`, `ghost-border-20` utility, `focus:ring-2`. This is the canonical Cortex form control documented below.
+- **cortex-support-front** (primary, branded) — `h-9`, `rounded-sm`, `border-control-outline`, `focus:ring-2`. This is the canonical Cortex form control documented below.
 - **cortex-coder-front** — a near-stock shadcn variant: `rounded-md`, `border-input`, `bg-transparent`, `focus-visible:ring-2`, plus `file:` utilities and `aria-invalid` styling. See "Coder-front variant" below.
 
 ## Import
@@ -21,13 +21,13 @@ import { Textarea } from "@/components/ui/textarea"
 Primary source — `cortex-support-front/.../ui/input.tsx`, canonical base className (height normalized to `h-9` per the vNext canon; see the migration note at the end of this file):
 
 ```tsx
-"flex h-9 w-full rounded-sm border ghost-border-20 bg-surface-dim px-3 py-2 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50"
+"flex h-9 w-full rounded-sm border border-control-outline bg-surface-dim px-3 py-2 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:border-k-primary-container focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50"
 ```
 
 `Textarea` (same source) shares the identical base, swapping `h-9` for `min-h-[80px]`:
 
 ```tsx
-"flex min-h-[80px] w-full rounded-sm border ghost-border-20 bg-surface-dim px-3 py-2 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50"
+"flex min-h-[80px] w-full rounded-sm border border-control-outline bg-surface-dim px-3 py-2 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:border-k-primary-container focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50"
 ```
 
 The coder-front `Input` base (shadcn) for reference:
@@ -57,9 +57,9 @@ There is a single, unvaried style. No CVA, no `variant` prop.
 
 ### States
 
-- **Default**: `bg-surface-dim` background, `text-on-surface` value, `border ghost-border-20`.
+- **Default**: `bg-surface-dim` background, `text-on-surface` value, `border border-control-outline`.
 - **Placeholder**: `placeholder:text-on-surface-muted`.
-- **Focus**: `focus:outline-none` removes the native outline; `focus:ring-2 focus:ring-k-primary-container/50` adds the blue focus ring, with no offset. (Note: `focus:`, not `focus-visible:` — the ring marks the active field even on mouse focus.)
+- **Focus**: `focus:outline-none` removes the native outline; `focus:border-k-primary-container focus:ring-2 focus:ring-k-primary-container/50` adds the blue focus ring, with no offset. (Note: `focus:`, not `focus-visible:` — the ring marks the active field even on mouse focus.)
 - **Disabled**: `disabled:cursor-not-allowed disabled:opacity-50`.
 - **Error**: The input itself does not change border color. Errors surface via `FormMessage` text below the field.
 - **Hover**: No visual change — surfaces are static.
@@ -73,12 +73,12 @@ There is a single, unvaried style. No CVA, no `variant` prop.
 | `h-9` | Fixed height 36px (canonical default control height) |
 | `w-full` | Full width |
 | `rounded-sm` | 4px border radius |
-| `border ghost-border-20` | Ghost border at 20% opacity (border-color utility, not `border-on-surface-variant/20`) |
+| `border border-control-outline` | Opaque field outline, 3:1 against the page in both themes |
 | `bg-surface-dim` | App-surface background |
 | `px-3 py-2` | 12px horizontal, 8px vertical padding |
 | `text-body-sm text-on-surface` | 13px body text in primary text color |
 | `placeholder:text-on-surface-muted` | Dim placeholder |
-| `focus:outline-none focus:ring-2 focus:ring-k-primary-container/50` | Blue focus ring |
+| `focus:outline-none focus:border-k-primary-container focus:ring-2 focus:ring-k-primary-container/50` | Blue focus ring |
 | `disabled:cursor-not-allowed disabled:opacity-50` | Disabled state |
 
 ## Textarea
@@ -114,8 +114,8 @@ Same base styling as `Input`, with `min-h-[80px]` replacing the fixed height. Fo
 The coder-front `Input` is a stock-shadcn function component (not `forwardRef`) with `data-slot="input"` and these notable differences from the primary:
 
 - Sizing: `rounded-md`, `px-3 py-1`, `text-base md:text-sm` (vs. `rounded-sm`, `px-3 py-2`, `text-body-sm`). Height is `h-9` in both — control heights agree across products.
-- Surface/border: `bg-transparent` + `border-input` (vs. `bg-surface-dim` + `ghost-border-20`); also `dark:bg-input/30`.
-- Focus: `focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-2` (vs. `focus:ring-2 focus:ring-k-primary-container/50`); stock shadcn ships a 3px ring, normalized to `ring-2` at port time.
+- Surface/border: `bg-transparent` + `border-input` (vs. `bg-surface-dim` + `border-control-outline`); also `dark:bg-input/30`.
+- Focus: `focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-2` (vs. `focus:border-k-primary-container focus:ring-2 focus:ring-k-primary-container/50`); stock shadcn ships a 3px ring, normalized to `ring-2` at port time.
 - Adds `shadow-xs`, `transition-[color,box-shadow]`, `file:` button utilities, `selection:` colors, and `aria-invalid:` border/ring handling.
 - Resolves `autoComplete`: defaults to `'new-password'` when `type === 'password'`, otherwise `'off'`.
 
@@ -133,7 +133,7 @@ Prefer the support-front convention for branded Cortex product UI.
 
 ### Don't
 
-- Do NOT override the focus ring; keep `focus:ring-2 focus:ring-k-primary-container/50`.
+- Do NOT override the focus ring; keep `focus:border-k-primary-container focus:ring-2 focus:ring-k-primary-container/50`.
 - Do NOT use `Input` for rich text or markdown — use the TipTap editor.
 - Do NOT add a hover background; surfaces are static.
 - Do NOT wrap `Input`/`Textarea` directly in `FormItem` without `FormControl`.

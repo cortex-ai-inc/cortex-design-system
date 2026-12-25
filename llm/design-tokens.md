@@ -67,11 +67,11 @@ Two supporting accents exist alongside the blue signature. They are **subordinat
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `control-outline` | `#707481` | `#7F889B` | Checkbox and radio outline |
+| `control-outline` | `#707481` | `#7F889B` | Checkbox, radio and form field outline |
 | `control-track` | `#707481` | `#7F889B` | Switch track when off |
 | `control-thumb` | `#E2E2E5` | `#FFFFFF` | Switch and slider thumb |
 
-An off control has to stand on its own, so in both themes the outline and the track are opaque and keep 3:1 on `surface-dim`, `surface-container-low` and `surface-container-lowest` (WCAG 1.4.11). The dark value also keeps it on `surface-container-high`, the fill of hovered and selected rows; the light one sits at 2.9:1 there.
+An off control or an empty field has to stand on its own, so in both themes the outline and the track are opaque and keep 3:1 on `surface-dim`, `surface-container-low` and `surface-container-lowest` (WCAG 1.4.11). The dark value also keeps it on `surface-container-high`, the fill of hovered and selected rows; the light one sits at 2.9:1 there.
 
 ### Ghost Borders
 
@@ -79,7 +79,7 @@ An off control has to stand on its own, so in both themes the outline and the tr
 |---|---|---|---|
 | `ghost-border-10` | `rgba(194,198,214,0.10)` | `rgba(35,50,81,0.10)` | Chart grids, sub-hairlines |
 | `ghost-border` | `rgba(194,198,214,0.15)` | `rgba(35,50,81,0.15)` | Default dividers, card borders |
-| `ghost-border-20` | `rgba(194,198,214,0.20)` | `rgba(35,50,81,0.20)` | Input borders, emphasized borders |
+| `ghost-border-20` | `rgba(194,198,214,0.20)` | `rgba(35,50,81,0.20)` | Emphasized borders: secondary button, dropzone. Not form fields |
 
 ### Gradient
 
@@ -146,7 +146,7 @@ Alongside the Cortex brand tokens above, the system maps the standard **shadcn/u
 | `card` | `226.7 15.3% 11.6%` | `0 0% 100%` | `surface-container-low` | shadcn card surface |
 | `destructive` | `0 62.8% 30.6%` | `354.1 72.4% 41.2%` | dark red; `k-error` in light | shadcn destructive (Cortex destructive uses the `k-error` pair) |
 | `border` | `223.6 9.9% 21.8%` | `222.9 11.9% 88.4%` | opaque `ghost-border` | Default component borders (`border-border`) |
-| `input` | `223.6 9.6% 22.5%` | `222 15% 83%` | opaque `ghost-border-20` | Input borders |
+| `input` | `225.9 7.1% 47.3%` | `220.7 12.3% 55.3%` | `control-outline` | Form field borders |
 | `ring` | `218 100% 65%` | `220 85.3% 54.5%` | **brand blue**, `k-primary-container` | Focus ring (`focus-visible:ring-ring`) |
 | `chart-1..8` | see *Data Visualization* | | | Categorical chart palette (`hsl(var(--chart-N))`) |
 | `sidebar-*` | see `cortex.css` | | | shadcn Sidebar primitive subtokens |
@@ -277,7 +277,7 @@ Thickness is always **2px**. `--ring` resolves to the brand blue of the theme (`
 | Context | Classes |
 |---|---|
 | Compact controls (button, tab, toggle, badge-like) | `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2` |
-| Form fields (input, select, textarea) | `focus:ring-2 focus:ring-k-primary-container/50` — no offset; `focus:` (not `focus-visible:`) is intentional: the ring marks the active field even on mouse focus |
+| Form fields (input, select, textarea) | `focus:border-k-primary-container focus:ring-2 focus:ring-k-primary-container/50` — no offset; `focus:` (not `focus-visible:`) is intentional: the ring marks the active field even on mouse focus |
 | Full-width rows (Item, AccordionTrigger) | `focus-visible:ring-2 focus-visible:ring-ring/50` — no offset (offset looks broken on full-bleed rows) |
 
 ## Control Heights

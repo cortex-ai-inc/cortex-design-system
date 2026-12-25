@@ -43,6 +43,9 @@ for (const state of ['hover', 'pressed'])
 for (const surface of CANVAS) pair('k-primary-container', [surface], GRAPHIC); // focus ring, checked fill
 pair('control-thumb', ['k-primary-container'], GRAPHIC, 'light');
 pair('control-thumb', ['control-track'], GRAPHIC);
+/* Form fields: rest, focus and error borders. No state may be weaker than 3:1 */
+for (const border of ['shadcn-input', 'k-primary-container', 'k-error-container'])
+  for (const surface of CANVAS) pair(border, [surface], GRAPHIC);
 /* Off controls (WCAG 1.4.11) */
 for (const control of ['control-outline', 'control-track'])
   for (const surface of CANVAS) pair(control, [surface], GRAPHIC);
@@ -67,6 +70,7 @@ for (const [name, tokens] of Object.entries(themes)) {
   const colors = Object.fromEntries([
     ...entries(tokens, 'color'),
     ...entries(tokens, 'chart').map(([n, v]) => [`chart-${n}`, v]),
+    ...entries(tokens, 'shadcn').map(([n, v]) => [`shadcn-${n}`, v]),
   ]);
   const brightness = Object.fromEntries(entries(tokens, 'brightness'));
   const paint = (layer, below) => {
