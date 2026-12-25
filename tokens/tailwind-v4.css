@@ -169,6 +169,12 @@
 @utility ghost-border-20 {
   border-color: var(--ghost-border-20);
 }
+@utility brightness-hover {
+  filter: brightness(var(--brightness-hover));
+}
+@utility brightness-pressed {
+  filter: brightness(var(--brightness-pressed));
+}
 
 @utility z-sidebar {
   z-index: 10;

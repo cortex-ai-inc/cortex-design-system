@@ -731,5 +731,15 @@
         }
       }
     }
+  },
+  "brightness": {
+    "$type": "number",
+    "hover": {
+      "$value": 0.95,
+      "$description": "White text: brightening the gradient drops it to 4.1:1, darkening keeps 4.5:1"
+    },
+    "pressed": {
+      "$value": 0.9
+    }
   }
 }

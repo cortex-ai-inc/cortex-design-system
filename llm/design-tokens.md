@@ -67,11 +67,11 @@ Two supporting accents exist alongside the blue signature. They are **subordinat
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `control-outline` | `rgba(194,198,214,0.30)` | `#7F889B` | Checkbox and radio outline |
-| `control-track` | `#282A30` | `#7F889B` | Switch track when off |
+| `control-outline` | `#707481` | `#7F889B` | Checkbox and radio outline |
+| `control-track` | `#707481` | `#7F889B` | Switch track when off |
 | `control-thumb` | `#E2E2E5` | `#FFFFFF` | Switch and slider thumb |
 
-In light, an off control has to stand on its own against white, so the outline and the track are opaque and keep 3:1 (WCAG 1.4.11).
+An off control has to stand on its own, so in both themes the outline and the track are opaque and keep 3:1 on `surface-dim`, `surface-container-low` and `surface-container-lowest` (WCAG 1.4.11). The dark value also keeps it on `surface-container-high`, the fill of hovered and selected rows; the light one sits at 2.9:1 there.
 
 ### Ghost Borders
 
@@ -258,13 +258,15 @@ One convention for every component:
 
 | State | Rule |
 |---|---|
-| Hover (filled/gradient) | `hover:brightness-110` (`filter: brightness(1.1)`) |
+| Hover (filled/gradient) | `hover:brightness-hover` (`filter: brightness(var(--brightness-hover))`: dark 1.1, light 0.95) |
 | Hover (transparent) | Fill `bg-surface-container-high` (ghost) or `bg-surface-container-high/50` (bordered) |
-| Pressed | `active:brightness-95` on filled; `active:bg-surface-container-high/70` on transparent |
+| Pressed | `active:brightness-pressed` on filled (dark 0.95, light 0.9); `active:bg-surface-container-high/70` on transparent |
 | Checked / active / selected | `bg-k-primary-container` with glyph `text-on-primary` |
 | Disabled | `--opacity-disabled: 0.5` — buttons add `pointer-events-none`, inputs add `cursor-not-allowed` |
 | Semantic tint ladder | on the `-container` token: rest `/20` → hover `/30` → border `/40` (destructive button, tinted chips) |
 | Overlay scrim | `bg-scrim` (dark `rgba(0, 0, 0, 0.60)`, light `rgba(20, 26, 40, 0.45)`) + `backdrop-blur-sm` behind dialogs/sheets |
+
+The filter moves the fill away from its label, so it brightens in dark and darkens in light. `brightness-110` in light drops the white label to 4.1:1 at the end of the gradient.
 
 **Hover never moves or scales elements** (no translateY lifts) — depth stays tonal.
 

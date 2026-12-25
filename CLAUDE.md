@@ -81,8 +81,8 @@ Accents **never** appear on buttons, links, focus rings, checked states, or acti
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `control-outline` | `rgba(194,198,214,0.30)` | `#7F889B` | Checkbox and radio outline |
-| `control-track` | `#282A30` | `#7F889B` | Switch track when off |
+| `control-outline` | `#707481` | `#7F889B` | Checkbox and radio outline |
+| `control-track` | `#707481` | `#7F889B` | Switch track when off |
 | `control-thumb` | `#E2E2E5` | `#FFFFFF` | Switch and slider thumb |
 | `scrim` | `rgba(0,0,0,0.60)` | `rgba(20,26,40,0.45)` | Behind dialogs, sheets, mobile sidebar: `bg-scrim` |
 
@@ -169,8 +169,8 @@ Durations: `--motion-fast` 150ms (hovers) · `--motion-base` 200ms (entrances/ex
 
 ### Interaction States
 
-- **Hover**: filled/gradient → `hover:brightness-110`; transparent → fill `bg-surface-container-high` (ghost) or `/50` (bordered). Hover never moves/scales elements.
-- **Pressed**: `active:brightness-95` (filled) / `active:bg-surface-container-high/70` (transparent).
+- **Hover**: filled/gradient → `hover:brightness-hover` (lighter in dark, darker in light); transparent → fill `bg-surface-container-high` (ghost) or `/50` (bordered). Hover never moves/scales elements.
+- **Pressed**: `active:brightness-pressed` (filled) / `active:bg-surface-container-high/70` (transparent).
 - **Checked/active/selected**: `bg-k-primary-container` + glyph `text-on-primary`.
 - **Disabled**: `opacity-50` (+ `pointer-events-none` buttons, `cursor-not-allowed` inputs).
 - **Focus ring**: always **2px**, brand blue. Compact controls `focus-visible:ring-2 ring-ring ring-offset-2`; form fields `focus:ring-2 ring-k-primary-container/50` (no offset); full-width rows `focus-visible:ring-2 ring-ring/50` (no offset).
@@ -343,3 +343,5 @@ One line per change, greppable. Products apply these to converge with the curren
 23. `MIGRATION(v1.3): light palette retuned — copy the .light block from tokens/cortex.css; no class changes, dark values stay identical — all React products.`
 24. `MIGRATION(v1.3): muted text has its own token — add on-surface-muted to the Tailwind config, then replace text-on-surface-variant/70 and /60 with text-on-surface-muted (placeholders, timestamps, hints, sidebar group labels); in light, /70 of the softer on-surface-variant falls below 4.5:1 — all products.`
 25. `MIGRATION(v1.3): primary badge uses the fill token — replace bg-k-primary/20 with bg-k-primary-container/20 in badge.tsx; the dark tint gets slightly bluer — all products.`
+26. `MIGRATION(v1.4): dark off controls reach 3:1 — set --control-outline and --control-track to #707481 in the dark block (copy tokens/cortex.css); no class changes, light values stay identical — all products.`
+27. `MIGRATION(v1.4): hover and pressed on filled controls follow the theme — copy --brightness-hover and --brightness-pressed, add brightness: { hover, pressed } to the Tailwind v3 config (v4 gets the utilities from tailwind-v4.css), then replace hover:brightness-110 with hover:brightness-hover and active:brightness-95 with active:brightness-pressed; in light, 110 drops the white label to 4.1:1 — all products.`

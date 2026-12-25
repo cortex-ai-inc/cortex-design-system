@@ -35,7 +35,7 @@ Forwards all Radix `Switch.Root` props. The component does not add its own varia
 | Part | State | CSS Classes | Description |
 |---|---|---|---|
 | Track | Base | `peer inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent shadow-xs transition-colors` | 20x36px pill with a 2px transparent border |
-| Track | Unchecked | `data-[state=unchecked]:bg-control-track` | Off: dark gray in dark, mid gray in light (3:1 on white) |
+| Track | Unchecked | `data-[state=unchecked]:bg-control-track` | Off: opaque mid gray, 3:1 against the page in both themes |
 | Track | Checked | `data-[state=checked]:bg-k-primary-container` | Filled with the blue accent |
 | Track | Disabled | `disabled:cursor-not-allowed disabled:opacity-50` | Dimmed, non-interactive |
 | Track | Focus | `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background` | Standard focus ring |

@@ -31,7 +31,8 @@ Light is not dark inverted. Each token keeps its **role**:
 | Neutrals | Blue-tinted charcoal | Near white, on the hue of the brand blue |
 | Text levels | Three: `on-surface`, `-variant`, `-muted` | The same three, about 16:1, 9:1 and 5:1 on the page |
 | Accent fills | Bright | One lightness (OKLCH 0.63 to 0.67), so no status outweighs another |
-| Off controls (checkbox, switch) | Quiet, translucent | Opaque gray with 3:1 against white |
+| Off controls (checkbox, switch) | Opaque gray with 3:1 against the page | The same |
+| Hover on filled controls (`brightness-hover`) | Brighter, away from the dark label | Darker, away from the white label |
 | Shadows | Black, 40% on overlays | Brand navy, 14% on overlays |
 
 ## Choosing the right token

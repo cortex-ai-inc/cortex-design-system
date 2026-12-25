@@ -79,10 +79,12 @@ direction: it always moves one step toward the text color.
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `control-outline` | `rgba(194,198,214,0.30)` | `#7F889B` | Checkbox and radio outline |
-| `control-track` | `#282A30` | `#7F889B` | Switch track when off |
+| `control-outline` | `#707481` | `#7F889B` | Checkbox and radio outline |
+| `control-track` | `#707481` | `#7F889B` | Switch track when off |
 | `control-thumb` | `#E2E2E5` | `#FFFFFF` | Switch and slider thumb |
 | `scrim` | `rgba(0,0,0,0.60)` | `rgba(20,26,40,0.45)` | Behind dialogs, sheets and the mobile sidebar: `bg-scrim` |
+
+The outline and the track are opaque and keep 3:1 on every page surface in both themes (WCAG 1.4.11).
 
 ### Ghost Borders (utility `border-color` classes, not color tokens — apply with `border ghost-border`)
 
@@ -177,9 +179,9 @@ Base: `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-s
 
 | Variant | Classes |
 |---|---|
-| `default` (primary CTA) | `gradient-primary text-on-primary text-body-sm hover:brightness-110 active:brightness-95` |
+| `default` (primary CTA) | `gradient-primary text-on-primary text-body-sm hover:brightness-hover active:brightness-pressed` |
 | `secondary` | `bg-transparent border ghost-border-20 text-on-surface text-body-sm hover:bg-surface-container-high/50 active:bg-surface-container-high/70` |
-| `destructive` | `bg-k-error-container/20 text-k-error border border-k-error-container/40 text-body-sm hover:bg-k-error-container/30 active:brightness-95` |
+| `destructive` | `bg-k-error-container/20 text-k-error border border-k-error-container/40 text-body-sm hover:bg-k-error-container/30 active:brightness-pressed` |
 | `ghost` | `text-on-surface-variant text-body-sm hover:bg-surface-container-high hover:text-on-surface active:bg-surface-container-high/70` |
 | `outline` | `border ghost-border bg-transparent text-on-surface text-body-sm hover:bg-surface-container-high/50 active:bg-surface-container-high/70` |
 | `link` | `text-k-primary text-body-sm underline-offset-4 hover:underline` |
@@ -335,9 +337,11 @@ elements · respect `prefers-reduced-motion`.
 - Full-width rows: `focus-visible:ring-2 ring-ring/50` (no offset).
 
 ### Interaction state recipes
-- Hover — filled/gradient `hover:brightness-110`; transparent → fill `bg-surface-container-high`
+- Hover — filled/gradient `hover:brightness-hover`; transparent → fill `bg-surface-container-high`
   (ghost) or `/50` (bordered). Hover never moves/scales.
-- Pressed — `active:brightness-95` (filled) / `active:bg-surface-container-high/70` (transparent).
+- Pressed — `active:brightness-pressed` (filled) / `active:bg-surface-container-high/70` (transparent).
+- Both filters move the fill away from its label: dark 1.1 and 0.95, light 0.95 and 0.9. Never
+  `brightness-110` in light, where the white label drops to 4.1:1.
 - Checked/active/selected — `bg-k-primary-container` + glyph `text-on-primary`.
 - Disabled — `opacity-50` (+ `pointer-events-none` on buttons, `cursor-not-allowed` on inputs).
 - Semantic tint ladder — on the `-container` token: rest `/20` → hover `/30` → border `/40`.
