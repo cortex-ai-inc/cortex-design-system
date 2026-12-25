@@ -41,11 +41,11 @@ The popover panel follows the shared floating-panel recipe documented in `popove
 
 | Part | CSS Classes | Description |
 |---|---|---|
-| Button | `h-9 w-full justify-start text-left font-normal rounded-sm border ghost-border-20 bg-surface-dim px-3 text-body-sm` | `variant="outline"` restyled to the Input/Select field tokens; left-aligned like an Input, not centered like a Button |
+| Button | `h-9 w-full justify-start text-left font-normal rounded-sm border border-control-outline bg-surface-dim px-3 text-body-sm` | `variant="outline"` restyled to the Input/Select field tokens; left-aligned like an Input, not centered like a Button |
 | Icon | `CalendarIcon` — `mr-2 h-4 w-4 text-on-surface-variant` | Leading calendar glyph, `strokeWidth={1.5}` |
 | Placeholder | `text-on-surface-muted` | Shown when no date is selected (e.g. "Pick a date") |
 | Value | `text-on-surface`, formatted with date-fns | `format(date, "PPP")` for single (e.g. "July 4th, 2026"); `format(from, "LLL dd, y") + " – " + format(to, "LLL dd, y")` for ranges |
-| Focus | `focus:ring-2 focus:ring-k-primary-container/50` (no offset) | Form-field ring, same as Input/Select |
+| Focus | `focus:border-k-primary-container focus:ring-2 focus:ring-k-primary-container/50` (no offset) | Form-field ring, same as Input/Select |
 | Disabled | `disabled:opacity-50 disabled:cursor-not-allowed` | Standard disabled treatment |
 
 ## Calendar classNames
@@ -91,7 +91,7 @@ Selecting a preset sets the range immediately (and typically closes the popover)
 - **Closed, empty**: trigger shows `CalendarIcon` + placeholder ("Pick a date") in `text-on-surface-muted`.
 - **Closed, selected**: trigger shows the date-fns-formatted value in `text-on-surface`.
 - **Open**: panel fades in (`animate-fade-in`, 200ms ease-out), `align="start"`, hugging the calendar (`w-auto p-0`).
-- **Focus (trigger)**: `focus:ring-2 focus:ring-k-primary-container/50`.
+- **Focus (trigger)**: `focus:border-k-primary-container focus:ring-2 focus:ring-k-primary-container/50`.
 - **Disabled (trigger)**: `disabled:opacity-50 disabled:cursor-not-allowed`.
 - **Disabled dates**: `text-on-surface-variant/30 opacity-50`, not clickable (`disabled` matcher).
 - **Range in progress**: after picking `from`, hovered/candidate days show the `bg-k-primary-container/20` band until `to` is picked; both ends render `bg-k-primary-container text-on-primary`.
@@ -108,7 +108,7 @@ const [date, setDate] = useState<Date>()
     <Button
       variant="outline"
       className={cn(
-        "h-9 w-full justify-start text-left font-normal rounded-sm border ghost-border-20 bg-surface-dim px-3 text-body-sm",
+        "h-9 w-full justify-start text-left font-normal rounded-sm border border-control-outline bg-surface-dim px-3 text-body-sm",
         !date && "text-on-surface-muted"
       )}
     >
@@ -186,5 +186,5 @@ caption_label: "text-body-sm font-medium text-on-surface"
 ## Related
 
 - `popover.md` — shared floating-panel recipe hosting the calendar (`shadow-overlay`, `z-[100]`)
-- `input.md` — the field tokens the trigger mirrors (`h-9`, `ghost-border-20`, `bg-surface-dim`)
+- `input.md` — the field tokens the trigger mirrors (`h-9`, `border-control-outline`, `bg-surface-dim`)
 - `select.md` — sibling form-field trigger pattern (same height, border, focus ring)

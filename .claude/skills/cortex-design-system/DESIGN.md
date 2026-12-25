@@ -79,7 +79,7 @@ direction: it always moves one step toward the text color.
 
 | Token | Dark (default) | Light | Usage |
 |---|---|---|---|
-| `control-outline` | `#707481` | `#7F889B` | Checkbox and radio outline |
+| `control-outline` | `#707481` | `#7F889B` | Checkbox, radio and form field outline |
 | `control-track` | `#707481` | `#7F889B` | Switch track when off |
 | `control-thumb` | `#E2E2E5` | `#FFFFFF` | Switch and slider thumb |
 | `scrim` | `rgba(0,0,0,0.60)` | `rgba(20,26,40,0.45)` | Behind dialogs, sheets and the mobile sidebar: `bg-scrim` |
@@ -92,7 +92,7 @@ The outline and the track are opaque and keep 3:1 on every page surface in both 
 |---|---|---|---|
 | `ghost-border-10` | `rgba(194,198,214,0.10)` | `rgba(35,50,81,0.10)` | Chart grids, sub-hairlines |
 | `ghost-border` | `rgba(194,198,214,0.15)` | `rgba(35,50,81,0.15)` | Default dividers, card borders |
-| `ghost-border-20` | `rgba(194,198,214,0.20)` | `rgba(35,50,81,0.20)` | Input borders, emphasized borders |
+| `ghost-border-20` | `rgba(194,198,214,0.20)` | `rgba(35,50,81,0.20)` | Emphasized borders: secondary button, dropzone. Not form fields |
 
 ### Data Visualization (charts only — never on UI controls)
 
@@ -122,7 +122,7 @@ Use in order. Two series = `chart-1` + `chart-5` (color-blind-safe). Grid lines 
 | `muted-foreground` | `228 20% 80%` | `219 19% 30%` | = `on-surface-variant` |
 | `destructive` | `0 62.8% 30.6%` | `354.1 72.4% 41.2%` | Cortex uses the `k-error` pair instead |
 | `border` | `223.6 9.9% 21.8%` | `222.9 11.9% 88.4%` | Opaque equivalent of `ghost-border` |
-| `input` | `223.6 9.6% 22.5%` | `222 15% 83%` | Opaque equivalent of `ghost-border-20` |
+| `input` | `225.9 7.1% 47.3%` | `220.7 12.3% 55.3%` | = `control-outline` |
 | `ring` | `218 100% 65%` | `220 85.3% 54.5%` | Focus ring: the **brand blue** of the theme |
 | `sidebar-background` | `225 25% 6.3%` | `213.3 39.1% 95.5%` | = `surface-container-lowest` |
 
@@ -192,8 +192,8 @@ Sizes: `default` h-9 px-4 py-2 · `sm` h-8 px-3 · `lg` h-10 px-6 · `icon` h-8 
 consumer renders a Spinner and sets `disabled` (no `loading` prop).
 
 ### Input / Textarea (native, no variants)
-`flex h-9 w-full rounded-sm border ghost-border-20 bg-surface-dim px-3 py-2 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50`
-Textarea = same, swap `h-9` → `min-h-[80px]`. Error state: border → `border-k-error-container/50`, message
+`flex h-9 w-full rounded-sm border border-control-outline bg-surface-dim px-3 py-2 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:border-k-primary-container focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50`
+Textarea = same, swap `h-9` → `min-h-[80px]`. Error state: border → `border-k-error-container`, message
 below in `text-k-error`. No hover change. Focus uses `focus:` (not `focus-visible:`), **no offset**.
 
 ### Card (no variants, static container)
@@ -333,7 +333,7 @@ elements · respect `prefers-reduced-motion`.
 
 ### Focus rings (always **2px**, brand blue)
 - Compact controls (Button, Checkbox, Badge): `focus-visible:ring-2 ring-ring ring-offset-2`.
-- Form fields (Input, Select, Textarea): `focus:ring-2 ring-k-primary-container/50` (no offset).
+- Form fields (Input, Select, Textarea): `focus:border-k-primary-container focus:ring-2 ring-k-primary-container/50` (no offset).
 - Full-width rows: `focus-visible:ring-2 ring-ring/50` (no offset).
 
 ### Interaction state recipes

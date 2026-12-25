@@ -239,7 +239,7 @@
         ],
         "hex": "#707481"
       },
-      "$description": "Checkbox and radio outline. Opaque: the outline is the control, so it keeps 3:1, hovered rows included"
+      "$description": "Checkbox, radio and form field outline. Opaque: the outline is the control, so it keeps 3:1, hovered rows included"
     },
     "control-track": {
       "$value": "{color.control-outline}",
@@ -286,7 +286,7 @@
         "alpha": 0.2,
         "hex": "#c2c6d6"
       },
-      "$description": "Input borders, emphasized borders"
+      "$description": "Emphasized borders: secondary button, dropzone, today in the calendar. Not form fields"
     },
     "scrim": {
       "$value": {
@@ -399,7 +399,7 @@
   },
   "shadcn": {
     "$type": "color",
-    "$description": "Semantic layer required by shadcn/ui, emitted as HSL channels. border and input are the opaque equivalents of the ghost borders, because hsl(var(--border)) carries no alpha.",
+    "$description": "Semantic layer required by shadcn/ui, emitted as HSL channels. border is the opaque equivalent of ghost-border, because hsl(var(--border)) carries no alpha.",
     "background": {
       "$value": "{color.surface-dim}"
     },
@@ -495,16 +495,8 @@
       "$description": "ghost-border over surface-container-low"
     },
     "input": {
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.2039,
-          0.2157,
-          0.2471
-        ],
-        "hex": "#34373f"
-      },
-      "$description": "ghost-border-20 over surface-dim"
+      "$value": "{color.control-outline}",
+      "$description": "Form field borders"
     },
     "ring": {
       "$value": "{color.k-primary-container}",

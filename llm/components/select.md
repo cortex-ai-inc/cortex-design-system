@@ -58,7 +58,7 @@ import {
 
 | Part | CSS Classes | Description |
 |---|---|---|
-| Trigger | `flex h-9 w-full items-center justify-between rounded-sm border ghost-border-20 bg-surface-dim px-3 py-2 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1` | Matches Input styling; `h-9`, ghost border, `surface-dim` fill; truncates long values |
+| Trigger | `flex h-9 w-full items-center justify-between rounded-sm border border-control-outline bg-surface-dim px-3 py-2 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:border-k-primary-container focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1` | Matches Input styling; `h-9`, ghost border, `surface-dim` fill; truncates long values |
 | Chevron icon | `h-4 w-4 opacity-50` | Lucide `ChevronDown`, right-aligned via `SelectPrimitive.Icon` |
 | Content | `relative z-[100] max-h-96 min-w-[8rem] overflow-hidden rounded-md border border-on-surface-variant/10 bg-surface-container-low shadow-overlay animate-fade-in` | Portal-rendered dropdown at the popover layer (z 100) with `shadow-overlay` elevation; fades in. `position="popper"` adds `translate-y-1` |
 | Viewport | `p-1` (+ `h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]` when popper) | Inner scroll area |
@@ -72,7 +72,7 @@ import {
 
 - **Closed/default**: Trigger shows current value (or placeholder) and the `ChevronDown` icon.
 - **Open**: Content animates in with `animate-fade-in` (200ms = `--motion-base`, ease-out). Scrollable if options exceed `max-h-96`.
-- **Focus (trigger)**: `focus:ring-2 focus:ring-k-primary-container/50`.
+- **Focus (trigger)**: `focus:border-k-primary-container focus:ring-2 focus:ring-k-primary-container/50`.
 - **Disabled (trigger)**: `disabled:opacity-50 disabled:cursor-not-allowed`.
 - **Item hover/focus**: `focus:bg-surface-container-high focus:text-on-surface`.
 - **Disabled item**: `data-[disabled]:pointer-events-none data-[disabled]:opacity-50`.
@@ -84,7 +84,7 @@ import {
 `SelectTrigger` canonical base className (support-front pattern; height normalized to `h-9` per the vNext canon):
 
 ```
-flex h-9 w-full items-center justify-between rounded-sm border ghost-border-20 bg-surface-dim px-3 py-2 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1
+flex h-9 w-full items-center justify-between rounded-sm border border-control-outline bg-surface-dim px-3 py-2 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:border-k-primary-container focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1
 ```
 
 `SelectContent` canonical base className (z-index and shadow normalized per the vNext canon):

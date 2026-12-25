@@ -42,7 +42,7 @@ Light is not dark inverted. Each token keeps its **role**:
 | Text or an icon in a semantic color | `text-k-error` | `text-k-error-container` |
 | A tint, a dot, a progress bar | `bg-k-error-container/20`, `bg-k-secondary-container` | `bg-k-error/20` |
 | Text or a glyph on the gradient or a solid accent | `text-on-primary` | `text-surface-container-lowest`, `text-white`, `text-black` |
-| Checkbox or radio outline | `border-control-outline` | `border-on-surface-variant/30` |
+| Checkbox, radio or form field outline | `border-control-outline` | `border-on-surface-variant/30`, `ghost-border-20` |
 | Switch track (off) and thumb | `bg-control-track`, `bg-control-thumb` | `bg-surface-container-high`, `bg-on-surface` |
 | Slider thumb | `bg-control-thumb shadow-thumb` | `shadow-xs` |
 | Scrim behind a dialog | `bg-scrim` | `bg-black/60` |

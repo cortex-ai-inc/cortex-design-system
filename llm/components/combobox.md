@@ -4,7 +4,7 @@
 
 ## Overview
 
-Searchable select built **by composition**: a `cmdk` `Command` list rendered inside a Radix `Popover`, opened from a Button that is styled as a form field. Combobox is a **recipe, not a new primitive** — it composes the existing Popover and Command components (optionally wrapped in a local convenience component). The trigger copies the Select trigger tokens verbatim (`h-9`, `ghost-border-20`, `bg-surface-dim`, 2px focus ring) so a Combobox sits flush next to Inputs and Selects in the same form grid.
+Searchable select built **by composition**: a `cmdk` `Command` list rendered inside a Radix `Popover`, opened from a Button that is styled as a form field. Combobox is a **recipe, not a new primitive** — it composes the existing Popover and Command components (optionally wrapped in a local convenience component). The trigger copies the Select trigger tokens verbatim (`h-9`, `border-control-outline`, `bg-surface-dim`, 2px focus ring) so a Combobox sits flush next to Inputs and Selects in the same form grid.
 
 Two modes are specified here:
 
@@ -94,7 +94,7 @@ If a product wraps the recipe as `<Combobox />`, use this prop surface:
 
 | Part | CSS Classes | Description |
 |---|---|---|
-| Trigger | `flex h-9 w-full items-center justify-between rounded-sm border ghost-border-20 bg-surface-dim px-3 py-2 text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50` | Identical to the Select trigger (`h-9` form-control height); overrides Button variant styling |
+| Trigger | `flex h-9 w-full items-center justify-between rounded-sm border border-control-outline bg-surface-dim px-3 py-2 text-body-sm text-on-surface focus:outline-none focus:border-k-primary-container focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50` | Identical to the Select trigger (`h-9` form-control height); overrides Button variant styling |
 | Trigger icon | `ChevronsUpDown` — `h-4 w-4 shrink-0 opacity-50` | Signals "searchable" (Select keeps the single `ChevronDown`) |
 | Placeholder | `text-on-surface-muted` | Applied to the value span when no selection |
 | Content | `w-[--radix-popover-trigger-width] p-0` on the shared panel recipe: `bg-surface-container-low border border-on-surface-variant/10 rounded-md shadow-overlay animate-fade-in` | Panel width tracks the trigger; canonical layer `z-[100]` (stock shadcn strings say `z-50`) |
@@ -121,7 +121,7 @@ Chip removal (`X`) must call `stopPropagation` so it does not reopen/close the p
 
 - **Closed/default**: Trigger shows the selected label (or placeholder in `text-on-surface-muted`) + `ChevronsUpDown`.
 - **Open**: Panel fades in (`animate-fade-in`, 200ms ease-out) at the trigger width; `CommandInput` receives focus automatically.
-- **Focus (trigger)**: `focus:ring-2 focus:ring-k-primary-container/50`, no offset — form-field ring.
+- **Focus (trigger)**: `focus:border-k-primary-container focus:ring-2 focus:ring-k-primary-container/50`, no offset — form-field ring.
 - **Disabled (trigger)**: `disabled:opacity-50 disabled:cursor-not-allowed`.
 - **Item highlighted**: `data-[selected=true]:bg-surface-container-high` (cmdk "selected" = highlighted, not chosen).
 - **Item selected (chosen)**: trailing `Check` in `text-k-primary-container`.
@@ -143,7 +143,7 @@ const [value, setValue] = useState("")
       variant="outline"
       role="combobox"
       aria-expanded={open}
-      className="flex h-9 w-full items-center justify-between rounded-sm border ghost-border-20 bg-surface-dim px-3 py-2 text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50"
+      className="flex h-9 w-full items-center justify-between rounded-sm border border-control-outline bg-surface-dim px-3 py-2 text-body-sm text-on-surface focus:outline-none focus:border-k-primary-container focus:ring-2 focus:ring-k-primary-container/50 disabled:cursor-not-allowed disabled:opacity-50"
     >
       {value ? (
         options.find((o) => o.value === value)?.label

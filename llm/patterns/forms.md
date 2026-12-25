@@ -14,7 +14,7 @@ Form system built on `react-hook-form` with Zod validation via `@hookform/resolv
   - **Vertical** (default): Label above input, stacked layout.
   - **Horizontal**: Label and input side by side (`flex items-center gap-4`) — used for toggles, switches, and compact fields.
 - **Validation**: Zod schemas defined alongside the form, resolved via `zodResolver`.
-- **Error state**: Input border becomes `border-k-error-container/50`, and a `FormMessage` appears below the field with the error text in `text-k-error text-sm`.
+- **Error state**: Input border becomes `border-k-error-container`, and a `FormMessage` appears below the field with the error text in `text-k-error text-sm`.
 - **Submit button**: `flex justify-end gap-2` at the bottom of the form, with a primary submit button and a secondary cancel button.
 - **View/Edit toggle**: Detail pages accept `?mode=edit` query parameter. When absent, the page renders in view mode (read-only). When present, fields become editable.
 - **NO modals for create/edit**: All creation and editing happens on dedicated route pages, never in modals, sheets, or drawers.
