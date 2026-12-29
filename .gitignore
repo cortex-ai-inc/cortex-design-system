@@ -40,3 +40,6 @@ node_modules/
 
 # Impeccable engine: platform binary, downloaded on demand and checksum-verified
 .claude/skills/impeccable/scripts/bin/
+
+# Logs of make check
+/.cache/

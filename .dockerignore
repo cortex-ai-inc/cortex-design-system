@@ -12,3 +12,4 @@ llm/
 PRODUCT.md
 DESIGN.md
 scripts/
+.cache/
