@@ -3,7 +3,8 @@
 .claude/
 Makefile
 README.md
-CLAUDE.md
+AGENTS.md
+docs/
 CONCEITO.md
 llm/
 .dockerignore
@@ -12,3 +13,4 @@ llm/
 PRODUCT.md
 DESIGN.md
 scripts/
+.cache/
