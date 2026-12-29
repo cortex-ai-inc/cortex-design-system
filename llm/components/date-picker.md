@@ -10,7 +10,7 @@ Date selection built **by composition**: a `react-day-picker` Calendar rendered 
 - **DateRangePicker** — `mode="range"`, `numberOfMonths={2}`, from/to dates for filters and reporting.
 - **Presets rail** — optional left column of quick ranges (Today, Last 7 days, …) next to the calendar.
 
-> **This spec doubles as the Calendar documentation.** `CLAUDE.md` lists a `Calendar` component (react-day-picker) with no spec of its own — the Calendar classNames table below is its source of truth, whether the calendar renders inside this popover or standalone (e.g. an inline availability view).
+> **This spec doubles as the Calendar documentation.** `docs/agents/components.md` lists a `Calendar` component (react-day-picker) with no spec of its own — the Calendar classNames table below is its source of truth, whether the calendar renders inside this popover or standalone (e.g. an inline availability view).
 
 ## Import
 

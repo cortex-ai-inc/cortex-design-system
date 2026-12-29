@@ -47,16 +47,18 @@ cortex-design-system/
 ├── scripts/                # Token generator and documentation checks
 ├── DESIGN.md               # Portable spec, mirrored in .claude/skills/cortex-design-system/
 ├── PRODUCT.md              # Product context read by Impeccable
-└── CLAUDE.md               # Entry point for LLMs
+├── AGENTS.md               # Entry point for LLMs
+└── docs/agents/            # Quick-reference tokens, component index and migration, for LLMs
 ```
 
 ## Working on it
 
 | Command | What it does |
 |---|---|
-| `make up` | Serves the site at http://localhost:8000 |
+| `make up` | Serves the site at http://localhost:8000 (`PORT=8001` changes the port) |
 | `make tokens` | Regenerates `tokens/*.css` after editing the `.tokens.json` files |
 | `make check` | Verifies generated tokens, contrast in both themes, page structure and spec mirrors |
+| `make check-all` | The same, plus the production image. Run it before a PR; needs Docker |
 
 [Impeccable](https://impeccable.style) is versioned in `.claude/skills/impeccable`. Its hook is per developer: run `/impeccable hooks on` once in Claude Code. Update with `npx impeccable update`.
 

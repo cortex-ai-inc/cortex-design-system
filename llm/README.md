@@ -6,7 +6,7 @@ This directory contains machine-readable documentation optimized for LLM consump
 
 If you are an LLM helping with a Cortex product, start with:
 
-1. **`/CLAUDE.md`** — Design principles, token quick-reference, component index, constraints
+1. **`/AGENTS.md`** — Design principles, constraints, and links to the token quick-reference and component index in `/docs/agents/`
 2. **`getting-started.md`** — Installation, Tailwind config, setup instructions
 3. **`design-tokens.md`** — Complete reference: colors, typography, spacing, shadows, animations
 4. **`components/*.md`** — Individual component documentation as needed
