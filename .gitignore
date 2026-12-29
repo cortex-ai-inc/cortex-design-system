@@ -2,9 +2,20 @@
 .DS_Store
 node_modules/
 
-# Claude Code: per-developer settings (Impeccable's hook lives here) and worktrees
-.claude/settings.local.json
-.claude/worktrees/
+# Logs of make check
+/.cache/
+
+# Claude Code: only the skills, the Impeccable agents and launch.json are versioned.
+# Per-developer settings (Impeccable's hook lives there) and worktrees stay out.
+.claude/*
+!.claude/launch.json
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/cortex-design-system/
+!.claude/skills/impeccable/
+!.claude/agents/
+.claude/agents/*
+!.claude/agents/impeccable-*.md
 
 # impeccable-ignore-start
 # Ephemeral output, runtime state, and per-dev overrides.
@@ -40,6 +51,3 @@ node_modules/
 
 # Impeccable engine: platform binary, downloaded on demand and checksum-verified
 .claude/skills/impeccable/scripts/bin/
-
-# Logs of make check
-/.cache/

@@ -60,7 +60,7 @@ cortex-design-system/
 | `make check` | Verifies generated tokens, contrast in both themes, page structure and spec mirrors |
 | `make check-all` | The same, plus the production image. Run it before a PR; needs Docker |
 
-[Impeccable](https://impeccable.style) is versioned in `.claude/skills/impeccable`. Its hook is per developer: run `/impeccable hooks on` once in Claude Code. Update with `npx impeccable update`.
+[Impeccable](https://impeccable.style) is versioned in `.claude/skills/impeccable`. Its hook is per developer: run `/impeccable hooks on` once in Claude Code. Update with `make impeccable-install`, which always downloads the newest skill: read the diff before committing. `make impeccable-detect` looks for interface anti-patterns.
 
 ## Projects Using Cortex Design System
 

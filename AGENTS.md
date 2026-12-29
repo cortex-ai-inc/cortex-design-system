@@ -13,6 +13,7 @@ The checks need only Node on the host. There is nothing to install.
 | **After every change** | `make check`: generated tokens, contrast in both themes, structure of the site. Under a second |
 | **Before the PR** | `make check-all`: the same, plus the production image (needs Docker, opens no port) |
 | After editing `tokens/*.tokens.json` | `make tokens`, and commit the generated CSS |
+| Interface anti-patterns | `make impeccable-detect`. Two are old: low contrast in `radio-group.html` and `switch.html` |
 | See the site | `make up`, then `http://localhost:8000`; `make up PORT=8001` if another folder uses that port |
 
 - A task is complete only when `make check-all` passes. `make lint-check` and `make lint` are the same as `make check`: there is no linter or formatter here.
@@ -69,6 +70,7 @@ The checks need only Node on the host. There is nothing to install.
 - `DESIGN.md` has an identical copy in `.claude/skills/cortex-design-system/`: change both together.
 - A page in `content/` needs its link in `index.html`, and the other way around.
 - The image publishes the whole folder, except what `.dockerignore` lists. A new file that is not part of the site goes there; `make check-all` fails if one is left out.
+- Every interface edit goes through the Impeccable skill (`.claude/skills/impeccable/SKILL.md`), in both themes. `PRODUCT.md` and `DESIGN.md` are its context.
 
 ## Read Before Touching
 
