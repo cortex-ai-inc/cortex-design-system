@@ -2,7 +2,9 @@
 
 This repository documents the Cortex Design System used across all Cortex AI products. As an LLM, read this file first to understand the system before answering questions or generating code.
 
-It is a static site (HTML, CSS and JavaScript, no `package.json`) plus the guides in `llm/`. A push to `main` publishes the image that goes to production.
+It is a static site (HTML, CSS and JavaScript, no `package.json`) plus the guides in `llm/`.
+
+PRs go to `main`, which publishes nothing. Only a push to `master` builds the image that goes to production: never promote `main` to `master` unless the user asks. The promotion is a fast-forward (`git fetch origin && git push origin origin/main:master`), never a merge PR and never `--force`.
 
 ## Commands
 
