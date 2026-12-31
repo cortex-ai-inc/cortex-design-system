@@ -1,11 +1,14 @@
 name: Build and Publish Image
 
 # Só publica a imagem no GHCR; nenhum job entra no servidor. Lá, um cron chama o
-# deploy.sh, que faz o deploy quando a imagem do topo da main fica pronta.
+# deploy.sh, que faz o deploy quando a imagem do topo da master fica pronta.
+# Push na main não dispara nada: ela só vai para produção quando é levada à master.
 
 on:
   push:
-    branches: [main]
+    branches: [master]
+  # Saída manual, para quando o push não gerou run. O job só roda na master.
+  workflow_dispatch:
 
 env:
   REGISTRY: ghcr.io
@@ -14,6 +17,7 @@ env:
 jobs:
   build-project:
     name: Build and Push Docker Image
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
       contents: read
